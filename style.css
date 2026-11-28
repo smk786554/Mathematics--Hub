@@ -1,0 +1,57 @@
+/* Tools Section */
+.tools-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f5f7fa;
+}
+
+.tools-section h2 {
+    font-size: 32px;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.tools-section p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.tools-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.tool-card {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+}
+
+.tool-card h3 {
+    color: #2563eb;
+    font-size: 23px;
+}
+
+.tool-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.tool-card button:hover {
+    background: #1d4ed8;
+}
