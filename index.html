@@ -874,6 +874,105 @@ function copyFormula(formula) {
 }
 
 </script>
+
+<!-- MATHEMATICS NOTES LIBRARY -->
+
+<section id="notes-library" style="background:#101d30;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Study <span style="color:#e5b75c;">Notes Library</span></h2>
+<p>Organize and access your mathematics study materials.</p>
+</div>
+
+<div class="search-box">
+<input type="text" id="notesSearch"
+placeholder="Search study notes..."
+onkeyup="searchNotes()">
+</div>
+
+<div class="grid" id="notesGrid">
+
+<div class="card note-card">
+<div class="card-icon">∫</div>
+<h3>Calculus Notes</h3>
+<p>Limits, continuity, derivatives and integration.</p>
+<span class="interest">Mathematics</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+<div class="card note-card">
+<div class="card-icon">🔢</div>
+<h3>Algebra Notes</h3>
+<p>Equations, inequalities, functions and polynomials.</p>
+<span class="interest">Mathematics</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+<div class="card note-card">
+<div class="card-icon">📊</div>
+<h3>Statistics Notes</h3>
+<p>Mean, median, mode, probability and distributions.</p>
+<span class="interest">Statistics</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+<div class="card note-card">
+<div class="card-icon">📐</div>
+<h3>Geometry Notes</h3>
+<p>Triangles, circles, angles and geometric theorems.</p>
+<span class="interest">Geometry</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+<div class="card note-card">
+<div class="card-icon">🌊</div>
+<h3>Differential Equations</h3>
+<p>First-order and higher-order differential equations.</p>
+<span class="interest">Advanced Mathematics</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+<div class="card note-card">
+<div class="card-icon">🧮</div>
+<h3>Numerical Analysis</h3>
+<p>Numerical methods, approximation and error analysis.</p>
+<span class="interest">Computational Mathematics</span>
+<br>
+<a href="#contact" class="card-link">Add PDF Notes →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<script>
+
+function searchNotes() {
+
+    let input = document.getElementById("notesSearch").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".note-card");
+
+    cards.forEach(card => {
+
+        let text = card.innerText.toLowerCase();
+
+        card.style.display = text.includes(input) ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+    
 /* FOOTER */
 
 footer {
@@ -1011,6 +1110,7 @@ footer p {
     <a href="#contact" class="nav-button">Contact</a>
     <a href="#math-quiz">Quiz</a>
     <a href="#formula-library">Formulas</a>
+    <a href="#notes-library">Notes</a>
 </nav>
 
 </div>
