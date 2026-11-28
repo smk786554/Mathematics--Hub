@@ -1080,6 +1080,477 @@ Visit GitHub →
 </div>
 </section>
 
+
+    <!-- MATHEMATICS TOOLS -->
+
+<section id="math-tools" style="background:#08111f;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Interactive <span style="color:#e5b75c;">Mathematics Tools</span></h2>
+<p>Calculate, solve and explore mathematical problems online.</p>
+</div>
+
+<style>
+#math-tools .tool-card {
+    background:#122238;
+    border:1px solid rgba(255,255,255,.1);
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+#math-tools input,
+#math-tools select {
+    width:100%;
+    padding:12px;
+    background:#08111f;
+    color:white;
+    border:1px solid #30445c;
+    border-radius:8px;
+    margin:8px 0;
+    outline:none;
+}
+
+#math-tools button {
+    padding:12px 18px;
+    background:#e5b75c;
+    color:#08111f;
+    font-weight:bold;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+#math-tools button:hover {
+    background:#f5d68b;
+}
+
+#math-tools .result {
+    margin-top:15px;
+    padding:15px;
+    background:#08111f;
+    border-radius:8px;
+    color:#e5b75c;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+#math-tools .tool-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+@media(max-width:700px) {
+    #math-tools .tool-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<div class="tool-grid">
+
+<!-- SCIENTIFIC CALCULATOR -->
+
+<div class="tool-card">
+
+<h3>🧮 Scientific Calculator</h3>
+
+<input type="text" id="calcInput" placeholder="Enter calculation (e.g. 25*4+10)">
+
+<button onclick="calculateMath()">Calculate</button>
+
+<button onclick="clearMathCalc()">Clear</button>
+
+<div class="result" id="calcResult">Result will appear here</div>
+
+<p style="color:#92a4ba;margin-top:10px;font-size:13px;">
+Examples: 25*4, 100/5, 2^3, sqrt(25), sin(30), cos(60), log(100)
+</p>
+
+</div>
+
+
+<!-- QUADRATIC EQUATION SOLVER -->
+
+<div class="tool-card">
+
+<h3>📐 Quadratic Equation Solver</h3>
+
+<p style="color:#92a4ba;">
+Solve: ax² + bx + c = 0
+</p>
+
+<input type="number" id="quadA" placeholder="Enter a">
+<input type="number" id="quadB" placeholder="Enter b">
+<input type="number" id="quadC" placeholder="Enter c">
+
+<button onclick="solveQuadratic()">Solve Equation</button>
+
+<div class="result" id="quadResult">Roots will appear here</div>
+
+</div>
+
+
+<!-- PERCENTAGE CALCULATOR -->
+
+<div class="tool-card">
+
+<h3>🔢 Percentage Calculator</h3>
+
+<p style="color:#92a4ba;">Calculate percentage of a number.</p>
+
+<input type="number" id="percentValue" placeholder="Enter number">
+
+<input type="number" id="percentRate" placeholder="Enter percentage">
+
+<button onclick="calculatePercentage()">Calculate</button>
+
+<div class="result" id="percentResult">Result will appear here</div>
+
+</div>
+
+
+<!-- STATISTICS CALCULATOR -->
+
+<div class="tool-card">
+
+<h3>📊 Statistics Calculator</h3>
+
+<p style="color:#92a4ba;">
+Enter numbers separated by commas.
+</p>
+
+<input type="text" id="statsInput" placeholder="10,20,30,40,50">
+
+<button onclick="calculateStatistics()">Calculate Statistics</button>
+
+<div class="result" id="statsResult">Statistics will appear here</div>
+
+</div>
+
+
+<!-- UNIT CONVERTER -->
+
+<div class="tool-card">
+
+<h3>🔄 Unit Converter</h3>
+
+<input type="number" id="unitValue" placeholder="Enter value">
+
+<select id="unitType">
+
+<option value="km-mi">Kilometers to Miles</option>
+<option value="mi-km">Miles to Kilometers</option>
+<option value="m-ft">Meters to Feet</option>
+<option value="ft-m">Feet to Meters</option>
+<option value="cm-in">Centimeters to Inches</option>
+<option value="in-cm">Inches to Centimeters</option>
+<option value="kg-lb">Kilograms to Pounds</option>
+<option value="lb-kg">Pounds to Kilograms</option>
+<option value="c-f">Celsius to Fahrenheit</option>
+<option value="f-c">Fahrenheit to Celsius</option>
+
+</select>
+
+<button onclick="convertUnits()">Convert</button>
+
+<div class="result" id="unitResult">Conversion will appear here</div>
+
+</div>
+
+
+<!-- AVERAGE CALCULATOR -->
+
+<div class="tool-card">
+
+<h3>📈 Mean Calculator</h3>
+
+<input type="text" id="meanInput" placeholder="Enter numbers: 5,10,15,20">
+
+<button onclick="calculateMean()">Calculate Mean</button>
+
+<div class="result" id="meanResult">Mean will appear here</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<script>
+
+/* SCIENTIFIC CALCULATOR */
+
+function calculateMath() {
+
+    let input = document.getElementById("calcInput").value;
+
+    try {
+
+        let expression = input
+        .replace(/sqrt\(/gi, "Math.sqrt(")
+        .replace(/sin\(/gi, "Math.sin(")
+        .replace(/cos\(/gi, "Math.cos(")
+        .replace(/tan\(/gi, "Math.tan(")
+        .replace(/log\(/gi, "Math.log10(")
+        .replace(/ln\(/gi, "Math.log(")
+        .replace(/abs\(/gi, "Math.abs(")
+        .replace(/pi/gi, "Math.PI")
+        .replace(/\^/g, "**");
+
+        if(!/^[0-9+\-*/().\s%MathPIa-zA-Z]*$/.test(expression)) {
+            throw new Error("Invalid expression");
+        }
+
+        let result = Function('"use strict"; return (' + expression + ')')();
+
+        if(!Number.isFinite(result)) {
+            throw new Error("Invalid calculation");
+        }
+
+        document.getElementById("calcResult").innerText =
+        "Answer: " + result;
+
+    } catch(error) {
+
+        document.getElementById("calcResult").innerText =
+        "Please enter a valid mathematical expression.";
+
+    }
+
+}
+
+function clearMathCalc() {
+
+    document.getElementById("calcInput").value = "";
+
+    document.getElementById("calcResult").innerText =
+    "Result will appear here";
+
+}
+
+
+/* QUADRATIC SOLVER */
+
+function solveQuadratic() {
+
+    let a = Number(document.getElementById("quadA").value);
+    let b = Number(document.getElementById("quadB").value);
+    let c = Number(document.getElementById("quadC").value);
+
+    let result = document.getElementById("quadResult");
+
+    if(a === 0) {
+
+        result.innerText = "Coefficient a must not be zero.";
+
+        return;
+
+    }
+
+    let discriminant = b*b - 4*a*c;
+
+    if(discriminant > 0) {
+
+        let x1 = (-b + Math.sqrt(discriminant))/(2*a);
+        let x2 = (-b - Math.sqrt(discriminant))/(2*a);
+
+        result.innerHTML =
+        "Two real roots:<br>x₁ = " + x1 +
+        "<br>x₂ = " + x2;
+
+    }
+
+    else if(discriminant === 0) {
+
+        let x = -b/(2*a);
+
+        result.innerHTML =
+        "One repeated root:<br>x = " + x;
+
+    }
+
+    else {
+
+        let real = -b/(2*a);
+        let imaginary = Math.sqrt(-discriminant)/(2*a);
+
+        result.innerHTML =
+        "Complex roots:<br>" +
+        "x₁ = " + real + " + " + imaginary + "i<br>" +
+        "x₂ = " + real + " - " + imaginary + "i";
+
+    }
+
+}
+
+
+/* PERCENTAGE CALCULATOR */
+
+function calculatePercentage() {
+
+    let value = Number(document.getElementById("percentValue").value);
+    let rate = Number(document.getElementById("percentRate").value);
+
+    let result = (value * rate)/100;
+
+    document.getElementById("percentResult").innerText =
+    rate + "% of " + value + " = " + result;
+
+}
+
+
+/* STATISTICS CALCULATOR */
+
+function calculateStatistics() {
+
+    let input = document.getElementById("statsInput").value;
+
+    let numbers = input.split(",").map(Number);
+
+    if(numbers.length === 0 || numbers.some(n => !Number.isFinite(n))) {
+
+        document.getElementById("statsResult").innerText =
+        "Please enter valid numbers.";
+
+        return;
+
+    }
+
+    numbers.sort((a,b) => a-b);
+
+    let sum = numbers.reduce((a,b) => a+b,0);
+
+    let mean = sum/numbers.length;
+
+    let median;
+
+    if(numbers.length % 2 === 0) {
+
+        median =
+        (numbers[numbers.length/2 - 1] +
+        numbers[numbers.length/2])/2;
+
+    } else {
+
+        median = numbers[Math.floor(numbers.length/2)];
+
+    }
+
+    let min = numbers[0];
+    let max = numbers[numbers.length-1];
+
+    let variance = numbers.reduce((total,n) => {
+        return total + Math.pow(n-mean,2);
+    },0)/numbers.length;
+
+    let sd = Math.sqrt(variance);
+
+    document.getElementById("statsResult").innerHTML =
+    "Count: " + numbers.length +
+    "<br>Sum: " + sum +
+    "<br>Mean: " + mean +
+    "<br>Median: " + median +
+    "<br>Minimum: " + min +
+    "<br>Maximum: " + max +
+    "<br>Variance: " + variance +
+    "<br>Standard Deviation: " + sd;
+
+}
+
+
+/* UNIT CONVERTER */
+
+function convertUnits() {
+
+    let value = Number(document.getElementById("unitValue").value);
+
+    let type = document.getElementById("unitType").value;
+
+    let result;
+
+    switch(type) {
+
+        case "km-mi":
+            result = value * 0.621371;
+            break;
+
+        case "mi-km":
+            result = value * 1.60934;
+            break;
+
+        case "m-ft":
+            result = value * 3.28084;
+            break;
+
+        case "ft-m":
+            result = value * 0.3048;
+            break;
+
+        case "cm-in":
+            result = value * 0.393701;
+            break;
+
+        case "in-cm":
+            result = value * 2.54;
+            break;
+
+        case "kg-lb":
+            result = value * 2.20462;
+            break;
+
+        case "lb-kg":
+            result = value * 0.453592;
+            break;
+
+        case "c-f":
+            result = (value * 9/5) + 32;
+            break;
+
+        case "f-c":
+            result = (value - 32) * 5/9;
+            break;
+
+    }
+
+    document.getElementById("unitResult").innerText =
+    "Converted Value: " + result;
+
+}
+
+
+/* MEAN CALCULATOR */
+
+function calculateMean() {
+
+    let input = document.getElementById("meanInput").value;
+
+    let numbers = input.split(",").map(Number);
+
+    if(numbers.length === 0 || numbers.some(n => !Number.isFinite(n))) {
+
+        document.getElementById("meanResult").innerText =
+        "Please enter valid numbers.";
+
+        return;
+
+    }
+
+    let sum = numbers.reduce((a,b) => a+b,0);
+
+    let mean = sum/numbers.length;
+
+    document.getElementById("meanResult").innerText =
+    "Sum: " + sum + " | Mean: " + mean;
+
+}
+
+</script>
 <!-- FOOTER -->
 
 <footer>
