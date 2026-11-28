@@ -1432,6 +1432,170 @@ function clearMathGraph() {
 
 
     
+<!-- MATHEMATICS PRACTICE TEST -->
+<section id="practice-test" style="padding:60px 20px; background:#f4f6fa; color:#14213d;">
+  <div style="max-width:800px; margin:auto;">
+    <h2 style="text-align:center; font-size:32px;">Mathematics Practice Test</h2>
+    <p style="text-align:center; color:#64748b;">Test your knowledge and check your performance.</p>
+
+    <div id="test-area" style="background:white; padding:25px; border-radius:15px; margin-top:25px; box-shadow:0 5px 20px #00000010;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <strong id="test-progress">Question 1 of 5</strong>
+        <strong id="test-score">Score: 0</strong>
+      </div>
+
+      <div style="height:8px; background:#e2e8f0; border-radius:10px; margin:15px 0 25px;">
+        <div id="test-progress-bar" style="height:8px; width:20%; background:#eab308; border-radius:10px;"></div>
+      </div>
+
+      <h3 id="test-question" style="margin-bottom:20px;"></h3>
+      <div id="test-options" style="display:grid; gap:12px;"></div>
+      <p id="test-feedback" style="font-weight:bold; margin-top:20px;"></p>
+
+      <button id="test-next" onclick="nextPracticeQuestion()" style="background:#14213d; color:white; padding:12px 25px; border:0; border-radius:8px; cursor:pointer; margin-top:15px;" disabled>
+        Next Question
+      </button>
+    </div>
+
+    <div id="test-result" style="display:none; background:white; padding:30px; border-radius:15px; margin-top:25px; text-align:center;">
+      <h3 style="color:#16a34a;">Test Completed!</h3>
+      <h2 id="final-marks" style="font-size:35px;"></h2>
+      <p id="final-message"></p>
+      <button onclick="restartPracticeTest()" style="background:#eab308; color:#14213d; padding:12px 25px; border:0; border-radius:8px; cursor:pointer; font-weight:bold;">
+        Try Again
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const questions = [
+    {
+      q:"What is 15 × 4?",
+      options:["45","50","60","65"],
+      answer:2
+    },
+    {
+      q:"What is the derivative of x³?",
+      options:["x²","3x²","3x","x⁴"],
+      answer:1
+    },
+    {
+      q:"What is the value of π approximately?",
+      options:["2.14","3.14","4.13","3.41"],
+      answer:1
+    },
+    {
+      q:"What is the mean of 2, 4, 6, 8?",
+      options:["4","5","6","8"],
+      answer:1
+    },
+    {
+      q:"What is the integral of 1 with respect to x?",
+      options:["0","1","x + C","x² + C"],
+      answer:2
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function showQuestion() {
+    const q = questions[current];
+    answered = false;
+
+    document.getElementById("test-progress").textContent =
+      "Question " + (current + 1) + " of " + questions.length;
+    document.getElementById("test-score").textContent = "Score: " + score;
+    document.getElementById("test-progress-bar").style.width =
+      ((current + 1) / questions.length * 100) + "%";
+    document.getElementById("test-question").textContent = q.q;
+    document.getElementById("test-feedback").textContent = "";
+    document.getElementById("test-next").disabled = true;
+    document.getElementById("test-next").textContent =
+      current === questions.length - 1 ? "View Result" : "Next Question";
+
+    const options = document.getElementById("test-options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.style.cssText =
+        "padding:14px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; text-align:left; cursor:pointer; font-size:16px; color:#14213d;";
+      button.addEventListener("click", () => selectAnswer(index));
+      options.appendChild(button);
+    });
+  }
+
+  function selectAnswer(index) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.getElementById("test-options").children;
+    const feedback = document.getElementById("test-feedback");
+
+    if (index === q.answer) {
+      score++;
+      feedback.textContent = "Correct! Well done.";
+      feedback.style.color = "#16a34a";
+    } else {
+      feedback.textContent = "Incorrect. Correct answer: " + q.options[q.answer];
+      feedback.style.color = "#dc2626";
+    }
+
+    Array.from(buttons).forEach((button, i) => {
+      button.disabled = true;
+      if (i === q.answer) button.style.background = "#bbf7d0";
+      else if (i === index) button.style.background = "#fecaca";
+    });
+
+    document.getElementById("test-score").textContent = "Score: " + score;
+    document.getElementById("test-next").disabled = false;
+  }
+
+  window.nextPracticeQuestion = function () {
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+      current++;
+      showQuestion();
+    } else {
+      showResult();
+    }
+  };
+
+  function showResult() {
+    document.getElementById("test-area").style.display = "none";
+    document.getElementById("test-result").style.display = "block";
+
+    const percentage = Math.round(score / questions.length * 100);
+    document.getElementById("final-marks").textContent =
+      score + " / " + questions.length + " (" + percentage + "%)";
+
+    document.getElementById("final-message").textContent =
+      percentage >= 80 ? "Excellent performance! Keep it up." :
+      percentage >= 60 ? "Good work! Keep practicing." :
+      "Keep learning and try the test again.";
+  }
+
+  window.restartPracticeTest = function () {
+    current = 0;
+    score = 0;
+    document.getElementById("test-area").style.display = "block";
+    document.getElementById("test-result").style.display = "none";
+    showQuestion();
+  };
+
+  showQuestion();
+})();
+</script>
+
+
+    
 /* FOOTER */
 
 footer {
@@ -1574,7 +1738,7 @@ footer p {
     <a href="#daily-challenge">Daily Challenge</a>
 <a href="#learning-roadmap">Learning Roadmap</a>
 <a href="#flashcards">Flashcards</a>
-
+<a href="#practice-test">Practice Test</a>
 
     
 </nav>
