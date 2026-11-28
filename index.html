@@ -1154,6 +1154,122 @@ function clearMathGraph() {
 </script>
 
     
+<!-- DAILY MATHEMATICS CHALLENGE -->
+<section id="daily-challenge" style="padding:60px 20px; background:#101c32; color:white; text-align:center;">
+  <div style="max-width:750px; margin:auto;">
+    <h2 style="color:#f5c542; font-size:32px;">Daily Mathematics Challenge</h2>
+    <p style="color:#d1d5db;">Test your mathematical knowledge with a daily question.</p>
+
+    <div style="background:#1c2b45; padding:30px; border-radius:15px; margin-top:25px;">
+      <p id="challenge-day" style="color:#f5c542; font-weight:bold;"></p>
+      <h3 id="challenge-question" style="font-size:23px; margin:20px 0;"></h3>
+
+      <div id="challenge-options" style="display:grid; gap:12px;"></div>
+
+      <p id="challenge-feedback" style="margin-top:20px; font-weight:bold;"></p>
+      <button onclick="nextDailyChallenge()" style="background:#f5c542; color:#101c32; border:0; padding:12px 25px; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:15px;">
+        Next Question
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const questions = [
+    {
+      q: "What is the derivative of x²?",
+      options: ["x", "2x", "x²", "2"],
+      answer: 1
+    },
+    {
+      q: "What is the value of √144?",
+      options: ["10", "11", "12", "14"],
+      answer: 2
+    },
+    {
+      q: "What is the value of 5! (5 factorial)?",
+      options: ["25", "60", "100", "120"],
+      answer: 3
+    },
+    {
+      q: "What is the integral of 2x?",
+      options: ["x² + C", "2x² + C", "x + C", "2 + C"],
+      answer: 0
+    },
+    {
+      q: "What is the sum of angles in a triangle?",
+      options: ["90°", "180°", "270°", "360°"],
+      answer: 1
+    },
+    {
+      q: "What is the probability of getting heads in a fair coin toss?",
+      options: ["0", "1", "1/2", "1/4"],
+      answer: 2
+    },
+    {
+      q: "What is the value of sin(90°)?",
+      options: ["0", "1", "-1", "1/2"],
+      answer: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answered = false;
+
+  function showQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById("challenge-day").textContent =
+      "Challenge " + (currentQuestion + 1) + " of " + questions.length;
+
+    document.getElementById("challenge-question").textContent = q.q;
+    document.getElementById("challenge-feedback").textContent = "";
+    document.getElementById("challenge-options").innerHTML = "";
+    answered = false;
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.style.cssText =
+        "padding:14px; border:1px solid #f5c542; border-radius:8px; background:#263852; color:white; cursor:pointer; font-size:16px;";
+      button.addEventListener("click", () => checkAnswer(index));
+      document.getElementById("challenge-options").appendChild(button);
+    });
+  }
+
+  function checkAnswer(selected) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentQuestion];
+    const feedback = document.getElementById("challenge-feedback");
+    const buttons = document.getElementById("challenge-options").children;
+
+    if (selected === q.answer) {
+      feedback.textContent = "Correct! Excellent work.";
+      feedback.style.color = "#4ade80";
+    } else {
+      feedback.textContent = "Incorrect. Correct answer: " + q.options[q.answer];
+      feedback.style.color = "#f87171";
+    }
+
+    Array.from(buttons).forEach((button, index) => {
+      button.disabled = true;
+      if (index === q.answer) button.style.background = "#166534";
+      else if (index === selected) button.style.background = "#991b1b";
+    });
+  }
+
+  window.nextDailyChallenge = function () {
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    showQuestion();
+  };
+
+  showQuestion();
+})();
+</script>
+
+    
 /* FOOTER */
 
 footer {
@@ -1293,6 +1409,7 @@ footer p {
     <a href="#formula-library">Formulas</a>
     <a href="#notes-library">Notes</a>
     <a href="#graph-plotter">Graph Plotter</a>
+    <a href="#daily-challenge">Daily Challenge</a>
 </nav>
 
 </div>
