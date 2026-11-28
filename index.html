@@ -972,6 +972,187 @@ function searchNotes() {
 
 </script>
 
+
+    <!-- MATHEMATICAL GRAPH PLOTTER -->
+
+<section id="graph-plotter" style="background:#08111f;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematical <span style="color:#e5b75c;">Graph Plotter</span></h2>
+<p>Enter a mathematical function and visualize its graph.</p>
+</div>
+
+<div class="card" style="max-width:850px;margin:auto;">
+
+<h3>Enter Function</h3>
+
+<input
+type="text"
+id="graphFunction"
+placeholder="Example: x^2, 2*x+3, sin(x)"
+style="width:100%;padding:14px;margin:15px 0;background:#08111f;color:white;border:1px solid #30445c;border-radius:8px;"
+>
+
+<button onclick="drawMathGraph()" class="btn btn-primary">
+Draw Graph
+</button>
+
+<button onclick="clearMathGraph()" class="btn btn-secondary">
+Clear
+</button>
+
+<p style="color:#92a4ba;margin-top:15px;font-size:13px;">
+Supported functions: x^2, x^3, sin(x), cos(x), tan(x), sqrt(x), log(x), abs(x)
+</p>
+
+<div style="background:white;border-radius:10px;padding:10px;margin-top:25px;">
+<canvas id="mathCanvas" width="750" height="400"
+style="width:100%;height:auto;display:block;"></canvas>
+</div>
+
+<p id="graphMessage" style="color:#e5b75c;margin-top:15px;">
+Enter a function to display its graph.
+</p>
+
+</div>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+let mathChart = null;
+
+function drawMathGraph() {
+
+    const input = document.getElementById("graphFunction").value.trim();
+
+    const message = document.getElementById("graphMessage");
+
+    if(!input) {
+        message.innerText = "Please enter a mathematical function.";
+        return;
+    }
+
+    try {
+
+        let expression = input
+        .replace(/\^/g, "**")
+        .replace(/\bpi\b/gi, "Math.PI")
+        .replace(/\be\b/g, "Math.E")
+        .replace(/\bsin\(/gi, "Math.sin(")
+        .replace(/\bcos\(/gi, "Math.cos(")
+        .replace(/\btan\(/gi, "Math.tan(")
+        .replace(/\bsqrt\(/gi, "Math.sqrt(")
+        .replace(/\blog\(/gi, "Math.log10(")
+        .replace(/\bln\(/gi, "Math.log(")
+        .replace(/\babs\(/gi, "Math.abs(")
+        .replace(/\bexp\(/gi, "Math.exp(");
+
+        if(!/^[0-9x+\-*/().,\sMathPIE]*$/i.test(expression)) {
+            throw new Error("Invalid function");
+        }
+
+        const fn = new Function("x", '"use strict"; return (' + expression + ');');
+
+        const labels = [];
+        const values = [];
+
+        for(let x = -10; x <= 10; x += 0.2) {
+
+            labels.push(Number(x.toFixed(1)));
+
+            let y = fn(x);
+
+            values.push(
+                Number.isFinite(y) && Math.abs(y) < 1000
+                ? y
+                : null
+            );
+
+        }
+
+        if(mathChart) {
+            mathChart.destroy();
+        }
+
+        mathChart = new Chart(
+            document.getElementById("mathCanvas"),
+            {
+                type:"line",
+
+                data:{
+                    labels:labels,
+
+                    datasets:[{
+                        label:"y = " + input,
+                        data:values,
+                        borderColor:"#d49b32",
+                        borderWidth:2,
+                        pointRadius:0,
+                        tension:0.1,
+                        spanGaps:false
+                    }]
+                },
+
+                options:{
+                    responsive:true,
+
+                    plugins:{
+                        legend:{
+                            display:true
+                        }
+                    },
+
+                    scales:{
+                        x:{
+                            title:{
+                                display:true,
+                                text:"X Axis"
+                            }
+                        },
+
+                        y:{
+                            title:{
+                                display:true,
+                                text:"Y Axis"
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+        message.innerText = "Graph successfully generated!";
+
+    } catch(error) {
+
+        message.innerText =
+        "Invalid function. Please check your mathematical expression.";
+
+    }
+
+}
+
+function clearMathGraph() {
+
+    document.getElementById("graphFunction").value = "";
+
+    if(mathChart) {
+        mathChart.destroy();
+        mathChart = null;
+    }
+
+    document.getElementById("graphMessage").innerText =
+    "Graph cleared. Enter another function.";
+
+}
+
+</script>
+
     
 /* FOOTER */
 
@@ -1111,6 +1292,7 @@ footer p {
     <a href="#math-quiz">Quiz</a>
     <a href="#formula-library">Formulas</a>
     <a href="#notes-library">Notes</a>
+    <a href="#graph-plotter">Graph Plotter</a>
 </nav>
 
 </div>
