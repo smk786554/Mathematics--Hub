@@ -439,7 +439,35 @@ footer a:hover {
   }
 }
 
-      
+  /* Improved Navigation */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul li a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--gold);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}    
   </style>
 </head>
 <body>
