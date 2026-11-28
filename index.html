@@ -474,7 +474,248 @@ section {
     color: var(--muted);
     margin-bottom: 25px;
 }
+<!-- MATHEMATICS QUIZ -->
 
+<section id="math-quiz" style="background:#101d30;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematics <span style="color:#e5b75c;">Quiz</span></h2>
+<p>Test your mathematical knowledge with interactive MCQs.</p>
+</div>
+
+<div style="max-width:700px;margin:auto;background:#122238;padding:30px;border-radius:15px;border:1px solid rgba(255,255,255,.1);">
+
+<h3 id="questionNumber" style="color:#e5b75c;">Question 1</h3>
+
+<h2 id="quizQuestion" style="margin:20px 0;">What is 5 + 5?</h2>
+
+<div id="quizOptions"></div>
+
+<div id="quizFeedback" style="margin-top:20px;color:#e5b75c;"></div>
+
+<button id="nextQuestion" onclick="nextQuizQuestion()" style="display:none;background:#e5b75c;color:#08111f;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;margin-top:20px;font-weight:bold;">
+Next Question
+</button>
+
+<div id="quizResult" style="display:none;text-align:center;margin-top:25px;">
+<h2>Your Final Score</h2>
+<h1 id="finalScore" style="color:#e5b75c;"></h1>
+<button onclick="restartQuiz()" style="background:#e5b75c;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
+Try Again
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<style>
+.quiz-option {
+display:block;
+width:100%;
+text-align:left;
+padding:14px;
+margin:10px 0;
+background:#08111f;
+color:white;
+border:1px solid #30445c;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+.quiz-option:hover:not(:disabled) {
+border-color:#e5b75c;
+}
+.quiz-option:disabled {
+cursor:not-allowed;
+opacity:0.9;
+}
+</style>
+
+<script>
+
+const quizQuestions = [
+
+{
+question:"What is 5 + 5?",
+options:["8","10","12","15"],
+answer:1
+},
+
+{
+question:"What is the square root of 81?",
+options:["7","8","9","10"],
+answer:2
+},
+
+{
+question:"What is 10 × 6?",
+options:["50","55","60","65"],
+answer:2
+},
+
+{
+question:"What is the derivative of x²?",
+options:["x","2x","x³","2"],
+answer:1
+},
+
+{
+question:"What is 25% of 200?",
+options:["25","40","50","75"],
+answer:2
+},
+
+{
+question:"What is the value of π approximately?",
+options:["2.14","3.14","4.14","5.14"],
+answer:1
+},
+
+{
+question:"What is 12 ÷ 3?",
+options:["2","3","4","6"],
+answer:2
+},
+
+{
+question:"What is the sum of angles in a triangle?",
+options:["90°","180°","270°","360°"],
+answer:1
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuizQuestion() {
+
+answered = false;
+
+let q = quizQuestions[currentQuestion];
+
+document.getElementById("questionNumber").innerText =
+"Question " + (currentQuestion + 1) + " of " + quizQuestions.length;
+
+document.getElementById("quizQuestion").innerText = q.question;
+
+document.getElementById("quizFeedback").innerText = "";
+
+document.getElementById("nextQuestion").style.display = "none";
+
+let optionsHTML = "";
+
+q.options.forEach((option,index) => {
+
+optionsHTML += `
+<button class="quiz-option" onclick="checkQuizAnswer(${index})">
+${String.fromCharCode(65+index)}. ${option}
+</button>
+`;
+
+});
+
+document.getElementById("quizOptions").innerHTML = optionsHTML;
+
+}
+
+function checkQuizAnswer(selected) {
+
+if(answered) return;
+
+answered = true;
+
+let q = quizQuestions[currentQuestion];
+
+let buttons = document.querySelectorAll(".quiz-option");
+
+buttons.forEach((button,index) => {
+
+button.disabled = true;
+
+if(index === q.answer) {
+button.style.borderColor = "#28c76f";
+}
+
+});
+
+if(selected === q.answer) {
+
+score++;
+
+document.getElementById("quizFeedback").innerText =
+"Correct Answer! Well done.";
+
+} else {
+
+document.getElementById("quizFeedback").innerText =
+"Incorrect. Correct answer: " + q.options[q.answer];
+
+}
+
+if(currentQuestion < quizQuestions.length - 1) {
+
+document.getElementById("nextQuestion").style.display = "inline-block";
+
+} else {
+
+document.getElementById("nextQuestion").innerText = "View Result";
+document.getElementById("nextQuestion").style.display = "inline-block";
+
+}
+
+}
+
+function nextQuizQuestion() {
+
+if(!answered) return;
+
+currentQuestion++;
+
+if(currentQuestion < quizQuestions.length) {
+
+showQuizQuestion();
+
+} else {
+
+document.getElementById("quizOptions").style.display = "none";
+document.getElementById("quizQuestion").style.display = "none";
+document.getElementById("questionNumber").style.display = "none";
+document.getElementById("quizFeedback").style.display = "none";
+document.getElementById("nextQuestion").style.display = "none";
+
+document.getElementById("quizResult").style.display = "block";
+
+document.getElementById("finalScore").innerText =
+score + " / " + quizQuestions.length;
+
+}
+
+}
+
+function restartQuiz() {
+
+currentQuestion = 0;
+score = 0;
+
+document.getElementById("quizOptions").style.display = "block";
+document.getElementById("quizQuestion").style.display = "block";
+document.getElementById("questionNumber").style.display = "block";
+document.getElementById("quizFeedback").style.display = "block";
+
+document.getElementById("quizResult").style.display = "none";
+
+showQuizQuestion();
+
+}
+
+showQuizQuestion();
+
+</script>
 /* FOOTER */
 
 footer {
@@ -610,6 +851,7 @@ footer p {
 <a href="#math-tools">Tools</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-button">Contact</a>
+    <a href="#math-quiz">Quiz</a>
 </nav>
 
 </div>
