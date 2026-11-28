@@ -209,6 +209,236 @@ a {
   }
 }
   
+/* ===== Mathematics--Hub Improvements ===== */
+
+/* Logo and Navbar */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-link img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.logo-text {
+  color: #d4af37;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo-text span {
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+}
+
+/* Hero Section */
+.hero-content {
+  max-width: 900px;
+  margin: auto;
+}
+
+.hero-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #d4af37;
+}
+
+/* Buttons */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-primary {
+  background: #d4af37;
+  color: #0b1120;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #d4af37;
+}
+
+.btn-secondary:hover {
+  background: #d4af37;
+  color: #0b1120;
+}
+
+/* Features Grid */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  max-width: 1150px;
+  margin: 40px auto 0;
+}
+
+.feature-card {
+  background: #151f33;
+  border: 1px solid rgba(212,175,55,.25);
+  border-radius: 12px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
+
+.feature-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 15px;
+}
+
+/* Section Titles */
+.section-title {
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+}
+
+.section-title h2 {
+  margin-bottom: 15px;
+}
+
+/* Topics */
+.topics {
+  text-align: center;
+  background: #151f33;
+}
+
+.topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  max-width: 1000px;
+  margin: 35px auto 0;
+}
+
+.tag {
+  background: #0b1120;
+  border: 1px solid #d4af37;
+  color: #f1f5f9;
+  padding: 10px 18px;
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.tag:hover {
+  background: #d4af37;
+  color: #0b1120;
+}
+
+/* CTA */
+.cta-section {
+  text-align: center;
+  background: #0b1120;
+}
+
+.cta-section p {
+  max-width: 750px;
+  margin: auto;
+}
+
+/* Research Cards */
+.research-card h3 {
+  color: #d4af37;
+  margin: 15px 0;
+}
+
+.research-card p {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+.footer-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+footer a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(212,175,55,.2);
+}
+
+/* Mobile Improvements */
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 20px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .topic-tags {
+    gap: 10px;
+  }
+
+  .tag {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+
       
   </style>
 </head>
