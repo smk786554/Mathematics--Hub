@@ -1330,6 +1330,107 @@ function clearMathGraph() {
   </div>
 </section>
 
+
+<!-- MATHEMATICS FLASHCARDS -->
+<section id="flashcards" style="padding:60px 20px; background:#101c32; color:white;">
+  <div style="max-width:850px; margin:auto; text-align:center;">
+    <h2 style="font-size:32px; color:#f5c542;">Mathematics Flashcards</h2>
+    <p style="color:#cbd5e1;">Learn important mathematical concepts with interactive cards.</p>
+
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:25px 0;">
+      <button onclick="filterMathCards('All')" class="flash-filter">All</button>
+      <button onclick="filterMathCards('Algebra')" class="flash-filter">Algebra</button>
+      <button onclick="filterMathCards('Calculus')" class="flash-filter">Calculus</button>
+      <button onclick="filterMathCards('Geometry')" class="flash-filter">Geometry</button>
+      <button onclick="filterMathCards('Statistics')" class="flash-filter">Statistics</button>
+    </div>
+
+    <div id="flashcard-box" onclick="flipMathCard()" style="background:#1e3150; border:2px solid #f5c542; border-radius:18px; padding:45px 20px; min-height:190px; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; box-shadow:0 8px 25px #0003;">
+      <p id="flashcard-category" style="color:#f5c542; font-weight:bold;"></p>
+      <h3 id="flashcard-content" style="font-size:25px; margin:15px 0;"></h3>
+      <p style="color:#cbd5e1;">Click the card to reveal the answer</p>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:15px; margin-top:25px; flex-wrap:wrap;">
+      <button onclick="previousMathCard()" class="flash-control">Previous</button>
+      <span id="flashcard-count" style="align-self:center; color:#f5c542;"></span>
+      <button onclick="nextMathCard()" class="flash-control">Next</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.flash-filter, .flash-control {
+  background:#f5c542;
+  color:#101c32;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.flash-filter:hover, .flash-control:hover {
+  background:white;
+}
+</style>
+
+<script>
+(function () {
+  const cards = [
+    {category:"Algebra", question:"What is a variable?", answer:"A symbol, usually a letter, that represents an unknown or changing value."},
+    {category:"Algebra", question:"What is a quadratic equation?", answer:"An equation of the form ax² + bx + c = 0, where a is not zero."},
+    {category:"Calculus", question:"What is differentiation?", answer:"The process of finding the derivative of a function, which measures its rate of change."},
+    {category:"Calculus", question:"What is integration?", answer:"The process of finding an integral, often used to calculate area or accumulated quantities."},
+    {category:"Geometry", question:"What is the area of a circle?", answer:"A = πr², where r is the radius."},
+    {category:"Geometry", question:"What is the Pythagorean theorem?", answer:"For a right triangle: a² + b² = c²."},
+    {category:"Statistics", question:"What is the mean?", answer:"The sum of all values divided by the total number of values."},
+    {category:"Statistics", question:"What is the median?", answer:"The middle value when data is arranged in ascending or descending order."}
+  ];
+
+  let filteredCards = cards;
+  let current = 0;
+  let showingAnswer = false;
+
+  function renderCard() {
+    const card = filteredCards[current];
+    document.getElementById("flashcard-category").textContent = card.category;
+    document.getElementById("flashcard-content").textContent =
+      showingAnswer ? card.answer : card.question;
+    document.getElementById("flashcard-count").textContent =
+      (current + 1) + " / " + filteredCards.length;
+  }
+
+  window.flipMathCard = function () {
+    showingAnswer = !showingAnswer;
+    renderCard();
+  };
+
+  window.nextMathCard = function () {
+    current = (current + 1) % filteredCards.length;
+    showingAnswer = false;
+    renderCard();
+  };
+
+  window.previousMathCard = function () {
+    current = (current - 1 + filteredCards.length) % filteredCards.length;
+    showingAnswer = false;
+    renderCard();
+  };
+
+  window.filterMathCards = function (category) {
+    filteredCards = category === "All"
+      ? cards
+      : cards.filter(card => card.category === category);
+    current = 0;
+    showingAnswer = false;
+    renderCard();
+  };
+
+  renderCard();
+})();
+</script>
+
+
     
 /* FOOTER */
 
@@ -1472,7 +1573,7 @@ footer p {
     <a href="#graph-plotter">Graph Plotter</a>
     <a href="#daily-challenge">Daily Challenge</a>
 <a href="#learning-roadmap">Learning Roadmap</a>
-
+<a href="#flashcards">Flashcards</a>
 
 
     
