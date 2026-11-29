@@ -2668,7 +2668,9 @@ function calculateStatistics() {
 
     let input = document.getElementById("statsInput").value;
 
-    let numbers = input.split(",").map(Number);
+    let values = input.split(",").map(v => v.trim());
+
+let numbers = values.map(Number);
 
     if(numbers.length === 0 || numbers.some(n => !Number.isFinite(n))) {
 
