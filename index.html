@@ -2783,18 +2783,21 @@ function convertUnits() {
 }
 
 
+
 /* MEAN CALCULATOR */
 
 function calculateMean() {
 
     let input = document.getElementById("meanInput").value;
 
-    let numbers = input.split(",").map(Number);
+    let values = input.split(",").map(v => v.trim());
+
+    let numbers = values.map(Number);
 
     if (
-    input.trim() === "" ||
-    values.some(v => v === "" || !Number.isFinite(Number(v)))
-) {
+        input.trim() === "" ||
+        values.some(v => v === "" || !Number.isFinite(Number(v)))
+    ) {
 
         document.getElementById("meanResult").innerText =
         "Please enter valid numbers.";
@@ -2803,9 +2806,9 @@ function calculateMean() {
 
     }
 
-    let sum = numbers.reduce((a,b) => a+b,0);
+    let sum = numbers.reduce((a, b) => a + b, 0);
 
-    let mean = sum/numbers.length;
+    let mean = sum / numbers.length;
 
     document.getElementById("meanResult").innerText =
     "Sum: " + sum + " | Mean: " + mean;
