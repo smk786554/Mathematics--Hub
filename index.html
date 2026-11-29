@@ -2500,25 +2500,88 @@ function calculateMath() {
         if(!/^[0-9+\-*/().\s%MathPIa-zA-Z]*$/.test(expression)) {
             throw new Error("Invalid expression");
         }
+let result;
 
-        let result = Function('"use strict"; return (' + expression + ')')();
+try {
+    const allowed = /^[0-9+\-*/().%\s]+$/;
 
-        if(!Number.isFinite(result)) {
+    if (!allowed.test(expression)) {
+        throw new Error("Invalid characters");
+    }
+
+    const tokens = expression.match(/\d*\.?\d+|[+\-*/()%]/g);
+
+    if (!tokens || tokens.join("") !== expression.replace(/\s/g, "")) {
+        throw new Error("Invalid expression");
+    }
+
+    const calculate = (tokens) => {
+        let pos = 0;
+
+        function factor() {
+            const token = tokens[pos++];
+
+            if (token === "+") return factor();
+            if (token === "-") return -factor();
+
+            if (token === "(") {
+                const value = addSub();
+                if (tokens[pos++] !== ")") throw new Error("Missing )");
+                return value;
+            }
+
+            const value = Number(token);
+            if (!Number.isFinite(value)) throw new Error("Invalid number");
+            return value;
+        }
+
+        function multiplyDivide() {
+            let value = factor();
+
+            while (["*", "/", "%"].includes(tokens[pos])) {
+                const op = tokens[pos++];
+                const next = factor();
+
+                if ((op === "/" || op === "%") && next === 0) {
+                    throw new Error("Cannot divide by zero");
+                }
+
+                if (op === "*") value *= next;
+                if (op === "/") value /= next;
+                if (op === "%") value %= next;
+            }
+            return value;
+        }
+
+        function addSub() {
+            let value = multiplyDivide();
+
+            while (tokens[pos] === "+" || tokens[pos] === "-") {
+                const op = tokens[pos++];
+                const next = multiplyDivide();
+                value = op === "+" ? value + next : value - next;
+            }
+            return value;
+        }
+
+        const answer = addSub();
+
+        if (pos !== tokens.length || !Number.isFinite(answer)) {
             throw new Error("Invalid calculation");
         }
 
-        document.getElementById("calcResult").innerText =
+        return answer;
+    };
+
+    result = calculate(tokens);
+
+    document.getElementById("calcResult").innerText =
         "Answer: " + result;
 
-    } catch(error) {
-
-        document.getElementById("calcResult").innerText =
+} catch(error) {
+    document.getElementById("calcResult").innerText =
         "Please enter a valid mathematical expression.";
-
-    }
-
 }
-
 function clearMathCalc() {
 
     document.getElementById("calcInput").value = "";
