@@ -1029,96 +1029,218 @@ let mathChart = null;
 function drawMathGraph() {
 
     const input = document.getElementById("graphFunction").value.trim();
-
     const message = document.getElementById("graphMessage");
 
-    if(!input) {
+    if (!input) {
         message.innerText = "Please enter a mathematical function.";
         return;
     }
 
     try {
 
-        let expression = input
-        .replace(/\^/g, "**")
-        .replace(/\bpi\b/gi, "Math.PI")
-        .replace(/\be\b/g, "Math.E")
-        .replace(/\bsin\(/gi, "Math.sin(")
-        .replace(/\bcos\(/gi, "Math.cos(")
-        .replace(/\btan\(/gi, "Math.tan(")
-        .replace(/\bsqrt\(/gi, "Math.sqrt(")
-        .replace(/\blog\(/gi, "Math.log10(")
-        .replace(/\bln\(/gi, "Math.log(")
-        .replace(/\babs\(/gi, "Math.abs(")
-        .replace(/\bexp\(/gi, "Math.exp(");
+        function evaluateExpression(expression, x) {
 
-        if(!/^[0-9x+\-*/().,\sMathPIE]*$/i.test(expression)) {
-            throw new Error("Invalid function");
+            const tokens = expression.match(
+                /(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[+\-*/^(),]/gi
+            );
+
+            if (!tokens || tokens.join("").toLowerCase() !== expression.replace(/\s/g, "").toLowerCase()) {
+                throw new Error("Invalid expression");
+            }
+
+            let pos = 0;
+
+            const functions = {
+                sin: Math.sin,
+                cos: Math.cos,
+                tan: Math.tan,
+                sqrt: Math.sqrt,
+                log: Math.log10,
+                ln: Math.log,
+                abs: Math.abs,
+                exp: Math.exp
+            };
+
+            function primary() {
+
+                const token = tokens[pos++];
+
+                if (token === "(") {
+                    const value = addSub();
+
+                    if (tokens[pos++] !== ")") {
+                        throw new Error("Missing bracket");
+                    }
+
+                    return value;
+                }
+
+                if (!token) throw new Error("Invalid expression");
+
+                if (!isNaN(Number(token))) {
+                    return Number(token);
+                }
+
+                const name = token.toLowerCase();
+
+                if (name === "x") return x;
+                if (name === "pi") return Math.PI;
+                if (name === "e") return Math.E;
+
+                if (functions[name]) {
+
+                    if (tokens[pos++] !== "(") {
+                        throw new Error("Function needs brackets");
+                    }
+
+                    const value = addSub();
+
+                    if (tokens[pos++] !== ")") {
+                        throw new Error("Missing bracket");
+                    }
+
+                    return functions[name](value);
+                }
+
+                throw new Error("Unknown function");
+            }
+
+            function power() {
+
+                let value = primary();
+
+                if (tokens[pos] === "^") {
+                    pos++;
+                    value = Math.pow(value, unary());
+                }
+
+                return value;
+            }
+
+            function unary() {
+
+                if (tokens[pos] === "-") {
+                    pos++;
+                    return -unary();
+                }
+
+                if (tokens[pos] === "+") {
+                    pos++;
+                    return unary();
+                }
+
+                return power();
+            }
+
+            function multiplyDivide() {
+
+                let value = unary();
+
+                while (tokens[pos] === "*" || tokens[pos] === "/") {
+
+                    const op = tokens[pos++];
+                    const next = unary();
+
+                    if (op === "/" && next === 0) {
+                        throw new Error("Division by zero");
+                    }
+
+                    value = op === "*" ? value * next : value / next;
+                }
+
+                return value;
+            }
+
+            function addSub() {
+
+                let value = multiplyDivide();
+
+                while (tokens[pos] === "+" || tokens[pos] === "-") {
+
+                    const op = tokens[pos++];
+                    const next = multiplyDivide();
+
+                    value = op === "+" ? value + next : value - next;
+                }
+
+                return value;
+            }
+
+            const result = addSub();
+
+            if (pos !== tokens.length || !Number.isFinite(result)) {
+                throw new Error("Invalid result");
+            }
+
+            return result;
         }
-
-        const fn = new Function("x", '"use strict"; return (' + expression + ');');
 
         const labels = [];
         const values = [];
 
-        for(let x = -10; x <= 10; x += 0.2) {
+        for (let x = -10; x <= 10; x += 0.2) {
 
             labels.push(Number(x.toFixed(1)));
 
-            let y = fn(x);
+            try {
 
-            values.push(
-                Number.isFinite(y) && Math.abs(y) < 1000
-                ? y
-                : null
-            );
+                const y = evaluateExpression(input, x);
 
+                values.push(
+                    Number.isFinite(y) && Math.abs(y) < 1000
+                    ? y
+                    : null
+                );
+
+            } catch (error) {
+                values.push(null);
+            }
         }
 
-        if(mathChart) {
+        if (mathChart) {
             mathChart.destroy();
         }
 
         mathChart = new Chart(
             document.getElementById("mathCanvas"),
             {
-                type:"line",
+                type: "line",
 
-                data:{
-                    labels:labels,
+                data: {
+                    labels: labels,
 
-                    datasets:[{
-                        label:"y = " + input,
-                        data:values,
-                        borderColor:"#d49b32",
-                        borderWidth:2,
-                        pointRadius:0,
-                        tension:0.1,
-                        spanGaps:false
+                    datasets: [{
+                        label: "y = " + input,
+                        data: values,
+                        borderColor: "#d49b32",
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        tension: 0.1,
+                        spanGaps: false
                     }]
                 },
 
-                options:{
-                    responsive:true,
+                options: {
+                    responsive: true,
 
-                    plugins:{
-                        legend:{
-                            display:true
+                    plugins: {
+                        legend: {
+                            display: true
                         }
                     },
 
-                    scales:{
-                        x:{
-                            title:{
-                                display:true,
-                                text:"X Axis"
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: "X Axis"
                             }
                         },
 
-                        y:{
-                            title:{
-                                display:true,
-                                text:"Y Axis"
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Y Axis"
                             }
                         }
                     }
@@ -1128,29 +1250,13 @@ function drawMathGraph() {
 
         message.innerText = "Graph successfully generated!";
 
-    } catch(error) {
+    } catch (error) {
 
         message.innerText =
         "Invalid function. Please check your mathematical expression.";
 
     }
-
 }
-
-function clearMathGraph() {
-
-    document.getElementById("graphFunction").value = "";
-
-    if(mathChart) {
-        mathChart.destroy();
-        mathChart = null;
-    }
-
-    document.getElementById("graphMessage").innerText =
-    "Graph cleared. Enter another function.";
-
-}
-
 </script>
 
     
