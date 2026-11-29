@@ -2791,7 +2791,10 @@ function calculateMean() {
 
     let numbers = input.split(",").map(Number);
 
-    if(numbers.length === 0 || numbers.some(n => !Number.isFinite(n))) {
+    if (
+    input.trim() === "" ||
+    values.some(v => v === "" || !Number.isFinite(Number(v)))
+) {
 
         document.getElementById("meanResult").innerText =
         "Please enter valid numbers.";
