@@ -1748,9 +1748,13 @@ function drawMathGraph() {
 /* FOOTER */
 
 footer {
+    width: 100%;
     background: #050b14;
-    padding: 40px 0;
+    padding: 40px 20px;
     border-top: 1px solid var(--border);
+    margin-top: auto;
+    position: relative;
+    clear: both;
 }
 
 .footer-content {
@@ -1759,30 +1763,36 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 footer p {
-    color: var(--muted);
+    color: #92a4ba;
     font-size: 13px;
+    margin: 0;
 }
 
 .footer-links {
     display: flex;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 .footer-links a {
-    color: var(--muted);
+    color: #92a4ba;
     font-size: 13px;
+    text-decoration: none;
 }
 
 .footer-links a:hover {
     color: var(--gold);
 }
 
+
 /* RESPONSIVE */
 
-@media(max-width:900px) {
+@media (max-width: 900px) {
 
     .hero-content,
     .about-content {
@@ -1790,7 +1800,7 @@ footer p {
     }
 
     .grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .hero-box {
@@ -1798,7 +1808,7 @@ footer p {
     }
 }
 
-@media(max-width:650px) {
+@media (max-width: 650px) {
 
     .menu-btn {
         display: block;
@@ -1852,8 +1862,15 @@ footer p {
     .footer-content {
         justify-content: center;
         text-align: center;
+        flex-direction: column;
+    }
+
+    .footer-links {
+        justify-content: center;
     }
 }
+
+    
 </style>
 
     <link rel="stylesheet" href="style.css">
