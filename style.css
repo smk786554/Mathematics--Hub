@@ -179,3 +179,46 @@
 .logout-btn:hover {
     background: #b02a37;
 }
+
+/* STUDENT DASHBOARD */
+
+#studentDashboard {
+    background: #f5f7fa;
+    min-height: 400px;
+    text-align: center;
+}
+
+#studentDashboard h1 {
+    color: #176b45;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#studentDashboard p {
+    color: #64748b;
+}
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background: white;
+    width: 250px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+}
+
+.dashboard-card h3 {
+    color: #176b45;
+}
