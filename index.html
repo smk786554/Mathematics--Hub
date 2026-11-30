@@ -762,6 +762,12 @@ function updateUserArea() {
 
     let userArea = document.getElementById("userArea");
     let welcomeUser = document.getElementById("welcomeUser");
+
+    let dashboard = document.getElementById("studentDashboard");
+
+if (dashboard) {
+    dashboard.style.display = currentUser ? "block" : "none";
+}
     let authButton = document.querySelector(".auth-btn");
 
     if (currentUser) {
