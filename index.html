@@ -1010,6 +1010,36 @@ function drawMathGraph() {
 
     }
 }
+
+/* LOGIN & SIGNUP SYSTEM */
+
+function openAuth(type) {
+    document.getElementById("authOverlay").style.display = "flex";
+    switchAuth(type);
+}
+
+function closeAuth() {
+    document.getElementById("authOverlay").style.display = "none";
+}
+
+function switchAuth(type) {
+
+    document.getElementById("authMessage").textContent = "";
+
+    if (type === "signup") {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("signupForm").style.display = "block";
+        document.getElementById("authTitle").textContent = "Create Account";
+        document.getElementById("authSubtitle").textContent = "Join our website";
+    } else {
+        document.getElementById("signupForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("authTitle").textContent = "Welcome Back!";
+        document.getElementById("authSubtitle").textContent = "Login to your account";
+    }
+}
+
+    
 </script>
 
     
