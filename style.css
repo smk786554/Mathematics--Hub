@@ -122,3 +122,32 @@
 .auth-btn {
     color: white;
 }
+
+
+/* USER PROFILE & LOGOUT BUTTON */
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+#welcomeUser {
+    color: white;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
+}
