@@ -718,97 +718,6 @@ showQuizQuestion();
 
 </script>
 
-    <!-- MATHEMATICS FORMULA LIBRARY -->
-
-<section id="formula-library" style="background:#08111f;padding:80px 0;">
-
-<div class="container">
-
-<div class="section-heading">
-<h2>Mathematics <span style="color:#e5b75c;">Formula Library</span></h2>
-<p>Explore and copy important mathematical formulas.</p>
-</div>
-
-<div class="search-box">
-<input type="text" id="formulaSearch"
-placeholder="Search formulas..."
-onkeyup="searchFormulas()">
-</div>
-
-<div class="grid" id="formulaGrid">
-
-<div class="card formula-card">
-<h3>Calculus</h3>
-<p>Derivative of xⁿ</p>
-<h2 style="color:#e5b75c;">d/dx (xⁿ) = nxⁿ⁻¹</h2>
-<button onclick="copyFormula('d/dx (x^n) = nx^(n-1)')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Calculus</h3>
-<p>Power Rule of Integration</p>
-<h2 style="color:#e5b75c;">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</h2>
-<button onclick="copyFormula('Integral x^n dx = x^(n+1)/(n+1) + C')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Algebra</h3>
-<p>Quadratic Formula</p>
-<h2 style="color:#e5b75c;">x = (-b ± √(b²-4ac))/2a</h2>
-<button onclick="copyFormula('x = (-b ± sqrt(b^2-4ac))/(2a)')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Geometry</h3>
-<p>Area of Circle</p>
-<h2 style="color:#e5b75c;">A = πr²</h2>
-<button onclick="copyFormula('A = pi*r^2')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Geometry</h3>
-<p>Pythagorean Theorem</p>
-<h2 style="color:#e5b75c;">a² + b² = c²</h2>
-<button onclick="copyFormula('a^2 + b^2 = c^2')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Statistics</h3>
-<p>Arithmetic Mean</p>
-<h2 style="color:#e5b75c;">x̄ = Σx / n</h2>
-<button onclick="copyFormula('Mean = Sum of values / Number of values')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Probability</h3>
-<p>Basic Probability</p>
-<h2 style="color:#e5b75c;">P(A) = n(A)/n(S)</h2>
-<button onclick="copyFormula('P(A) = n(A)/n(S)')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Trigonometry</h3>
-<p>Pythagorean Identity</p>
-<h2 style="color:#e5b75c;">sin²θ + cos²θ = 1</h2>
-<button onclick="copyFormula('sin^2(theta) + cos^2(theta) = 1')">Copy Formula</button>
-</div>
-
-<div class="card formula-card">
-<h3>Coordinate Geometry</h3>
-<p>Distance Formula</p>
-<h2 style="color:#e5b75c;">d = √((x₂-x₁)²+(y₂-y₁)²)</h2>
-<button onclick="copyFormula('d = sqrt((x2-x1)^2+(y2-y1)^2)')">Copy Formula</button>
-</div>
-
-</div>
-
-<p id="noFormula" style="display:none;text-align:center;color:#e5b75c;margin-top:25px;">
-No formulas found.
-</p>
-
-</div>
-</section>
-
 <style>
 #formula-library button {
     background:#e5b75c;
@@ -1967,6 +1876,99 @@ the world around us.
 
 </div>
 </section>
+
+    
+    <!-- MATHEMATICS FORMULA LIBRARY -->
+
+<section id="formula-library" style="background:#08111f;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematics <span style="color:#e5b75c;">Formula Library</span></h2>
+<p>Explore and copy important mathematical formulas.</p>
+</div>
+
+<div class="search-box">
+<input type="text" id="formulaSearch"
+placeholder="Search formulas..."
+onkeyup="searchFormulas()">
+</div>
+
+<div class="grid" id="formulaGrid">
+
+<div class="card formula-card">
+<h3>Calculus</h3>
+<p>Derivative of xⁿ</p>
+<h2 style="color:#e5b75c;">d/dx (xⁿ) = nxⁿ⁻¹</h2>
+<button onclick="copyFormula('d/dx (x^n) = nx^(n-1)')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Calculus</h3>
+<p>Power Rule of Integration</p>
+<h2 style="color:#e5b75c;">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</h2>
+<button onclick="copyFormula('Integral x^n dx = x^(n+1)/(n+1) + C')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Algebra</h3>
+<p>Quadratic Formula</p>
+<h2 style="color:#e5b75c;">x = (-b ± √(b²-4ac))/2a</h2>
+<button onclick="copyFormula('x = (-b ± sqrt(b^2-4ac))/(2a)')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Geometry</h3>
+<p>Area of Circle</p>
+<h2 style="color:#e5b75c;">A = πr²</h2>
+<button onclick="copyFormula('A = pi*r^2')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Geometry</h3>
+<p>Pythagorean Theorem</p>
+<h2 style="color:#e5b75c;">a² + b² = c²</h2>
+<button onclick="copyFormula('a^2 + b^2 = c^2')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Statistics</h3>
+<p>Arithmetic Mean</p>
+<h2 style="color:#e5b75c;">x̄ = Σx / n</h2>
+<button onclick="copyFormula('Mean = Sum of values / Number of values')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Probability</h3>
+<p>Basic Probability</p>
+<h2 style="color:#e5b75c;">P(A) = n(A)/n(S)</h2>
+<button onclick="copyFormula('P(A) = n(A)/n(S)')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Trigonometry</h3>
+<p>Pythagorean Identity</p>
+<h2 style="color:#e5b75c;">sin²θ + cos²θ = 1</h2>
+<button onclick="copyFormula('sin^2(theta) + cos^2(theta) = 1')">Copy Formula</button>
+</div>
+
+<div class="card formula-card">
+<h3>Coordinate Geometry</h3>
+<p>Distance Formula</p>
+<h2 style="color:#e5b75c;">d = √((x₂-x₁)²+(y₂-y₁)²)</h2>
+<button onclick="copyFormula('d = sqrt((x2-x1)^2+(y2-y1)^2)')">Copy Formula</button>
+</div>
+
+</div>
+
+<p id="noFormula" style="display:none;text-align:center;color:#e5b75c;margin-top:25px;">
+No formulas found.
+</p>
+
+</div>
+</section>
+
        <section id="math-tools" class="tools-section">
     <h2>Our Tools</h2>
     <p>Explore our useful online tools.</p>
