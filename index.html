@@ -754,6 +754,55 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
 });
 
+    /* USER PROFILE & LOGOUT */
+
+function updateUserArea() {
+
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    let userArea = document.getElementById("userArea");
+    let welcomeUser = document.getElementById("welcomeUser");
+    let authButton = document.querySelector(".auth-btn");
+
+    if (currentUser) {
+
+        userArea.style.display = "block";
+
+        welcomeUser.textContent = "Welcome, " + currentUser.name;
+
+        if (authButton) {
+            authButton.style.display = "none";
+        }
+
+    } else {
+
+        userArea.style.display = "none";
+
+        if (authButton) {
+            authButton.style.display = "inline-block";
+        }
+
+    }
+}
+
+
+/* LOGOUT FUNCTION */
+
+function logoutUser() {
+
+    localStorage.removeItem("currentUser");
+
+    alert("You have logged out successfully!");
+
+    updateUserArea();
+
+}
+
+
+/* CHECK LOGIN WHEN WEBSITE OPENS */
+
+updateUserArea();
+
 </script>
 
 <style>
