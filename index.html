@@ -1477,6 +1477,9 @@ footer p {
     <a href="#learning-roadmap">Learning Roadmap</a>
     <a href="#flashcards">Flashcards</a>
 <a href="#practice-test">Practice Test</a>
+    <a href="#" class="auth-btn" onclick="openAuth('login'); return false;">
+    Login / Signup
+</a>
 
     
 </nav>
@@ -2104,7 +2107,66 @@ Visit GitHub →
     </div>
 
 </footer>
+<!-- LOGIN & SIGNUP SYSTEM -->
 
+<div class="auth-overlay" id="authOverlay">
+
+    <div class="auth-box">
+
+        <button class="close-auth" onclick="closeAuth()">×</button>
+
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p id="authSubtitle">Login to your account</p>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+
+            <input type="email" id="loginEmail"
+                   placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+                   placeholder="Enter Password" required>
+
+            <button type="submit" class="auth-submit">Login</button>
+
+            <p>Don't have an account?
+                <a href="#" onclick="switchAuth('signup'); return false;">Sign Up</a>
+            </p>
+
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" style="display:none;">
+
+            <input type="text" id="signupName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="signupEmail"
+                   placeholder="Enter Email" required>
+
+            <input type="password" id="signupPassword"
+                   placeholder="Create Password"
+                   minlength="8" required>
+
+            <button type="submit" class="auth-submit">
+                Create Account
+            </button>
+
+            <p>Already have an account?
+                <a href="#" onclick="switchAuth('login'); return false;">Login</a>
+            </p>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+    </div>
+</div>
+
+<div id="userArea" style="display:none;">
+    <span id="welcomeUser"></span>
+    <button onclick="logoutUser()">Logout</button>
+</div>
 <script>
 
 
