@@ -714,6 +714,46 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
 
 });
 
+    /* LOGIN FUNCTION */
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+    let password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
+
+    let user = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (user) {
+
+        localStorage.setItem("currentUser", JSON.stringify({
+            name: user.name,
+            email: user.email
+        }));
+
+        alert("Login Successful! Welcome " + user.name);
+
+        closeAuth();
+
+        updateUserArea();
+
+        document.getElementById("loginForm").reset();
+
+    } else {
+
+        document.getElementById("authMessage").textContent =
+            "Incorrect Email or Password!";
+
+    }
+
+});
+
 </script>
 
 <style>
