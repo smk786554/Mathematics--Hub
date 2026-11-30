@@ -681,6 +681,39 @@ showQuizQuestion();
 
 showQuizQuestion();
 
+    /* SIGNUP FUNCTION */
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    let password = document.getElementById("signupPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
+
+    if (users.some(user => user.email === email)) {
+        document.getElementById("authMessage").textContent =
+            "Email already registered!";
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("websiteUsers", JSON.stringify(users));
+
+    document.getElementById("authMessage").textContent =
+        "Account created successfully!";
+
+    document.getElementById("signupForm").reset();
+
+});
+
 </script>
 
 <style>
