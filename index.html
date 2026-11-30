@@ -475,42 +475,7 @@ section {
     color: var(--muted);
     margin-bottom: 25px;
 }
-<!-- MATHEMATICS QUIZ -->
 
-<section id="math-quiz" style="background:#101d30;padding:80px 0;">
-
-<div class="container">
-
-<div class="section-heading">
-<h2>Mathematics <span style="color:#e5b75c;">Quiz</span></h2>
-<p>Test your mathematical knowledge with interactive MCQs.</p>
-</div>
-
-<div style="max-width:700px;margin:auto;background:#122238;padding:30px;border-radius:15px;border:1px solid rgba(255,255,255,.1);">
-
-<h3 id="questionNumber" style="color:#e5b75c;">Question 1</h3>
-
-<h2 id="quizQuestion" style="margin:20px 0;">What is 5 + 5?</h2>
-
-<div id="quizOptions"></div>
-
-<div id="quizFeedback" style="margin-top:20px;color:#e5b75c;"></div>
-
-<button id="nextQuestion" onclick="nextQuizQuestion()" style="display:none;background:#e5b75c;color:#08111f;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;margin-top:20px;font-weight:bold;">
-Next Question
-</button>
-
-<div id="quizResult" style="display:none;text-align:center;margin-top:25px;">
-<h2>Your Final Score</h2>
-<h1 id="finalScore" style="color:#e5b75c;"></h1>
-<button onclick="restartQuiz()" style="background:#e5b75c;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
-Try Again
-</button>
-</div>
-
-</div>
-</div>
-</section>
 
 <style>
 .quiz-option {
@@ -807,53 +772,7 @@ function searchNotes() {
 </script>
 
 
-    <!-- MATHEMATICAL GRAPH PLOTTER -->
-
-<section id="graph-plotter" style="background:#08111f;padding:80px 0;">
-
-<div class="container">
-
-<div class="section-heading">
-<h2>Mathematical <span style="color:#e5b75c;">Graph Plotter</span></h2>
-<p>Enter a mathematical function and visualize its graph.</p>
-</div>
-
-<div class="card" style="max-width:850px;margin:auto;">
-
-<h3>Enter Function</h3>
-
-<input
-type="text"
-id="graphFunction"
-placeholder="Example: x^2, 2*x+3, sin(x)"
-style="width:100%;padding:14px;margin:15px 0;background:#08111f;color:white;border:1px solid #30445c;border-radius:8px;"
->
-
-<button onclick="drawMathGraph()" class="btn btn-primary">
-Draw Graph
-</button>
-
-<button onclick="clearMathGraph()" class="btn btn-secondary">
-Clear
-</button>
-
-<p style="color:#92a4ba;margin-top:15px;font-size:13px;">
-Supported functions: x^2, x^3, sin(x), cos(x), tan(x), sqrt(x), log(x), abs(x)
-</p>
-
-<div style="background:white;border-radius:10px;padding:10px;margin-top:25px;">
-<canvas id="mathCanvas" width="750" height="400"
-style="width:100%;height:auto;display:block;"></canvas>
-</div>
-
-<p id="graphMessage" style="color:#e5b75c;margin-top:15px;">
-Enter a function to display its graph.
-</p>
-
-</div>
-</div>
-</section>
-
+  
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
@@ -1954,7 +1873,174 @@ the world around us.
 </div>
 </div>
 </section>
+
+
     
+<!-- RESEARCH -->
+
+<section id="research">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematical <span>Research</span></h2>
+<p>Explore research areas and mathematical investigations.</p>
+</div>
+
+<div class="grid">
+
+<div class="card research-card">
+<h3>Applied Mathematics</h3>
+<p>Using mathematical techniques to solve real-world problems in science and engineering.</p>
+</div>
+
+<div class="card research-card">
+<h3>Mathematical Modelling</h3>
+<p>Developing mathematical models to understand natural and complex systems.</p>
+</div>
+
+<div class="card research-card">
+<h3>Climate Mathematics</h3>
+<p>Mathematical analysis of climate data, environmental changes and climate systems.</p>
+</div>
+
+<div class="card research-card">
+<h3>Computational Mathematics</h3>
+<p>Computational methods, algorithms and numerical solutions to complex problems.</p>
+</div>
+
+<div class="card research-card">
+<h3>Optimization</h3>
+<p>Mathematical techniques for finding efficient and optimal solutions.</p>
+</div>
+
+<div class="card research-card">
+<h3>Data Science</h3>
+<p>Mathematical and statistical approaches for analysing large datasets.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+    <!-- PROJECTS -->
+
+<section id="projects" class="topics">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematical <span>Projects</span></h2>
+<p>Explore mathematics through practical and computational projects.</p>
+</div>
+
+<div class="grid">
+
+<div class="card project-card">
+<div class="project-label">PROJECT 01</div>
+<h3>Mathematical Modelling</h3>
+<p>Develop mathematical models for real-world systems and problems.</p>
+</div>
+
+<div class="card project-card">
+<div class="project-label">PROJECT 02</div>
+<h3>Data Analysis</h3>
+<p>Use statistics and mathematics to analyse datasets and discover patterns.</p>
+</div>
+
+<div class="card project-card">
+<div class="project-label">PROJECT 03</div>
+<h3>Numerical Computing</h3>
+<p>Implement mathematical algorithms using programming languages.</p>
+</div>
+
+</div>
+</div>
+</section>
+      <!-- MATHEMATICAL GRAPH PLOTTER -->
+
+<section id="graph-plotter" style="background:#08111f;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematical <span style="color:#e5b75c;">Graph Plotter</span></h2>
+<p>Enter a mathematical function and visualize its graph.</p>
+</div>
+
+<div class="card" style="max-width:850px;margin:auto;">
+
+<h3>Enter Function</h3>
+
+<input
+type="text"
+id="graphFunction"
+placeholder="Example: x^2, 2*x+3, sin(x)"
+style="width:100%;padding:14px;margin:15px 0;background:#08111f;color:white;border:1px solid #30445c;border-radius:8px;"
+>
+
+<button onclick="drawMathGraph()" class="btn btn-primary">
+Draw Graph
+</button>
+
+<button onclick="clearMathGraph()" class="btn btn-secondary">
+Clear
+</button>
+
+<p style="color:#92a4ba;margin-top:15px;font-size:13px;">
+Supported functions: x^2, x^3, sin(x), cos(x), tan(x), sqrt(x), log(x), abs(x)
+</p>
+
+<div style="background:white;border-radius:10px;padding:10px;margin-top:25px;">
+<canvas id="mathCanvas" width="750" height="400"
+style="width:100%;height:auto;display:block;"></canvas>
+</div>
+
+<p id="graphMessage" style="color:#e5b75c;margin-top:15px;">
+Enter a function to display its graph.
+</p>
+
+</div>
+</div>
+</section>
+    <!-- MATHEMATICS QUIZ -->
+
+<section id="math-quiz" style="background:#101d30;padding:80px 0;">
+
+<div class="container">
+
+<div class="section-heading">
+<h2>Mathematics <span style="color:#e5b75c;">Quiz</span></h2>
+<p>Test your mathematical knowledge with interactive MCQs.</p>
+</div>
+
+<div style="max-width:700px;margin:auto;background:#122238;padding:30px;border-radius:15px;border:1px solid rgba(255,255,255,.1);">
+
+<h3 id="questionNumber" style="color:#e5b75c;">Question 1</h3>
+
+<h2 id="quizQuestion" style="margin:20px 0;">What is 5 + 5?</h2>
+
+<div id="quizOptions"></div>
+
+<div id="quizFeedback" style="margin-top:20px;color:#e5b75c;"></div>
+
+<button id="nextQuestion" onclick="nextQuizQuestion()" style="display:none;background:#e5b75c;color:#08111f;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;margin-top:20px;font-weight:bold;">
+Next Question
+</button>
+
+<div id="quizResult" style="display:none;text-align:center;margin-top:25px;">
+<h2>Your Final Score</h2>
+<h1 id="finalScore" style="color:#e5b75c;"></h1>
+<button onclick="restartQuiz()" style="background:#e5b75c;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;">
+Try Again
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+
     <!-- MATHEMATICS FORMULA LIBRARY -->
 
 <section id="formula-library" style="background:#08111f;padding:80px 0;">
@@ -2151,87 +2237,7 @@ onkeyup="searchNotes()">
 
 
 
-<!-- RESEARCH -->
 
-<section id="research">
-
-<div class="container">
-
-<div class="section-heading">
-<h2>Mathematical <span>Research</span></h2>
-<p>Explore research areas and mathematical investigations.</p>
-</div>
-
-<div class="grid">
-
-<div class="card research-card">
-<h3>Applied Mathematics</h3>
-<p>Using mathematical techniques to solve real-world problems in science and engineering.</p>
-</div>
-
-<div class="card research-card">
-<h3>Mathematical Modelling</h3>
-<p>Developing mathematical models to understand natural and complex systems.</p>
-</div>
-
-<div class="card research-card">
-<h3>Climate Mathematics</h3>
-<p>Mathematical analysis of climate data, environmental changes and climate systems.</p>
-</div>
-
-<div class="card research-card">
-<h3>Computational Mathematics</h3>
-<p>Computational methods, algorithms and numerical solutions to complex problems.</p>
-</div>
-
-<div class="card research-card">
-<h3>Optimization</h3>
-<p>Mathematical techniques for finding efficient and optimal solutions.</p>
-</div>
-
-<div class="card research-card">
-<h3>Data Science</h3>
-<p>Mathematical and statistical approaches for analysing large datasets.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects" class="topics">
-
-<div class="container">
-
-<div class="section-heading">
-<h2>Mathematical <span>Projects</span></h2>
-<p>Explore mathematics through practical and computational projects.</p>
-</div>
-
-<div class="grid">
-
-<div class="card project-card">
-<div class="project-label">PROJECT 01</div>
-<h3>Mathematical Modelling</h3>
-<p>Develop mathematical models for real-world systems and problems.</p>
-</div>
-
-<div class="card project-card">
-<div class="project-label">PROJECT 02</div>
-<h3>Data Analysis</h3>
-<p>Use statistics and mathematics to analyse datasets and discover patterns.</p>
-</div>
-
-<div class="card project-card">
-<div class="project-label">PROJECT 03</div>
-<h3>Numerical Computing</h3>
-<p>Implement mathematical algorithms using programming languages.</p>
-</div>
-
-</div>
-</div>
-</section>
 
 <!-- RESOURCES -->
 
