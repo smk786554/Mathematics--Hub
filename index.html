@@ -779,6 +779,7 @@ if (dashboard) {
     if (currentUser) {
 
         userArea.style.display = "block";
+        userArea.style.visibility = "visible";
 
         welcomeUser.textContent = "Welcome, " + currentUser.name;
 
@@ -789,6 +790,7 @@ if (dashboard) {
     } else {
 
         userArea.style.display = "none";
+        userArea.style.visibility = "hidden";
 
         if (authButton) {
             authButton.style.display = "inline-block";
