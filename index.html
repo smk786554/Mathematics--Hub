@@ -765,6 +765,12 @@ function updateUserArea() {
 
     let dashboard = document.getElementById("studentDashboard");
 
+    let homePage = document.getElementById("homePageContent");
+
+if (homePage) {
+    homePage.style.display = currentUser ? "none" : "block";
+}
+
 if (dashboard) {
     dashboard.style.display = currentUser ? "block" : "none";
 }
@@ -1653,7 +1659,7 @@ footer p {
 </div>
 </header>
 
- 
+ <div id="homePageContent">
 
 <!-- HERO -->
 
@@ -3266,7 +3272,7 @@ function searchTopics() {
 }
 
 </script>
-
+</div>
 
     <!-- STUDENT DASHBOARD -->
 
