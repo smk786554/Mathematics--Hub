@@ -681,142 +681,6 @@ showQuizQuestion();
 
 showQuizQuestion();
 
-    /* SIGNUP FUNCTION */
-
-document.getElementById("signupForm").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let name = document.getElementById("signupName").value.trim();
-    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    let password = document.getElementById("signupPassword").value;
-
-    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
-
-    if (users.some(user => user.email === email)) {
-        document.getElementById("authMessage").textContent =
-            "Email already registered!";
-        return;
-    }
-
-    users.push({
-        name: name,
-        email: email,
-        password: password
-    });
-
-    localStorage.setItem("websiteUsers", JSON.stringify(users));
-
-    document.getElementById("authMessage").textContent =
-        "Account created successfully!";
-
-    document.getElementById("signupForm").reset();
-
-});
-
-    /* LOGIN FUNCTION */
-
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
-
-    let password = document.getElementById("loginPassword").value;
-
-    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
-
-    let user = users.find(user =>
-        user.email === email && user.password === password
-    );
-
-    if (user) {
-
-        localStorage.setItem("currentUser", JSON.stringify({
-            name: user.name,
-            email: user.email
-        }));
-
-        alert("Login Successful! Welcome " + user.name);
-
-        closeAuth();
-
-        updateUserArea();
-
-        document.getElementById("loginForm").reset();
-
-    } else {
-
-        document.getElementById("authMessage").textContent =
-            "Incorrect Email or Password!";
-
-    }
-
-});
-
-    /* USER PROFILE & LOGOUT */
-
-function updateUserArea() {
-
-    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    let userArea = document.getElementById("userArea");
-    let welcomeUser = document.getElementById("welcomeUser");
-
-    let dashboard = document.getElementById("studentDashboard");
-
-    let homePage = document.getElementById("homePageContent");
-
-if (homePage) {
-    homePage.style.display = currentUser ? "none" : "block";
-}
-
-if (dashboard) {
-    dashboard.style.display = currentUser ? "block" : "none";
-}
-    let authButton = document.querySelector(".auth-btn");
-
-    if (currentUser) {
-
-        userArea.style.display = "block";
-        userArea.style.visibility = "visible";
-
-        welcomeUser.textContent = "Welcome, " + currentUser.name;
-
-        if (authButton) {
-            authButton.style.display = "none";
-        }
-
-    } else {
-
-        userArea.style.display = "none";
-        userArea.style.visibility = "hidden";
-
-        if (authButton) {
-            authButton.style.display = "inline-block";
-        }
-
-    }
-}
-
-
-/* LOGOUT FUNCTION */
-
-function logoutUser() {
-
-    localStorage.removeItem("currentUser");
-
-    alert("You have logged out successfully!");
-
-    updateUserArea();
-
-}
-
-
-/* CHECK LOGIN WHEN WEBSITE OPENS */
-
-updateUserArea();
-
 </script>
 
 <style>
@@ -1147,143 +1011,6 @@ function drawMathGraph() {
     }
 }
 
-/* LOGIN & SIGNUP SYSTEM */
-
-function openAuth(type) {
-    document.getElementById("authOverlay").style.display = "flex";
-    switchAuth(type);
-}
-
-function closeAuth() {
-    document.getElementById("authOverlay").style.display = "none";
-}
-
-function switchAuth(type) {
-
-    document.getElementById("authMessage").textContent = "";
-
-    if (type === "signup") {
-        document.getElementById("loginForm").style.display = "none";
-        document.getElementById("signupForm").style.display = "block";
-        document.getElementById("authTitle").textContent = "Create Account";
-        document.getElementById("authSubtitle").textContent = "Join our website";
-    } else {
-        document.getElementById("signupForm").style.display = "none";
-        document.getElementById("loginForm").style.display = "block";
-        document.getElementById("authTitle").textContent = "Welcome Back!";
-        document.getElementById("authSubtitle").textContent = "Login to your account";
-    }
-}
-/* LOGIN FUNCTION */
-
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
-    let password = document.getElementById("loginPassword").value;
-
-    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
-
-    let user = users.find(u =>
-        u.email === email && u.password === password
-    );
-
-    if (user) {
-
-        localStorage.setItem("currentUser", JSON.stringify({
-            name: user.name,
-            email: user.email
-        }));
-
-        alert("Login Successful! Welcome " + user.name);
-
-        closeAuth();
-        updateUserArea();
-
-        document.getElementById("loginForm").reset();
-
-    } else {
-
-        document.getElementById("authMessage").textContent =
-            "Incorrect Email or Password!";
-
-    }
-
-});
-
-
-    /* SIGNUP FUNCTION */
-
-document.getElementById("signupForm").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let name = document.getElementById("signupName").value.trim();
-    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    let password = document.getElementById("signupPassword").value;
-
-    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
-
-    if (users.some(user => user.email === email)) {
-        document.getElementById("authMessage").textContent =
-            "Email already registered!";
-        return;
-    }
-
-    users.push({
-        name: name,
-        email: email,
-        password: password
-    });
-
-    localStorage.setItem("websiteUsers", JSON.stringify(users));
-
-    document.getElementById("authMessage").textContent =
-        "Account created successfully!";
-
-    document.getElementById("signupForm").reset();
-
-});
-
-    /* USER PROFILE */
-
-function updateUserArea() {
-
-    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
-    let userArea = document.getElementById("userArea");
-    let welcomeUser = document.getElementById("welcomeUser");
-    let authButton = document.querySelector(".auth-btn");
-
-    if (currentUser) {
-        userArea.style.display = "flex";
-        welcomeUser.textContent = "Welcome, " + currentUser.name;
-
-        if (authButton) {
-            authButton.style.display = "none";
-        }
-
-    } else {
-        userArea.style.display = "none";
-
-        if (authButton) {
-            authButton.style.display = "inline-block";
-        }
-    }
-}
-
-/* LOGOUT */
-
-function logoutUser() {
-    localStorage.removeItem("currentUser");
-    updateUserArea();
-    alert("You have logged out successfully!");
-}
-
-/* CHECK LOGIN */
-
-updateUserArea();
-    
 </script>
 
     
@@ -2363,7 +2090,6 @@ Visit GitHub →
 </div>
 </section>
 
-    </script>
 <!-- FOOTER -->
 
 <footer>
@@ -2443,14 +2169,8 @@ Visit GitHub →
     </div>
 </div>
 
-<div id="userArea" style="display:none;">
-    <span id="welcomeUser"></span>
-    <button onclick="logoutUser()">Logout</button>
-</div>
-<script>
 
-
-    <!-- MATHEMATICS FORMULA LIBRARY -->
+<!-- MATHEMATICS FORMULA LIBRARY -->
 
 <section id="formula-library" style="background:#08111f;padding:80px 0;">
 
@@ -3337,12 +3057,7 @@ function calculateMean() {
 }
 
 
-<script>
-
-/* YOUR EXISTING JAVASCRIPT CODE */
-
 </script>
-
 
 <script>
 /* MOBILE MENU */
@@ -3411,5 +3126,247 @@ function searchTopics() {
     </div>
 
 </section>
+
+<style>
+/* LOGIN / SIGNUP MODAL */
+.auth-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0, 0, 0, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+.auth-box {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: #122238;
+    color: #fff;
+    border: 1px solid rgba(229,183,92,.35);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.auth-box h2 { color: #e5b75c; margin-bottom: 6px; }
+.auth-box p { color: #d4deeb; margin: 12px 0; }
+.auth-box input {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    margin: 13px 0;
+    border: 1px solid #30445c;
+    border-radius: 8px;
+    background: #08111f;
+    color: #fff;
+    outline: none;
+}
+.auth-box input:focus { border-color: #e5b75c; }
+.auth-submit {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: #e5b75c;
+    color: #08111f;
+    font-weight: 800;
+    cursor: pointer;
+}
+.close-auth {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+.auth-box a { color: #f5d68b; }
+#authMessage { min-height: 24px; color: #f5d68b; }
+#userArea {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    color: #e5b75c;
+}
+#userArea button {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 7px;
+    background: #e5b75c;
+    color: #08111f;
+    font-weight: 700;
+    cursor: pointer;
+}
+#studentDashboard {
+    background: #101d30;
+    min-height: 70vh;
+    text-align: center;
+}
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.dashboard-card {
+    width: 250px;
+    padding: 25px;
+    background: #122238;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+}
+.dashboard-card h3 { color: #e5b75c; margin-bottom: 10px; }
+.dashboard-card p { color: #d4deeb; }
+@media (max-width: 500px) {
+    .auth-box { padding: 26px 20px; }
+}
+</style>
+
+
+<script>
+/* ONE LOGIN / SIGNUP SYSTEM */
+function getSavedUsers() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function openAuth(type) {
+    const overlay = document.getElementById("authOverlay");
+    if (!overlay) return;
+    overlay.style.display = "flex";
+    switchAuth(type || "login");
+}
+
+function closeAuth() {
+    const overlay = document.getElementById("authOverlay");
+    if (overlay) overlay.style.display = "none";
+}
+
+function switchAuth(type) {
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const message = document.getElementById("authMessage");
+    const title = document.getElementById("authTitle");
+    const subtitle = document.getElementById("authSubtitle");
+    if (!loginForm || !signupForm) return;
+
+    if (message) message.textContent = "";
+    if (type === "signup") {
+        loginForm.style.display = "none";
+        signupForm.style.display = "block";
+        if (title) title.textContent = "Create Account";
+        if (subtitle) subtitle.textContent = "Join Mathematics Hub";
+    } else {
+        signupForm.style.display = "none";
+        loginForm.style.display = "block";
+        if (title) title.textContent = "Welcome Back!";
+        if (subtitle) subtitle.textContent = "Login to your account";
+    }
+}
+
+function updateUserArea() {
+    let currentUser = null;
+    try {
+        currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    } catch (error) {
+        localStorage.removeItem("currentUser");
+    }
+
+    const userArea = document.getElementById("userArea");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const authButton = document.querySelector(".auth-btn");
+    const dashboard = document.getElementById("studentDashboard");
+    const homePage = document.getElementById("homePageContent");
+
+    if (userArea) userArea.style.display = currentUser ? "flex" : "none";
+    if (welcomeUser) welcomeUser.textContent = currentUser ? "Welcome, " + currentUser.name : "";
+    if (authButton) authButton.style.display = currentUser ? "none" : "inline-block";
+    if (dashboard) dashboard.style.display = currentUser ? "block" : "none";
+    if (homePage) homePage.style.display = currentUser ? "none" : "block";
+}
+
+function logoutUser() {
+    localStorage.removeItem("currentUser");
+    updateUserArea();
+    alert("You have logged out successfully!");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const signupForm = document.getElementById("signupForm");
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("authMessage");
+
+    if (signupForm) {
+        signupForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("signupName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+            const password = document.getElementById("signupPassword").value;
+
+            if (!name || !email || password.length < 8) {
+                if (message) message.textContent = "Please enter your name, valid email and password (at least 8 characters).";
+                return;
+            }
+
+            const users = getSavedUsers();
+            if (users.some(user => user.email === email)) {
+                if (message) message.textContent = "This email is already registered. Please login.";
+                return;
+            }
+
+            users.push({ name: name, email: email, password: password });
+            localStorage.setItem("websiteUsers", JSON.stringify(users));
+            localStorage.setItem("currentUser", JSON.stringify({ name: name, email: email }));
+
+            signupForm.reset();
+            closeAuth();
+            updateUserArea();
+            alert("Account created successfully. Welcome, " + name + "!");
+        });
+    }
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+            const user = getSavedUsers().find(item => item.email === email && item.password === password);
+
+            if (!user) {
+                if (message) message.textContent = "Incorrect email or password.";
+                return;
+            }
+
+            localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+            loginForm.reset();
+            closeAuth();
+            updateUserArea();
+            alert("Login successful. Welcome, " + user.name + "!");
+        });
+    }
+
+    const overlay = document.getElementById("authOverlay");
+    if (overlay) {
+        overlay.addEventListener("click", function (event) {
+            if (event.target === overlay) closeAuth();
+        });
+    }
+
+    updateUserArea();
+});
+</script>
+
 </body>
 </html>
