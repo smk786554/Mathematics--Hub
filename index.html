@@ -1174,7 +1174,115 @@ function switchAuth(type) {
         document.getElementById("authSubtitle").textContent = "Login to your account";
     }
 }
+/* LOGIN FUNCTION */
 
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
+
+    let user = users.find(u =>
+        u.email === email && u.password === password
+    );
+
+    if (user) {
+
+        localStorage.setItem("currentUser", JSON.stringify({
+            name: user.name,
+            email: user.email
+        }));
+
+        alert("Login Successful! Welcome " + user.name);
+
+        closeAuth();
+        updateUserArea();
+
+        document.getElementById("loginForm").reset();
+
+    } else {
+
+        document.getElementById("authMessage").textContent =
+            "Incorrect Email or Password!";
+
+    }
+
+});
+
+
+    /* SIGNUP FUNCTION */
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    let password = document.getElementById("signupPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("websiteUsers") || "[]");
+
+    if (users.some(user => user.email === email)) {
+        document.getElementById("authMessage").textContent =
+            "Email already registered!";
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("websiteUsers", JSON.stringify(users));
+
+    document.getElementById("authMessage").textContent =
+        "Account created successfully!";
+
+    document.getElementById("signupForm").reset();
+
+});
+
+    /* USER PROFILE */
+
+function updateUserArea() {
+
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    let userArea = document.getElementById("userArea");
+    let welcomeUser = document.getElementById("welcomeUser");
+    let authButton = document.querySelector(".auth-btn");
+
+    if (currentUser) {
+        userArea.style.display = "flex";
+        welcomeUser.textContent = "Welcome, " + currentUser.name;
+
+        if (authButton) {
+            authButton.style.display = "none";
+        }
+
+    } else {
+        userArea.style.display = "none";
+
+        if (authButton) {
+            authButton.style.display = "inline-block";
+        }
+    }
+}
+
+/* LOGOUT */
+
+function logoutUser() {
+    localStorage.removeItem("currentUser");
+    updateUserArea();
+    alert("You have logged out successfully!");
+}
+
+/* CHECK LOGIN */
+
+updateUserArea();
     
 </script>
 
