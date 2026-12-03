@@ -349,11 +349,42 @@ section {
     font-size: 14px;
 }
 
-.card-link {
+/* FEATURE CARD LINKS */
+
+.feature-link {
     color: var(--gold);
     display: inline-block;
     margin-top: 18px;
     font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.feature-link:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+/* CARD TEXT */
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* MOBILE CARD DESIGN */
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* TOPICS */
