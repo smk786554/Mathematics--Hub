@@ -3149,27 +3149,45 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 /* TOPIC SEARCH */
-
 function searchTopics() {
 
     let input = document.getElementById("topicSearch").value.toLowerCase();
 
     let cards = document.querySelectorAll(".topic-card");
 
+    let found = 0;
+
     cards.forEach(card => {
 
         let text = card.innerText.toLowerCase();
 
-        if(text.includes(input)) {
-            card.style.display = "block";
+        if (text.includes(input)) {
+            card.style.display = "";
+            found++;
         } else {
             card.style.display = "none";
         }
 
     });
 
-}
+    let oldMessage = document.getElementById("noTopicMessage");
 
+    if (oldMessage) {
+        oldMessage.remove();
+    }
+
+    if (found === 0) {
+        let message = document.createElement("p");
+        message.id = "noTopicMessage";
+        message.innerText = "No mathematics topic found!";
+        message.style.textAlign = "center";
+        message.style.color = "#e5b75c";
+        message.style.marginTop = "20px";
+
+        document.getElementById("topicGrid").after(message);
+    }
+
+}
 </script>
 </div>
 
