@@ -3369,11 +3369,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </body>
 
-    <script>
+  <script>
 function openMyQuizzes() {
-    document.getElementById("math-quiz").scrollIntoView({
-        behavior: "smooth"
-    });
+    const quiz = document.getElementById("math-quiz");
+
+    if (quiz) {
+        quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+        alert("Quiz section nahi mila!");
+    }
 }
 </script>
 </html>
