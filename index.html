@@ -3385,28 +3385,30 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const overlay = document.getElementById("authOverlay");
-    if (overlay) {
-        overlay.addEventListener("click", function (event) {
-            if (event.target === overlay) closeAuth();
-        });
-    }
+  const overlay = document.getElementById("authOverlay");
 
-    updateUserArea();
+if (overlay) {
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) closeAuth();
+    });
+}
+
+updateUserArea();
 });
-</script>
 
-</body>
-
-  <script>
 function openMyQuizzes() {
     const quiz = document.getElementById("math-quiz");
 
     if (quiz) {
-        quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+        quiz.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     } else {
         alert("Quiz section nahi mila!");
     }
 }
 </script>
+
+</body>
 </html>
