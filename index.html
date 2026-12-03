@@ -3106,12 +3106,11 @@ function searchTopics() {
     <h1>Welcome to Your Dashboard!</h1>
     <p>Manage your mathematics learning in one place.</p>
 
-    <div class="dashboard-cards">
-
-        <div class="dashboard-card">
-            <h3>My Quizzes</h3>
-            <p>View your practice quizzes</p>
-        </div>
+<div class="dashboard-card">
+    <h3>My Quizzes</h3>
+    <p>Test your mathematics knowledge with practice quizzes.</p>
+    <button onclick="openMyQuizzes()">Start Quiz</button>
+</div>
 
         <div class="dashboard-card">
             <h3>My Progress</h3>
@@ -3369,4 +3368,12 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 </body>
+
+    <script>
+function openMyQuizzes() {
+    document.getElementById("math-quiz").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
 </html>
