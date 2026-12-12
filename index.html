@@ -112,7 +112,7 @@ header {
     font-weight: 700;
 }
 
-.menu-btn {
+.menu-toggle{
     display: none;
     font-size: 28px;
     cursor: pointer;
@@ -712,7 +712,9 @@ showQuizQuestion();
 
 }
 
-showQuizQuestion();
+document.addEventListener("DOMContentLoaded", function() {
+    showQuizQuestion();
+});
 
 </script>
 
@@ -1140,7 +1142,14 @@ function drawMathGraph() {
     showQuestion();
   };
 
-  showQuestion();
+window.nextDailyChallenge = function () {
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    showQuestion();
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+      showQuestion();
+  });
 })();
 </script>
 
@@ -1163,16 +1172,59 @@ function drawMathGraph() {
 
 <script>
 (function () {
-  const cards = [
-    {category:"Algebra", question:"What is a variable?", answer:"A symbol, usually a letter, that represents an unknown or changing value."},
-    {category:"Algebra", question:"What is a quadratic equation?", answer:"An equation of the form ax² + bx + c = 0, where a is not zero."},
-    {category:"Calculus", question:"What is differentiation?", answer:"The process of finding the derivative of a function, which measures its rate of change."},
-    {category:"Calculus", question:"What is integration?", answer:"The process of finding an integral, often used to calculate area or accumulated quantities."},
-    {category:"Geometry", question:"What is the area of a circle?", answer:"A = πr², where r is the radius."},
-    {category:"Geometry", question:"What is the Pythagorean theorem?", answer:"For a right triangle: a² + b² = c²."},
-    {category:"Statistics", question:"What is the mean?", answer:"The sum of all values divided by the total number of values."},
-    {category:"Statistics", question:"What is the median?", answer:"The middle value when data is arranged in ascending or descending order."}
-  ];
+ 
+
+
+const cards = [
+    // ALGEBRA (10)
+    {category:"Algebra",question:"What is a variable?",answer:"A letter or symbol representing an unknown value."},
+    {category:"Algebra",question:"What is a quadratic equation?",answer:"An equation of the form ax² + bx + c = 0, where a ≠ 0."},
+    {category:"Algebra",question:"What is a coefficient?",answer:"A number multiplied by a variable."},
+    {category:"Algebra",question:"What is a linear equation?",answer:"An equation whose highest variable power is 1."},
+    {category:"Algebra",question:"What is an exponent?",answer:"It tells how many times a base is multiplied by itself."},
+    {category:"Algebra",question:"What is a constant?",answer:"A fixed value that does not change."},
+    {category:"Algebra",question:"What is an expression?",answer:"A combination of numbers, variables and operations."},
+    {category:"Algebra",question:"What is a polynomial?",answer:"An expression containing variables with non-negative integer powers."},
+    {category:"Algebra",question:"What is the value of x if x + 5 = 12?",answer:"x = 7."},
+    {category:"Algebra",question:"What is factorization?",answer:"Writing an expression as a product of its factors."},
+
+    // CALCULUS (10)
+    {category:"Calculus",question:"What is differentiation?",answer:"The process of finding the derivative of a function."},
+    {category:"Calculus",question:"What is integration?",answer:"The process of finding an integral."},
+    {category:"Calculus",question:"What is a derivative?",answer:"The instantaneous rate of change of a function."},
+    {category:"Calculus",question:"What is a limit?",answer:"The value a function approaches as its input approaches a given value."},
+    {category:"Calculus",question:"What is a continuous function?",answer:"A function whose graph has no breaks or jumps."},
+    {category:"Calculus",question:"What is the derivative of x²?",answer:"2x."},
+    {category:"Calculus",question:"What is the integral of 1?",answer:"x + C."},
+    {category:"Calculus",question:"What is a critical point?",answer:"A point where the derivative is zero or undefined."},
+    {category:"Calculus",question:"What is a definite integral?",answer:"An integral evaluated between two limits."},
+    {category:"Calculus",question:"What is the chain rule?",answer:"A rule for differentiating composite functions."},
+
+    // GEOMETRY (10)
+    {category:"Geometry",question:"What is the area of a circle?",answer:"A = πr²."},
+    {category:"Geometry",question:"What is the Pythagorean theorem?",answer:"For a right triangle: a² + b² = c²."},
+    {category:"Geometry",question:"How many degrees are in a triangle?",answer:"180 degrees."},
+    {category:"Geometry",question:"What is perimeter?",answer:"The total distance around a shape."},
+    {category:"Geometry",question:"What is the area of a rectangle?",answer:"Length × width."},
+    {category:"Geometry",question:"How many sides does a hexagon have?",answer:"6 sides."},
+    {category:"Geometry",question:"What is a radius?",answer:"The distance from the center to the circle's boundary."},
+    {category:"Geometry",question:"What is a diameter?",answer:"A line passing through the center of a circle, equal to twice the radius."},
+    {category:"Geometry",question:"What is the sum of angles in a quadrilateral?",answer:"360 degrees."},
+    {category:"Geometry",question:"What is the area of a triangle?",answer:"½ × base × height."},
+
+    // STATISTICS (10)
+    {category:"Statistics",question:"What is the mean?",answer:"The sum of all values divided by the number of values."},
+    {category:"Statistics",question:"What is the median?",answer:"The middle value in an ordered data set."},
+    {category:"Statistics",question:"What is the mode?",answer:"The value that occurs most frequently."},
+    {category:"Statistics",question:"What is probability?",answer:"The measure of how likely an event is to happen."},
+    {category:"Statistics",question:"What is the range?",answer:"The highest value minus the lowest value."},
+    {category:"Statistics",question:"What is a population?",answer:"The complete group being studied."},
+    {category:"Statistics",question:"What is a sample?",answer:"A smaller group selected from a population."},
+    {category:"Statistics",question:"What is variance?",answer:"A measure of how spread out data values are."},
+    {category:"Statistics",question:"What is standard deviation?",answer:"A measure of how far data values typically spread from the mean."},
+    {category:"Statistics",question:"What is correlation?",answer:"A measure of the relationship between two variables."}
+];
+
 
   let filteredCards = cards;
   let current = 0;
@@ -1213,7 +1265,9 @@ function drawMathGraph() {
     renderCard();
   };
 
-  renderCard();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderCard();
+});
 })();
 </script>
 
@@ -1343,7 +1397,9 @@ function drawMathGraph() {
     showQuestion();
   };
 
-  showQuestion();
+document.addEventListener("DOMContentLoaded", function () {
+    showQuestion();
+});
 })();
 </script>
 <style>
@@ -1576,34 +1632,45 @@ footer {
 
 <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 
+
+
 <nav class="nav-links" id="navLinks">
     <a href="#home">Home</a>
     <a href="#features">Features</a>
+
     <a href="#topics">Topics</a>
- 
     <a href="#math-tools">Tools</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-button">Contact</a>
-    <a href="#math-quiz">Quiz</a>
-    <a href="#formula-library">Formulas</a>
-    <a href="#notes-library">Notes</a>
-    <a href="#graph-plotter">Graph Plotter</a>
-    <a href="#daily-challenge">Daily Challenge</a>
-    <a href="#learning-roadmap">Learning Roadmap</a>
-    <a href="#flashcards">Flashcards</a>
-<a href="#practice-test">Practice Test</a>
-    <a href="#" class="auth-btn" onclick="openAuth('login'); return false;">
-    Login / Signup
-</a>
 
+    <div class="dropdown">
+        <button class="dropbtn" type="button">More ▾</button>
+        <div class="dropdown-content">
+            <a href="#math-quiz">Quiz</a>
+            <a href="#formula-library">Formulas</a>
+            <a href="#notes-library">Notes</a>
+            <a href="#graph-plotter">Graph Plotter</a>
+            <a href="#daily-challenge">Daily Challenge</a>
+            <a href="#learning-roadmap">Learning Roadmap</a>
+            <a href="#flashcards">Flashcards</a>
+            <a href="#practice-test">Practice Test</a>
+        </div>
+    </div>
+
+    <a href="#" class="auth-btn"
+       onclick="openAuth('login'); return false;">
+        Login / Signup
+    </a>
 
     <div id="userArea" style="display:none;">
-    <span id="welcomeUser"></span>
-    <button onclick="logoutUser()" class="logout-btn">Logout</button>
-</div>
-
-    
+        <span id="welcomeUser"></span>
+        <button onclick="logoutUser()" class="logout-btn">
+            Logout
+        </button>
+    </div>
 </nav>
+
+
 
     
 
@@ -1661,6 +1728,10 @@ the world around us.
 </div>
 </section>
 
+
+
+
+
        <section id="math-tools" class="tools-section">
     <h2>Our Tools</h2>
     <p>Explore our useful online tools.</p>
@@ -1677,66 +1748,67 @@ the world around us.
     </section>
 
 
-    <!-- FEATURES SECTION -->
-
+<!-- FEATURES SECTION -->
 <section id="features">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Our <span>Features</span></h2>
+      <p>Everything you need to learn, practice and master mathematics.</p>
+    </div>
 
-<div class="container">
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>Learning Resources</h3>
+        <p>Explore mathematics notes, study materials and easy explanations.</p>
+        <a href="#notes-library" class="feature-link">Explore Notes →</a>
+      </div>
 
-<div class="section-heading">
-<h2>Our <span>Features</span></h2>
-<p>Everything you need to learn, practice and master mathematics.</p>
-</div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Interactive Quizzes</h3>
+        <p>Test your mathematical knowledge through interactive MCQs.</p>
+        <a href="#math-quiz" class="feature-link">Start Quiz →</a>
+      </div>
 
-<div class="grid">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Formula Library</h3>
+        <p>Find important formulas from algebra, geometry and calculus.</p>
+        <a href="#formula-library" class="feature-link">View Formulas →</a>
+      </div>
 
-<div class="card">
-<div class="card-icon">📚</div>
-<h3>Learning Resources</h3>
-<p>Explore mathematics notes, study materials and easy explanations.</p>
-<a href="#notes-library" class="feature-link">Explore Notes →</a>
-</div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Graph Plotter</h3>
+        <p>Visualize mathematical equations and understand graphs easily.</p>
+        <a href="#graph-plotter" class="feature-link">Open Graph →</a>
+      </div>
 
-<div class="card">
-<div class="card-icon">🧠</div>
-<h3>Interactive Quizzes</h3>
-<p>Test your mathematical knowledge through interactive MCQs.</p>
-<a href="#math-quiz" class="feature-link">Start Quiz →</a>
-</div>
+      <div class="card">
+        <div class="card-icon">🧮</div>
+        <h3>Math Tools</h3>
+        <p>Solve mathematical calculations using useful online tools.</p>
+        <a href="#math-tools" class="feature-link">Explore Tools →</a>
+      </div>
 
-<div class="card">
-<div class="card-icon">📐</div>
-<h3>Formula Library</h3>
-<p>Find important formulas from algebra, geometry and calculus.</p>
-<a href="#formula-library" class="feature-link">View Formulas →</a>
-</div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Daily Challenge</h3>
+        <p>Improve your skills by solving daily mathematics challenges.</p>
+        <a href="#daily-challenge" class="feature-link">Try Challenge →</a>
+      </div>
 
-<div class="card">
-<div class="card-icon">📊</div>
-<h3>Graph Plotter</h3>
-<p>Visualize mathematical equations and understand graphs easily.</p>
-<a href="#graph-plotter" class="feature-link">Open Graph →</a>
-</div>
-
-<div class="card">
-<div class="card-icon">🧮</div>
-<h3>Math Tools</h3>
-<p>Solve mathematical calculations using useful online tools.</p>
-<a href="#math-tools" class="feature-link">Explore Tools →</a>
-</div>
-
-<div class="card">
-<div class="card-icon">🏆</div>
-<h3>Daily Challenge</h3>
-<p>Improve your skills by solving daily mathematics challenges.</p>
-<a href="#daily-challenge" class="feature-link">Try Challenge →</a>
-</div>
-
-</div>
-</div>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Mathematics Learning</h3>
+        <p>Learn mathematics step by step with simple explanations and examples.</p>
+        <a href="learning.html" class="feature-link">Start Learning →</a>
+      </div>
+    </div>
+  </div>
 </section>
-    
-
+<!-- END FEATURES SECTION -->
 
 <!-- TOPICS SECTION -->
 
@@ -1771,11 +1843,11 @@ onkeyup="searchTopics()">
 <a href="#notes-library" class="card-link">Explore Notes →</a>
 </div>
 
-<div class="card topic-card">
-<div class="card-icon">🔢</div>
-<h3>Algebra</h3>
-<p>Study equations, expressions, functions and algebraic structures.</p>
-<a href="#notes-library" class="card-link">Explore Notes →</a>
+<div class="card topic-card" onclick="showAlgebraLessons()">
+    <div class="card-icon">🔢</div>
+    <h3>Algebra</h3>
+    <p>Study equations, expressions, functions and algebraic structures.</p>
+    <a href="javascript:void(0)" class="card-link">Start Learning →</a>
 </div>
 
 <div class="card topic-card">
@@ -1829,6 +1901,48 @@ onkeyup="searchTopics()">
 
 </div>
 </div>
+</section>
+<!-- ALGEBRA LESSONS -->
+
+<section id="algebra-lessons" style="display:none;">
+    <div class="container">
+        <h2>🔢 Algebra Lessons</h2>
+
+        <button onclick="
+document.getElementById('algebra-lessons').style.display='none';
+document.getElementById('topics').style.display='block';
+">
+Back to Topics
+</button>
+        <p>Choose a lesson to start learning.</p>
+
+       <div id="algebra-lesson-list">
+
+    <button onclick="openAlgebraLesson(1)">Lesson 1: Introduction to Algebra</button>
+    <button onclick="openAlgebraLesson(2)">Lesson 2: Variables and Constants</button>
+    <button onclick="openAlgebraLesson(3)">Lesson 3: Algebraic Expressions</button>
+    <button onclick="openAlgebraLesson(4)">Lesson 4: Like and Unlike Terms</button>
+    <button onclick="openAlgebraLesson(5)">Lesson 5: Addition</button>
+    <button onclick="openAlgebraLesson(6)">Lesson 6: Subtraction</button>
+    <button onclick="openAlgebraLesson(7)">Lesson 7: Multiplication</button>
+    <button onclick="openAlgebraLesson(8)">Lesson 8: Division</button>
+    <button onclick="openAlgebraLesson(9)">Lesson 9: Linear Equations</button>
+    <button onclick="openAlgebraLesson(10)">Lesson 10: Solving Equations</button>
+    <button onclick="openAlgebraLesson(11)">Lesson 11: Equations with Brackets</button>
+    <button onclick="openAlgebraLesson(12)">Lesson 12: Exponents and Powers</button>
+    <button onclick="openAlgebraLesson(13)">Lesson 13: Algebraic Identities</button>
+    <button onclick="openAlgebraLesson(14)">Lesson 14: Factorization</button>
+    <button onclick="openAlgebraLesson(15)">Lesson 15: Quadratic Equations</button>
+    <button onclick="openAlgebraLesson(16)">Lesson 16: Roots of Quadratic Equations</button>
+    <button onclick="openAlgebraLesson(17)">Lesson 17: Polynomials</button>
+    <button onclick="openAlgebraLesson(18)">Lesson 18: Algebraic Fractions</button>
+    <button onclick="openAlgebraLesson(19)">Lesson 19: Simultaneous Equations</button>
+    <button onclick="openAlgebraLesson(20)">Lesson 20: Applications of Algebra</button>
+
+</div>
+
+        <div id="algebra-lesson-content"></div>
+    </div>
 </section>
     
 <!-- RESEARCH -->
@@ -1976,6 +2090,8 @@ Enter a function to display its graph.
 <h2 id="quizQuestion" style="margin:20px 0;">What is 5 + 5?</h2>
 
 <div id="quizOptions"></div>
+
+
 
 <div id="quizFeedback" style="margin-top:20px;color:#e5b75c;"></div>
 
@@ -2326,6 +2442,7 @@ class="btn btn-primary">
         <p id="authSubtitle">Login to your account</p>
 
         <!-- LOGIN FORM -->
+
         <form id="loginForm">
 
             <input type="email" id="loginEmail"
@@ -2665,13 +2782,73 @@ onkeyup="searchNotes()">
 <p>Mathematics meets technology and programming.</p>
 </div>
 
-<div class="grid">
+<div class="grid" style="grid-template-columns: repeat(3, 1fr);"></div>
 
 <div class="card">
 <div class="card-icon">🐍</div>
 <h3>Python</h3>
-<p>Use Python for numerical calculations, visualization and data analysis.</p>
+<p>Learn Python programming step by step with lessons, examples and coding practice.</p>
+<button class="nav-button" onclick="showPythonLessons()">Start Learning</button>
+
+<div id="python-lessons" style="display: none;">
+
+    <h3>Python Lessons</h3>
+
+    <button onclick="document.getElementById('python-lessons').style.display='none';">
+Back
+</button>
+
+    <button onclick="showPythonLesson(1)">Lesson 1</button>
+    <button onclick="showPythonLesson(2)">Lesson 2</button>
+    <button onclick="showPythonLesson(3)">Lesson 3</button>
+    <button onclick="showPythonLesson(4)">Lesson 4</button>
+    <button onclick="showPythonLesson(5)">Lesson 5</button>
+
+    <button onclick="showPythonLesson(6)">Lesson 6: Loops</button>
+
+<button onclick="showPythonLesson(7)">Lesson 7: Lists</button>
+
+<button onclick="showPythonLesson(8)">Lesson 8: Tuples</button>
+
+<button onclick="showPythonLesson(9)">Lesson 9: Sets</button>
+
+<button onclick="showPythonLesson(10)">Lesson 10: Dictionaries</button>
+
+
+
+<button onclick="showPythonLesson(11)">Lesson 11: Strings</button>
+<button onclick="showPythonLesson(12)">Lesson 12: Functions</button>
+<button onclick="showPythonLesson(13)">Lesson 13: Parameters & Arguments</button>
+<button onclick="showPythonLesson(14)">Lesson 14: Modules</button>
+<button onclick="showPythonLesson(15)">Lesson 15: File Handling</button>
+<button onclick="showPythonLesson(16)">Lesson 16: Exception Handling</button>
+<button onclick="showPythonLesson(17)">Lesson 17: OOP Basics</button>
+<button onclick="showPythonLesson(18)">Lesson 18: Classes & Objects</button>
+<button onclick="showPythonLesson(19)">Lesson 19: Python Projects</button>
+<button onclick="showPythonLesson(20)">Lesson 20: Final Practice Test</button>
+
+
+
+    <div id="python-lesson-content"></div>
+
+
+<div id="python-quiz" style="display:none;">
+    <h2>🐍 Python Quiz</h2>
+    <p>Test your Python knowledge!</p>
+
+    <div id="python-quiz-questions"></div>
+
+    <button onclick="submitPythonQuiz()">Submit Quiz</button>
+    <button onclick="restartPythonQuiz()">Retake Quiz</button>
+
+    <div id="python-quiz-result"></div>
 </div>
+
+<button onclick="startPythonQuiz()">Start Python Quiz</button>
+
+
+</div>
+
 
 <div class="card">
 <div class="card-icon">💻</div>
@@ -2688,6 +2865,8 @@ onkeyup="searchNotes()">
 </div>
 </div>
 </section>
+
+
 
 <!-- CTA -->
 
@@ -2917,8 +3096,48 @@ Enter numbers separated by commas.
 </div>
 </section>
 
-
 <script>
+
+  
+function startPythonQuiz() {
+    document.getElementById("python-quiz").style.display = "block";
+    document.getElementById("python-quiz-result").innerHTML = "";
+
+    document.getElementById("python-quiz-questions").innerHTML =
+        pythonQuizData.map((q, i) => `
+            <div style="margin:15px; padding:15px; border:1px solid #ccc;">
+                <h3>Question ${i + 1}</h3>
+                <p>${q.q}</p>
+                ${q.o.map((option, j) => `
+                    <label style="display:block; margin:8px;">
+                        <input type="radio" name="python-q-${i}" value="${j}">
+                        ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `).join("");
+}
+
+function submitPythonQuiz() {
+    let score = 0;
+
+    pythonQuizData.forEach((q, i) => {
+        const selected = document.querySelector(
+            `input[name="python-q-${i}"]:checked`
+        );
+
+        if (selected && Number(selected.value) === q.a) {
+            score++;
+        }
+    });
+
+    document.getElementById("python-quiz-result").innerHTML =
+        `<h2>Your Score: ${score} / 5</h2>`;
+}
+
+function restartPythonQuiz() {
+    startPythonQuiz();
+}
 
 /* SCIENTIFIC CALCULATOR */
 
@@ -2956,8 +3175,7 @@ try {
     if (!tokens || tokens.join("") !== expression.replace(/\s/g, "")) {
         throw new Error("Invalid expression");
     }
-
-    const calculate = (tokens) => {
+      const calculate = (tokens) => {
         let pos = 0;
 
         function factor() {
@@ -3024,6 +3242,14 @@ try {
     document.getElementById("calcResult").innerText =
         "Please enter a valid mathematical expression.";
 }
+
+
+    } catch(error) {
+        document.getElementById("calcResult").innerText =
+            "Please enter a valid mathematical expression.";
+    }
+}
+
 function clearMathCalc() {
 
     document.getElementById("calcInput").value = "";
@@ -3598,6 +3824,762 @@ function openMyQuizzes() {
         alert("Quiz section nahi mila!");
     }
 }
+</script>
+<script>
+function showPythonLessons() {
+    document.getElementById("python-lessons").style.display = "block";
+}
+</script>
+
+<script>
+function hidePythonLessons() {
+    document.getElementById("python-lessons").style.display = "none";
+}
+</script>
+
+<script>
+function showPythonLesson(number) {
+
+    let content = document.getElementById("python-lesson-content");
+
+    if (number === 1) {
+        content.innerHTML = `
+            <h3>Lesson 1: Introduction to Python</h3>
+            <p>Python is a simple programming language.</p>
+            <pre><code>print("Hello, World!")</code></pre>
+            <p><strong>Output:</strong> Hello, World!</p>
+        `;
+    }
+
+    if (number === 2) {
+        content.innerHTML = `
+            <h3>Lesson 2: Variables in Python</h3>
+            <p>Variables are used to store information.</p>
+            <pre><code>name = "Ali"
+age = 21
+
+print(name)
+print(age)</code></pre>
+            <p><strong>Output:</strong> Ali, 21</p>
+        `;
+    }
+
+    if (number === 3) {
+    content.innerHTML = `
+        <h3>Lesson 3: Data Types in Python</h3>
+
+        <p>Python has different types of data:</p>
+
+        <h4>1. String</h4>
+        <pre><code>name = "Ali"</code></pre>
+
+        <h4>2. Integer</h4>
+        <pre><code>age = 21</code></pre>
+
+        <h4>3. Float</h4>
+        <pre><code>price = 25.5</code></pre>
+
+        <h4>4. Boolean</h4>
+        <pre><code>is_student = True</code></pre>
+    `;
+}
+if (number === 4) {
+    content.innerHTML = `
+        <h3>Lesson 4: Operators in Python</h3>
+
+        <p>Operators perform mathematical operations.</p>
+
+        <h4>1. Addition (+)</h4>
+        <pre><code>print(10 + 5)</code></pre>
+        <p>Output: 15</p>
+
+        <h4>2. Subtraction (-)</h4>
+        <pre><code>print(10 - 5)</code></pre>
+        <p>Output: 5</p>
+
+        <h4>3. Multiplication (*)</h4>
+        <pre><code>print(10 * 5)</code></pre>
+        <p>Output: 50</p>
+
+        <h4>4. Division (/)</h4>
+        <pre><code>print(10 / 5)</code></pre>
+        <p>Output: 2.0</p>
+
+        <h4>5. Modulus (%)</h4>
+        <pre><code>print(10 % 3)</code></pre>
+        <p>Output: 1</p>
+    `;
+}
+
+if (number === 5) {
+    content.innerHTML = `
+        <h3>Lesson 5: Conditional Statements</h3>
+
+        <p>Conditional statements help Python make decisions.</p>
+
+        <h4>1. If Statement</h4>
+        <pre><code>age = 18
+
+if age >= 18:
+    print("You are an adult")</code></pre>
+        <p><strong>Output:</strong> You are an adult</p>
+
+        <h4>2. If-Else Statement</h4>
+        <pre><code>age = 15
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+        <p><strong>Output:</strong> Minor</p>
+
+        <h4>3. Elif Statement</h4>
+        <pre><code>marks = 75
+
+if marks >= 80:
+    print("Grade A")
+elif marks >= 60:
+    print("Grade B")
+else:
+    print("Grade C")</code></pre>
+        <p><strong>Output:</strong> Grade B</p>
+    `;
+}
+
+
+if (number === 6) {
+    content.innerHTML = `
+        <h3>Lesson 6: Loops in Python</h3>
+        <p>Loops repeat instructions.</p>
+        <h4>For Loop</h4>
+        <pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+        <p>Output: 1 2 3 4 5</p>
+        <h4>While Loop</h4>
+        <pre><code>i = 1
+while i <= 3:
+    print(i)
+    i += 1</code></pre>
+        <p>Output: 1 2 3</p>
+    `;
+}
+
+if (number === 7) {
+    content.innerHTML = `
+        <h3>Lesson 7: Lists in Python</h3>
+        <p>Lists store multiple values.</p>
+        <pre><code>fruits = ["Apple", "Banana", "Mango"]
+print(fruits)
+print(fruits[0])</code></pre>
+        <p>Output: Apple, Banana, Mango</p>
+        <p>First item: Apple</p>
+    `;
+}
+
+if (number === 8) {
+    content.innerHTML = `
+        <h3>Lesson 8: Tuples in Python</h3>
+        <p>Tuples store multiple values and cannot be changed.</p>
+        <pre><code>colors = ("Red", "Green", "Blue")
+print(colors)
+print(colors[1])</code></pre>
+        <p>Output: ('Red', 'Green', 'Blue')</p>
+        <p>Second color: Green</p>
+    `;
+}
+
+if (number === 9) {
+    content.innerHTML = `
+        <h3>Lesson 9: Sets in Python</h3>
+        <p>Sets store unique values.</p>
+        <pre><code>numbers = {1, 2, 3, 3, 4}
+print(numbers)</code></pre>
+        <p>Output: {1, 2, 3, 4}</p>
+        <p>Note: Sets do not guarantee display order.</p>
+    `;
+}
+
+if (number === 10) {
+    content.innerHTML = `
+        <h3>Lesson 10: Dictionaries in Python</h3>
+        <p>Dictionaries store information in key-value pairs.</p>
+        <pre><code>student = {
+    "name": "Ali",
+    "age": 21,
+    "grade": "A"
+}
+
+print(student["name"])
+print(student["age"])</code></pre>
+        <p>Output: Ali, 21</p>
+    `;
+}
+
+
+
+if (number === 11) {
+    content.innerHTML = `
+        <h3>Lesson 11: Strings in Python</h3>
+        <p>Strings are used to store text.</p>
+        <h4>Example 1: Creating Strings</h4>
+        <pre><code>name = "Ali"
+print(name)</code></pre>
+        <p><strong>Output:</strong> Ali</p>
+        <h4>Example 2: String Operations</h4>
+        <pre><code>text = "Hello Python"
+print(text.upper())
+print(text.lower())
+print(len(text))</code></pre>
+        <p><strong>Output:</strong> HELLO PYTHON, hello python, 12</p>
+    `;
+}
+
+if (number === 12) {
+    content.innerHTML = `
+        <h3>Lesson 12: Functions in Python</h3>
+        <p>Functions are reusable blocks of code.</p>
+        <pre><code>def greet():
+    print("Welcome to Python!")
+
+greet()</code></pre>
+        <p><strong>Output:</strong> Welcome to Python!</p>
+        <h4>Another Example</h4>
+        <pre><code>def add():
+    print(10 + 20)
+
+add()</code></pre>
+        <p><strong>Output:</strong> 30</p>
+    `;
+}
+
+if (number === 13) {
+    content.innerHTML = `
+        <h3>Lesson 13: Parameters and Arguments</h3>
+        <p>Parameters receive values inside a function.</p>
+        <pre><code>def greet(name):
+    print("Hello", name)
+
+greet("Ali")
+greet("Sara")</code></pre>
+        <p><strong>Output:</strong><br>Hello Ali<br>Hello Sara</p>
+        <h4>Example: Two Parameters</h4>
+        <pre><code>def add(a, b):
+    print(a + b)
+
+add(5, 10)</code></pre>
+        <p><strong>Output:</strong> 15</p>
+    `;
+}
+
+if (number === 14) {
+    content.innerHTML = `
+        <h3>Lesson 14: Modules in Python</h3>
+        <p>Modules provide ready-made Python functions.</p>
+        <h4>Math Module</h4>
+        <pre><code>import math
+
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+        <p><strong>Output:</strong> 5.0 and approximately 3.14159</p>
+        <h4>Random Module</h4>
+        <pre><code>import random
+
+print(random.randint(1, 10))</code></pre>
+        <p><strong>Output:</strong> A random number from 1 to 10</p>
+    `;
+}
+
+if (number === 15) {
+    content.innerHTML = `
+        <h3>Lesson 15: File Handling</h3>
+        <p>Python can create, read and write files.</p>
+        <h4>Writing a File</h4>
+        <pre><code>with open("notes.txt", "w") as file:
+    file.write("Hello Python")</code></pre>
+        <p>This creates a file and writes text into it.</p>
+        <h4>Reading a File</h4>
+        <pre><code>with open("notes.txt", "r") as file:
+    print(file.read())</code></pre>
+        <p><strong>Output:</strong> Hello Python</p>
+    `;
+}
+
+if (number === 16) {
+    content.innerHTML = `
+        <h3>Lesson 16: Exception Handling</h3>
+        <p>Exception handling helps manage errors.</p>
+        <h4>Try and Except</h4>
+        <pre><code>try:
+    number = int(input("Enter a number: "))
+    print(10 / number)
+
+except ValueError:
+    print("Please enter a valid number")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre>
+        <p>Python handles errors without stopping unexpectedly.</p>
+    `;
+}
+
+if (number === 17) {
+    content.innerHTML = `
+        <h3>Lesson 17: OOP Basics</h3>
+        <p>OOP means Object-Oriented Programming.</p>
+        <p>It organizes code using classes and objects.</p>
+        <h4>Example</h4>
+        <pre><code>class Student:
+    name = "Ali"
+    age = 20
+
+student1 = Student()
+
+print(student1.name)
+print(student1.age)</code></pre>
+        <p><strong>Output:</strong><br>Ali<br>20</p>
+    `;
+}
+
+if (number === 18) {
+    content.innerHTML = `
+        <h3>Lesson 18: Classes and Objects</h3>
+        <p>A class is a blueprint. An object is an instance of a class.</p>
+        <h4>Example with Constructor</h4>
+        <pre><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print(self.name, self.age)
+
+student1 = Student("Ali", 20)
+student1.display()</code></pre>
+        <p><strong>Output:</strong> Ali 20</p>
+    `;
+}
+
+if (number === 19) {
+    content.innerHTML = `
+        <h3>Lesson 19: Python Mini Projects</h3>
+        <p>Let's create a simple calculator.</p>
+        <h4>Project: Calculator</h4>
+        <pre><code>num1 = 10
+num2 = 5
+
+print("Addition:", num1 + num2)
+print("Subtraction:", num1 - num2)
+print("Multiplication:", num1 * num2)
+print("Division:", num1 / num2)</code></pre>
+        <p><strong>Output:</strong></p>
+        <pre><code>Addition: 15
+Subtraction: 5
+Multiplication: 50
+Division: 2.0</code></pre>
+        <p>Congratulations! You created a calculator.</p>
+    `;
+}
+
+if (number === 20) {
+    content.innerHTML = `
+        <h3>Lesson 20: Final Python Practice Test</h3>
+        <p>Test your Python knowledge!</p>
+
+        <h4>Question 1</h4>
+        <p>Which function displays output?</p>
+        <p><strong>Answer:</strong> print()</p>
+
+        <h4>Question 2</h4>
+        <p>Which symbol is used for multiplication?</p>
+        <p><strong>Answer:</strong> *</p>
+
+        <h4>Question 3</h4>
+        <p>Which keyword creates a function?</p>
+        <p><strong>Answer:</strong> def</p>
+
+        <h4>Question 4</h4>
+        <p>Which data type stores True or False?</p>
+        <p><strong>Answer:</strong> Boolean (bool)</p>
+
+        <h4>Question 5</h4>
+        <p>What is the output of print(5 + 5)?</p>
+        <p><strong>Answer:</strong> 10</p>
+
+        <h3>Congratulations!</h3>
+        <p>You have completed all 20 Python lessons!</p>
+    `;
+}
+
+
+
+
+}
+</script>
+
+
+<script>
+
+const pythonQuizData = [
+    // BASICS (10)
+    {q:"Which function displays output?",o:["input()","print()","show()","display()"],a:1},
+    {q:"Which symbol is used for multiplication?",o:["+","-","*","/"],a:2},
+    {q:"Which keyword creates a function?",o:["function","def","create","fun"],a:1},
+    {q:"Which data type stores True or False?",o:["String","Integer","Boolean","Float"],a:2},
+    {q:"What is the output of print(5 + 5)?",o:["5","10","55","25"],a:1},
+    {q:"Which extension is used for Python files?",o:[".html",".css",".py",".js"],a:2},
+    {q:"Which data type stores decimal numbers?",o:["Integer","Float","Boolean","List"],a:1},
+    {q:"How do you create a comment?",o:["//","<!--","#","**"],a:2},
+    {q:"What does input() do?",o:["Displays output","Takes user input","Deletes data","Creates a loop"],a:1},
+    {q:"Which keyword imports a module?",o:["include","using","import","load"],a:2},
+
+    // OPERATORS AND CONDITIONS (10)
+    {q:"Which operator checks equality?",o:["=","==","!=","+"],a:1},
+    {q:"What is the output of print(10 % 3)?",o:["3","1","0","10"],a:1},
+    {q:"Which keyword checks another condition?",o:["else if","elif","otherwise","check"],a:1},
+    {q:"Which operator means NOT equal?",o:["=","==","!=","<"],a:2},
+    {q:"What does 2 ** 3 produce?",o:["6","8","9","5"],a:1},
+    {q:"Which keyword executes code when a condition is true?",o:["if","for","def","import"],a:0},
+    {q:"What is the output of print(8 // 3)?",o:["2","2.66","3","1"],a:0},
+    {q:"Which operator means logical AND?",o:["or","not","and","&&"],a:2},
+    {q:"Which operator means logical OR?",o:["or","and","not","||"],a:0},
+    {q:"What is the result of 5 > 3?",o:["False","True","None","Error"],a:1},
+
+    // LOOPS AND COLLECTIONS (10)
+    {q:"Which keyword is used for a loop?",o:["repeat","for","loop","run"],a:1},
+    {q:"Which collection is changeable?",o:["Tuple","List","String","None"],a:1},
+    {q:"What does len() do?",o:["Deletes data","Counts items","Prints data","Adds numbers"],a:1},
+    {q:"Which method adds an item to a list?",o:["add()","append()","insertAll()","push()"],a:1},
+    {q:"Which collection does not allow duplicate values?",o:["List","Tuple","Set","String"],a:2},
+    {q:"Which brackets are used to create a list?",o:["()","{}","[]","<>"],a:2},
+    {q:"Which loop repeats while a condition is true?",o:["for","while","if","def"],a:1},
+    {q:"What does break do in a loop?",o:["Skips one step","Ends the loop","Starts a loop","Pauses Python"],a:1},
+    {q:"What does continue do?",o:["Ends the program","Skips to next iteration","Deletes a loop","Creates a list"],a:1},
+    {q:"Which collection is immutable?",o:["List","Dictionary","Tuple","Set"],a:2},
+
+    // FUNCTIONS AND OOP (10)
+    {q:"Which keyword creates a class?",o:["object","class","def","new"],a:1},
+    {q:"What is a class in Python?",o:["A loop","A blueprint for objects","A number","A module"],a:1},
+    {q:"Which keyword returns a value from a function?",o:["print","return","break","pass"],a:1},
+    {q:"Which method converts text to uppercase?",o:["upper()","lower()","small()","capital()"],a:0},
+    {q:"Which keyword handles errors?",o:["error","catch","except","stop"],a:2},
+    {q:"What is an object?",o:["An instance of a class","A loop","A comment","A keyword"],a:0},
+    {q:"What is the purpose of __init__()?",o:["Delete an object","Initialize an object","Print output","End a loop"],a:1},
+    {q:"Which block is used to test code for errors?",o:["try","if","for","class"],a:0},
+    {q:"Which keyword does nothing when executed?",o:["stop","pass","skip","empty"],a:1},
+    {q:"What does inheritance allow?",o:["A class to use features of another class","Deleting variables","Printing numbers","Stopping loops"],a:0}
+];
+
+
+function startPythonQuiz() {
+    document.getElementById("python-quiz").style.display = "block";
+    document.getElementById("python-quiz-result").innerHTML = "";
+
+    document.getElementById("python-quiz-questions").innerHTML =
+        pythonQuizData.map((q, i) => `
+            <div style="margin:20px 0; padding:15px; border:1px solid #ccc; border-radius:10px;">
+                <h3>Question ${i + 1}</h3>
+                <p>${q.q}</p>
+                ${q.o.map((option, j) => `
+                    <label style="display:block; margin:10px;">
+                        <input type="radio" name="python-q-${i}" value="${j}">
+                        ${option}
+                    </label>
+                `).join("")}
+            </div>
+        `).join("");
+}
+
+function submitPythonQuiz() {
+    let score = 0;
+
+    pythonQuizData.forEach((q, i) => {
+        const selected = document.querySelector(
+            `input[name="python-q-${i}"]:checked`
+        );
+
+        if (selected && Number(selected.value) === q.a) {
+            score++;
+        }
+    });
+
+    let percentage = (score / pythonQuizData.length) * 100;
+
+    document.getElementById("python-quiz-result").innerHTML = `
+        <h2>Quiz Result</h2>
+        
+        <h3>Your Score: ${score} / ${pythonQuizData.length}</h3>
+        <h3>Percentage: ${percentage}%</h3>
+        <h3>${score >= 10 ? "Congratulations! Well Done! 🎉" : "Keep Practicing! 💪"}</h3>
+    `;
+}
+
+function restartPythonQuiz() {
+    startPythonQuiz();
+}</script>
+
+
+
+<script>
+
+function openAlgebraLesson(number) {
+    const content = document.getElementById("algebra-lesson-content");
+
+    const lessons = [
+        {
+            title: "Introduction to Algebra",
+            explanation: "Algebra is a branch of mathematics that uses letters and symbols to represent numbers.",
+            example: "x + 5 = 10\nx = 10 - 5 = 5",
+            question: "If x + 3 = 8, what is x?",
+            answer: "5"
+        },
+        {
+            title: "Variables and Constants",
+            explanation: "A variable represents an unknown value. A constant is a fixed number.",
+            example: "In 3x + 7, x is the variable and 7 is the constant.",
+            question: "In 5x + 9, what is the constant?",
+            answer: "9"
+        },
+        {
+            title: "Algebraic Expressions",
+            explanation: "An algebraic expression combines variables, constants and mathematical operations.",
+            example: "2x + 3, 5a - 4",
+            question: "Which is an algebraic expression: 2x + 5 or 10?",
+            answer: "2x + 5"
+        },
+        {
+            title: "Like and Unlike Terms",
+            explanation: "Like terms have the same variables with the same powers.",
+            example: "3x and 5x are like terms. 3x and 5y are unlike terms.",
+            question: "Are 4a and 7a like terms?",
+            answer: "Yes"
+        },
+        {
+            title: "Addition of Algebraic Expressions",
+            explanation: "Add like terms by adding their coefficients.",
+            example: "3x + 2x = 5x",
+            question: "What is 4x + 6x?",
+            answer: "10x"
+        },
+        {
+            title: "Subtraction of Algebraic Expressions",
+            explanation: "Subtract the coefficients of like terms.",
+            example: "8x - 3x = 5x",
+            question: "What is 9y - 4y?",
+            answer: "5y"
+        },
+        {
+            title: "Multiplication in Algebra",
+            explanation: "Multiply coefficients and then multiply variables.",
+            example: "3 × 2x = 6x",
+            question: "What is 4 × 3x?",
+            answer: "12x"
+        },
+        {
+            title: "Division in Algebra",
+            explanation: "Divide the coefficients of terms with the same variable.",
+            example: "12x ÷ 3 = 4x",
+            question: "What is 20x ÷ 5?",
+            answer: "4x"
+        },
+        {
+            title: "Linear Equations",
+            explanation: "A linear equation has a variable whose highest power is one.",
+            example: "x + 4 = 9, so x = 5",
+            question: "Solve x + 6 = 10.",
+            answer: "4"
+        },
+        {
+            title: "Solving Equations",
+            explanation: "Use inverse operations to find the unknown variable.",
+            example: "2x = 12, so x = 6",
+            question: "Solve 3x = 15.",
+            answer: "5"
+        },
+        {
+            title: "Equations with Brackets",
+            explanation: "Use the distributive property to remove brackets.",
+            example: "2(x + 3) = 2x + 6",
+            question: "Expand 3(x + 2).",
+            answer: "3x + 6"
+        },
+        {
+            title: "Exponents and Powers",
+            explanation: "An exponent tells how many times a number is multiplied by itself.",
+            example: "2³ = 2 × 2 × 2 = 8",
+            question: "What is 3²?",
+            answer: "9"
+        },
+        {
+            title: "Algebraic Identities",
+            explanation: "Identities are equations that are true for all permitted values.",
+            example: "(a + b)² = a² + 2ab + b²",
+            question: "What is (a + b)²?",
+            answer: "a² + 2ab + b²"
+        },
+        {
+            title: "Factorization",
+            explanation: "Factorization means writing an expression as a product of factors.",
+            example: "x² + 3x = x(x + 3)",
+            question: "Factorize 2x + 4.",
+            answer: "2(x + 2)"
+        },
+        {
+            title: "Quadratic Equations",
+            explanation: "A quadratic equation has the highest power of the variable equal to two.",
+            example: "x² + 5x + 6 = 0",
+            question: "What is the highest power in x² + 3x + 2 = 0?",
+            answer: "2"
+        },
+        {
+            title: "Roots of Quadratic Equations",
+            explanation: "Roots are the values of the variable that make the equation equal to zero.",
+            example: "x² - 5x + 6 = 0 has roots 2 and 3.",
+            question: "What are the roots of x² - 3x + 2 = 0?",
+            answer: "1 and 2"
+        },
+        {
+            title: "Polynomials",
+            explanation: "A polynomial is an expression containing variables with non-negative integer powers.",
+            example: "x² + 3x + 2",
+            question: "Is x² + 2x + 1 a polynomial?",
+            answer: "Yes"
+        },
+        {
+            title: "Algebraic Fractions",
+            explanation: "Algebraic fractions contain algebraic expressions in the numerator or denominator.",
+            example: "2x/4 = x/2",
+            question: "Simplify 6x/3.",
+            answer: "2x"
+        },
+        {
+            title: "Simultaneous Equations",
+            explanation: "Simultaneous equations are equations solved together to find common variable values.",
+            example: "x + y = 5 and x - y = 1 gives x = 3, y = 2.",
+            question: "If x + y = 7 and x = 3, find y.",
+            answer: "4"
+        },
+        {
+            title: "Applications of Algebra",
+            explanation: "Algebra helps solve real-life problems involving unknown quantities.",
+            example: "If a pen costs x rupees, 3 pens cost 3x rupees.",
+            question: "One book costs 50 rupees. What is the cost of 4 books?",
+            answer: "200 rupees"
+        }
+    ];
+
+    const lesson = lessons[number - 1];
+
+    if (!lesson) {
+        content.innerHTML = "<p>Lesson not found.</p>";
+        return;
+    }
+
+   
+content.innerHTML = `
+    <h2>Lesson ${number}: ${lesson.title}</h2>
+
+    <h3>Explanation</h3>
+    <p>${lesson.explanation}</p>
+
+    <h3>Example</h3>
+    <pre>${lesson.example}</pre>
+
+    <h3>Practice Question</h3>
+    <p>${lesson.question}</p>
+
+    <button onclick="document.getElementById('algebra-answer').style.display='block'">
+        Show Answer
+    </button>
+
+    <p id="algebra-answer" style="display:none;">
+        <strong>Answer: ${lesson.answer}</strong>
+    </p>
+
+    <hr>
+    <div id="algebra-quiz"></div>
+
+    <button onclick="alert('Button working'); startAlgebraQuiz(1);">
+    Start 20 MCQs Quiz
+</button>
+`;
+}
+
+
+window.showAlgebraLessons = function () {
+    const topics = document.getElementById("topics");
+    const algebra = document.getElementById("algebra-lessons");
+
+    if (algebra.style.display === "block") {
+        algebra.style.display = "none";
+        topics.style.display = "block";
+    } else {
+        topics.style.display = "none";
+        algebra.style.display = "block";
+    }
+};
+
+const algebraQuizQuestions = {
+1: [
+{q:"What does algebra use to represent unknown numbers?",o:["Letters","Only numbers","Shapes","Pictures"],a:0},
+{q:"Which is a variable?",o:["5","x","10","20"],a:1},
+{q:"Solve x + 3 = 8.",o:["3","4","5","6"],a:2},
+{q:"What is 2 + 3?",o:["4","5","6","7"],a:1},
+{q:"Which is an algebraic expression?",o:["2x + 5","10","25","100"],a:0},
+{q:"In x + 5, what is x?",o:["Constant","Variable","Operator","Number"],a:1},
+{q:"What is 10 - 4?",o:["4","5","6","7"],a:2},
+{q:"What is 3 × 4?",o:["7","10","12","14"],a:2},
+{q:"What is 20 ÷ 5?",o:["2","3","4","5"],a:2},
+{q:"Solve x - 2 = 5.",o:["5","6","7","8"],a:2},
+{q:"Which symbol means addition?",o:["+","-","×","÷"],a:0},
+{q:"Which symbol means multiplication?",o:["+","-","×","÷"],a:2},
+{q:"What is 5²?",o:["10","15","20","25"],a:3},
+{q:"What is a constant?",o:["Changing value","Fixed value","Unknown value","Variable"],a:1},
+{q:"How many variables are in 3x + 2?",o:["0","1","2","3"],a:1},
+{q:"What is 7 + 8?",o:["13","14","15","16"],a:2},
+{q:"Solve 2x = 10.",o:["2","4","5","10"],a:2},
+{q:"What is 9 - 3?",o:["5","6","7","8"],a:1},
+{q:"Which is a number?",o:["x","y","8","a"],a:2},
+{q:"Algebra is a branch of which subject?",o:["Science","Mathematics","History","Geography"],a:1}
+]
+};
+window.startAlgebraQuiz= function(number) {
+    const questions = algebraQuizQuestions[number] || algebraQuizQuestions[1];
+    let html = `<h2>Lesson ${number} Quiz</h2>`;
+
+    questions.forEach((q,i) => {
+        html += `<div style="margin-bottom:15px;">
+        <p><b>${i+1}. ${q.q}</b></p>`;
+
+        q.o.forEach((option,j) => {
+            html += `<label style="display:block;">
+            <input type="radio" name="aq${i}" value="${j}"> ${option}
+            </label>`;
+        });
+
+        html += `</div>`;
+    });
+
+    html += `
+    <button onclick="submitAlgebraQuiz(${number})">Submit Quiz</button>
+    <button onclick="startAlgebraQuiz(${number})">Retake Quiz</button>
+    <h3 id="algebra-quiz-result"></h3>`;
+
+    document.getElementById("algebra-quiz").innerHTML = html;
+};
+
+window.submitAlgebraQuiz = function(number) {
+    const questions = algebraQuizQuestions[number] || algebraQuizQuestions[1];
+    let score = 0;
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector('input[name="aq'+i+'"]:checked');
+        if(selected && Number(selected.value) === q.a) score++;
+    });
+
+    document.getElementById("algebra-quiz-result").innerText =
+        "Your Score: " + score + " / 20";
+};
+
 </script>
 
 </body>
