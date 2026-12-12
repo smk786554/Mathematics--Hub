@@ -238,3 +238,276 @@
         text-align: center;
     }
 }
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #176b45;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px;
+        text-align: center;
+    }
+}
+
+/* YAHAN SE MORE DROPDOWN CSS PASTE KAREIN */
+
+
+/* MORE DROPDOWN MENU */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    padding: 10px 12px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    z-index: 9999;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 15px;
+    color: #222 !important;
+    text-decoration: none;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background: #f0f0f0;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* DESKTOP NAVBAR */
+@media (min-width: 769px) {
+    .nav-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+}
+
+/* MOBILE DROPDOWN */
+@media (max-width: 768px) {
+    .dropdown {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        background: #fff;
+    }
+
+    .dropdown-content a {
+        text-align: center;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: none;
+    }
+
+    .dropdown:focus-within .dropdown-content {
+        display: block;
+    }
+}
+
+
+/* MOBILE NAVBAR IMPROVEMENT */
+
+@media (max-width: 768px) {
+
+    .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 15px;
+    }
+
+    .nav-links a,
+    .dropbtn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-content {
+        width: 100%;
+        position: static;
+    }
+
+    .dropdown-content a {
+        text-align: center;
+    }
+
+    .auth-btn {
+        width: 100%;
+    }
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* MOBILE SCREEN */
+@media (max-width: 650px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* PYTHON LEARNING */
+#python-learning {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f4f7ff;
+}
+
+#python-learning h2 {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.python-card {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.python-card button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* FEATURES CARDS UPGRADE */
+
+#features .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+#features .card {
+    position: relative;
+    padding: 30px 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: linear-gradient(145deg, #17243b, #101a2d);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+#features .card:hover {
+    transform: translateY(-8px);
+    border-color: #d4af37;
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+}
+
+#features .card-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+    transition: transform 0.3s ease;
+}
+
+#features .card:hover .card-icon {
+    transform: scale(1.15);
+}
+
+#features .card h3 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+#features .card p {
+    color: #c2c9d6;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+#features .card .feature-link,
+#features .card a {
+    display: inline-block;
+    color: #e3bd50;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+#features .card a:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    #features .grid {
+        grid-template-columns: 1fr;
+    }
+
+    #features .card {
+        padding: 24px 20px;
+    }
+}
