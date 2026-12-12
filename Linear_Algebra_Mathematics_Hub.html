@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A complete Linear Algebra course from foundational mathematics to BS level.">
+<title>Linear Algebra | Mathematics Hub</title>
+<style>
+:root{
+  --bg:#f4f7fc;--panel:#fff;--text:#172033;--muted:#64748b;
+  --primary:#3157d5;--border:#e2e8f0;--soft:#edf2ff;--code:#f1f5f9;
+  --good:#15803d;--bad:#b91c1c;--shadow:0 8px 24px rgba(20,35,70,.07)
+}
+body.dark{
+  --bg:#101827;--panel:#1b2738;--text:#edf2f7;--muted:#aab7c8;
+  --primary:#8ba5ff;--border:#344256;--soft:#293957;--code:#263449;
+  --good:#4ade80;--bad:#fca5a5;--shadow:0 8px 24px rgba(0,0,0,.18)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:linear-gradient(120deg,#172554,#3157d5);color:#fff;padding:26px 5%}
+header h1{margin:0;font-size:30px}
+header p{margin:5px 0 0;color:#dbeafe}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+button,input{font:inherit}
+button{border:0;border-radius:8px;padding:10px 15px;cursor:pointer;background:var(--primary);color:#fff;font-weight:600}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;padding:22px 4%;max-width:1500px;margin:auto}
+.sidebar,.content,.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+.sidebar{padding:17px;height:calc(100vh - 35px);position:sticky;top:15px;overflow:auto}
+.sidebar h3{margin:0 0 12px}
+#search{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.topic-list{display:flex;flex-direction:column;gap:5px}
+.topic-btn{background:transparent;color:var(--text);text-align:left;padding:9px;font-size:14px;font-weight:400}
+.topic-btn:hover,.topic-btn.active{background:var(--soft);color:var(--primary)}
+.topic-btn.done:after{content:" ✓";color:var(--good);font-weight:bold}
+.content{padding:28px;min-width:0;min-height:440px}
+.content h2{margin-top:0;font-size:28px;line-height:1.3}
+.content h3{margin-top:26px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.formula{background:var(--soft);border-left:4px solid var(--primary);padding:15px;border-radius:8px;margin:14px 0;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:17px}
+.formula pre{white-space:pre-wrap;font-family:inherit;margin:0}
+.example,.practice,.quiz-box{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:16px;margin:15px 0}
+.example h3,.practice h3,.quiz-box h3{margin-top:0}
+.answer{display:none;padding:12px;margin-top:10px;background:var(--soft);border-radius:8px}
+.progress-wrap{height:9px;background:var(--border);border-radius:20px;overflow:hidden;margin:10px 0}
+#progress{height:100%;width:0;background:#16a34a;transition:width .3s}
+.nav-buttons{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}
+.option{display:block;padding:8px;margin:6px 0;border:1px solid var(--border);border-radius:7px;cursor:pointer}
+.option:hover{background:var(--soft)}
+.option input{margin-right:7px}
+.result-correct{color:var(--good);font-weight:700}
+.result-wrong{color:var(--bad);font-weight:700}
+footer{text-align:center;padding:25px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px;text-align:left}
+th{background:var(--soft)}
+.start-screen{max-width:850px;margin:10px auto;padding:34px;text-align:center}
+.start-screen h2{font-size:clamp(27px,4vw,40px);margin:0 0 10px}
+.start-screen .lead{font-size:18px;color:var(--muted)}
+.start-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat{background:var(--soft);padding:15px;border-radius:10px}
+.stat strong{display:block;font-size:22px;color:var(--primary)}
+.start-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:relative;height:auto;top:0}
+ .topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content{padding:19px}
+}
+@media(max-width:480px){
+ .topic-list{grid-template-columns:1fr}
+ header h1{font-size:24px}
+ .start-screen{padding:20px 8px}
+ .start-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Linear Algebra</h1>
+  <p>Complete Course — From Basic Mathematics to BS Mathematics Level</p>
+  <div class="topbar">
+    <span>Mathematics Hub | Learn • Explore • Discover</span>
+    <button onclick="toggleTheme()" aria-label="Toggle dark or light mode">🌙 Dark / Light Mode</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <h3>Course Contents</h3>
+    <input id="search" type="search" placeholder="Search topics..." oninput="filterTopics()" aria-label="Search course topics">
+    <div class="small muted">Course Progress</div>
+    <div class="progress-wrap"><div id="progress"></div></div>
+    <div id="progressText" class="small muted">0 of 25 topics completed</div>
+    <div class="topic-list" id="topicList"></div>
+    <hr style="border-color:var(--border);margin:18px 0">
+    <button style="width:100%" onclick="startTest()">Take Full Course Test</button>
+    <p class="small muted">Your progress is saved in this browser.</p>
+    <button class="secondary" style="width:100%" onclick="resetProgress()">Reset Course Progress</button>
+  </aside>
+
+  <main class="content">
+    <section id="startScreen" class="start-screen">
+      <h2>Welcome to Linear Algebra</h2>
+      <p class="lead">Build your understanding step by step — from school-level algebra to advanced BS Mathematics topics.</p>
+      <div class="start-stats">
+        <div class="stat"><strong>25</strong><span>Learning topics</span></div>
+        <div class="stat"><strong>25</strong><span>Practice questions</span></div>
+        <div class="stat"><strong>10</strong><span>Final MCQs</span></div>
+      </div>
+      <p>Every topic includes explanations, important formulas, a solved example, practice and a quick MCQ.</p>
+      <div class="start-actions">
+        <button onclick="startCourse()">Start Learning →</button>
+        <button class="secondary" onclick="startTest()">Take Full Course Test</button>
+      </div>
+      <p class="small muted">You can study in order or select any topic from Course Contents.</p>
+    </section>
+
+    <section id="lesson" class="hidden"></section>
+    <div class="nav-buttons hidden" id="navButtons">
+      <button id="prevBtn" class="secondary" onclick="changeTopic(-1)">← Previous</button>
+      <button id="completeBtn" onclick="markComplete()">Mark as Completed ✓</button>
+      <button id="nextBtn" onclick="changeTopic(1)">Next →</button>
+    </div>
+  </main>
+</div>
+<footer>Mathematics Hub | Learn • Explore • Discover</footer>
+
+<script>
+"use strict";
+
+const topics = [
+{
+title:"1. Mathematical Foundations and Introduction",
+level:"Foundation",
+intro:"Linear Algebra studies vectors, matrices, systems of linear equations, vector spaces and linear transformations. Before starting, revise arithmetic, fractions, powers, algebraic expressions, equations and coordinate geometry.",
+sections:[
+["Number systems","Natural numbers, integers, rational numbers, real numbers and complex numbers are used throughout mathematics. Most introductory Linear Algebra is developed over the real numbers."],
+["Algebraic expressions","An expression such as 3x + 2y contains variables, coefficients and constants. Simplifying expressions and collecting like terms are essential skills."],
+["Linear equations","A linear equation has variables only to the first power, for example 2x + 3y = 7. Its graph in two variables is a straight line."],
+["Coordinate plane","A point in the plane is represented by (x,y). A vector can also be represented by an ordered list of coordinates."],
+["Why Linear Algebra?","It gives a common language for solving many equations, transforming data, studying geometry and modelling scientific problems."]
+],
+formula:"Linear equation: a₁x₁ + a₂x₂ + ... + aₙxₙ = b\nA point in R²: (x,y)\nA point in R³: (x,y,z)",
+example:"Solve 2x + 3 = 11. Subtract 3: 2x = 8. Divide by 2: x = 4. This simple equation skill is used when solving larger systems."
+},
+{
+title:"2. Scalars, Vectors and Coordinate Geometry",level:"Foundation",
+intro:"A scalar is a number with magnitude only. A vector has magnitude and direction and can be represented by an ordered list of components.",
+sections:[
+["Scalars","Examples include -3, 0, 2.5 and 7. Scalars are often used to multiply vectors."],
+["Vectors","A vector in R² is (a,b), and a vector in R³ is (a,b,c). The zero vector has all components equal to zero."],
+["Vector addition","Add corresponding components: (a,b)+(c,d)=(a+c,b+d)."],
+["Scalar multiplication","Multiply every component by the scalar: k(a,b)=(ka,kb)."],
+["Magnitude","For v=(a,b), its length is √(a²+b²). In R³, include the square of the third component."]
+],
+formula:"u + v = (u₁+v₁, ..., uₙ+vₙ)\nku = (ku₁, ..., kuₙ)\n||v|| = √(v₁² + ... + vₙ²)",
+example:"If u=(2,3) and v=(4,1), then u+v=(6,4), 3u=(6,9), and ||u||=√(2²+3²)=√13."
+},
+{
+title:"3. Matrices and Their Types",level:"Foundation",
+intro:"A matrix is a rectangular arrangement of numbers in rows and columns. Matrices organize data and represent systems of equations and transformations.",
+sections:[
+["Order","A matrix with m rows and n columns has order m×n."],
+["Row and column matrices","A row matrix has one row; a column matrix has one column."],
+["Square matrix","A matrix with the same number of rows and columns is square."],
+["Zero and identity matrices","A zero matrix contains only zeros. The identity matrix I has ones on its main diagonal and zeros elsewhere."],
+["Diagonal and triangular matrices","A diagonal matrix has zeros off the main diagonal. An upper triangular matrix has zeros below it; a lower triangular matrix has zeros above it."],
+["Equal matrices","Two matrices are equal when they have the same order and all corresponding entries are equal."]
+],
+formula:"A = [aᵢⱼ]ₘₓₙ\nI₂ = [[1,0],[0,1]]",
+example:"A=[[1,2,3],[4,5,6]] has 2 rows and 3 columns, so its order is 2×3."
+},
+{
+title:"4. Matrix Operations",level:"Foundation",
+intro:"Matrices can be added, subtracted, multiplied by scalars and multiplied by other matrices when the dimensions allow it.",
+sections:[
+["Addition and subtraction","The matrices must have the same order. Add or subtract corresponding entries."],
+["Scalar multiplication","Multiply every entry by the given scalar."],
+["Matrix multiplication","If A is m×n and B is n×p, AB exists and has order m×p. Multiply rows of A by columns of B."],
+["Non-commutativity","In general AB≠BA. Even if both products exist, they may be different."],
+["Associativity and distributivity","Matrix multiplication is associative and distributes over addition: (AB)C=A(BC), and A(B+C)=AB+AC."]
+],
+formula:"(A+B)ᵢⱼ = aᵢⱼ + bᵢⱼ\n(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ",
+example:"A=[[1,2],[3,4]], B=[[5,6],[7,8]]. Then A+B=[[6,8],[10,12]]."
+},
+{
+title:"5. Transpose, Symmetric and Skew-Symmetric Matrices",level:"Foundation",
+intro:"The transpose interchanges rows and columns. It is useful in matrix identities, inner products and least-squares problems.",
+sections:[
+["Transpose","The first row becomes the first column, the second row becomes the second column, and so on."],
+["Symmetric matrix","A square matrix is symmetric when Aᵀ=A."],
+["Skew-symmetric matrix","A square matrix is skew-symmetric when Aᵀ=-A. Its diagonal entries are zero over the real numbers."],
+["Transpose rules","The transpose of a sum is the sum of transposes. The order reverses when transposing a product."]
+],
+formula:"(Aᵀ)ᵀ=A\n(A+B)ᵀ=Aᵀ+Bᵀ\n(AB)ᵀ=BᵀAᵀ",
+example:"If A=[[1,2,3],[4,5,6]], then Aᵀ=[[1,4],[2,5],[3,6]]."
+},
+{
+title:"6. Determinants",level:"Foundation to Intermediate",
+intro:"The determinant is a scalar associated with a square matrix. It helps decide whether a matrix is invertible and measures area or volume scaling.",
+sections:[
+["2×2 determinant","For [[a,b],[c,d]], multiply the main diagonal entries and subtract the product of the other diagonal entries."],
+["3×3 determinant","Use cofactor expansion or a suitable row-reduction method."],
+["Important properties","Swapping two rows changes the sign. Multiplying one row by k multiplies the determinant by k. Adding a multiple of one row to another does not change it."],
+["Triangular matrices","The determinant of a triangular matrix is the product of its diagonal entries."],
+["Geometric meaning","The absolute value of the determinant is the area or volume scaling factor of the corresponding linear map."]
+],
+formula:"For A=[[a,b],[c,d]]:\ndet(A)=ad-bc",
+example:"For A=[[2,3],[1,4]], det(A)=2×4−3×1=5."
+},
+{
+title:"7. Inverse of a Matrix",level:"Intermediate",
+intro:"The inverse of a square matrix A is a matrix A⁻¹ satisfying AA⁻¹=A⁻¹A=I. A matrix is invertible exactly when its determinant is nonzero.",
+sections:[
+["Invertibility","A square matrix is invertible if and only if det(A)≠0."],
+["Singular matrices","If det(A)=0, the matrix is singular and has no inverse."],
+["2×2 inverse","Swap the diagonal entries, change the signs of the off-diagonal entries, then divide by the determinant."],
+["Larger matrices","Use Gauss-Jordan elimination on [A|I], or use the adjugate formula when appropriate."],
+["Inverse rules","(AB)⁻¹=B⁻¹A⁻¹ and (Aᵀ)⁻¹=(A⁻¹)ᵀ when the inverses exist."]
+],
+formula:"A=[[a,b],[c,d]]\nA⁻¹ = 1/(ad−bc) [[d,−b],[−c,a]], when ad−bc≠0",
+example:"A=[[2,1],[1,1]], det(A)=1, so A⁻¹=[[1,−1],[−1,2]]."
+},
+{
+title:"8. Systems of Linear Equations",level:"Intermediate",
+intro:"A linear system is a collection of linear equations with common variables. A system may have one solution, no solution or infinitely many solutions.",
+sections:[
+["Two-variable systems","Two equations in x and y can be solved by substitution, elimination, graphing or matrix methods."],
+["Three or more variables","The same ideas extend to larger systems, although systematic row operations become more practical."],
+["Consistency","A system is consistent if it has at least one solution; otherwise it is inconsistent."],
+["Homogeneous systems","A system Ax=0 is homogeneous and always has the trivial solution x=0. It may also have nontrivial solutions."]
+],
+formula:"a₁x+b₁y=c₁\na₂x+b₂y=c₂\nMatrix form: Ax=b",
+example:"x+y=5 and x−y=1. Adding gives 2x=6, so x=3; then y=2."
+},
+{
+title:"9. Gaussian Elimination",level:"Intermediate",
+intro:"Gaussian elimination solves a linear system by applying elementary row operations until the augmented matrix is in row echelon form.",
+sections:[
+["Elementary row operations","(1) Interchange two rows. (2) Multiply a row by a nonzero scalar. (3) Add a multiple of one row to another row."],
+["Procedure","Write [A|b], choose pivots, eliminate entries below each pivot, then use back-substitution."],
+["Pivoting","A pivot is a leading nonzero entry used to eliminate other entries in its column. Row swaps may be needed."],
+["Interpreting results","A row such as [0 0 0 | 5] indicates inconsistency. Free variables can lead to infinitely many solutions."]
+],
+formula:"[A | b]  →  Row Echelon Form  →  Back-substitution",
+example:"For x+y=5 and x−y=1, [1 1|5; 1 −1|1]. Replace R₂ by R₂−R₁: [1 1|5; 0 −2|−4]. Thus y=2 and x=3."
+},
+{
+title:"10. Row Echelon Form and Reduced Row Echelon Form",level:"Intermediate",
+intro:"REF and RREF are standard matrix forms that make solving systems and identifying pivots easier.",
+sections:[
+["Row echelon form (REF)","All zero rows are at the bottom; each leading entry is to the right of the leading entry above; entries below each pivot are zero."],
+["Reduced row echelon form (RREF)","In addition to REF, every pivot equals 1 and is the only nonzero entry in its column."],
+["Pivot columns","Pivot columns identify leading variables. Non-pivot columns correspond to possible free variables."],
+["Uniqueness","Every matrix has exactly one RREF, although its REF is not necessarily unique."]
+],
+formula:"REF: pivots move right as rows move down.\nRREF: each pivot is 1 and alone in its column.",
+example:"[[1,0|3],[0,1|2]] is in RREF and represents x=3, y=2."
+},
+{
+title:"11. Rank, Nullity and the Rank Theorem",level:"Intermediate",
+intro:"Rank measures the number of independent rows or columns. Nullity measures the number of free dimensions in the solution space of Ax=0.",
+sections:[
+["Rank","The rank is the number of pivots in REF or RREF. It equals the dimension of the column space and row space."],
+["Nullity","The nullity of A is dim(ker A), the number of free variables in Ax=0."],
+["Full rank","An m×n matrix has full rank when rank(A)=min(m,n)."],
+["Rank-nullity theorem","For A representing a map from Rⁿ, rank(A)+nullity(A)=n."]
+],
+formula:"rank(A)=number of pivots\nrank(A)+nullity(A)=number of columns",
+example:"A=[[1,2],[2,4]] has one pivot, so rank(A)=1. Since it has two columns, nullity(A)=1."
+},
+{
+title:"12. Vector Spaces and Fields",level:"BS Mathematics",
+intro:"A vector space is a set V over a field F with vector addition and scalar multiplication satisfying the vector-space axioms.",
+sections:[
+["Fields","A field is a number system in which addition, subtraction, multiplication and division by nonzero elements are defined. Common fields are R and C."],
+["Vector-space axioms","These include closure, associativity and commutativity of addition, a zero vector, additive inverses, distributive laws and scalar identity."],
+["Examples","Rⁿ, polynomial spaces, spaces of matrices of a fixed size and suitable function spaces are vector spaces."],
+["Subtle point","The elements of a vector space need not be arrows; they can be polynomials, matrices or functions."]
+],
+formula:"u+v ∈ V and cu ∈ V for all u,v ∈ V and c ∈ F",
+example:"R² with ordinary componentwise addition and real scalar multiplication is a vector space."
+},
+{
+title:"13. Subspaces, Span and Sums of Subspaces",level:"BS Mathematics",
+intro:"A subspace is a subset that is itself a vector space under the same operations. The span of a set is the collection of all its linear combinations.",
+sections:[
+["Subspace test","A nonempty subset W of V is a subspace if au+bv belongs to W for every u,v in W and scalars a,b."],
+["Zero vector","Every subspace contains the zero vector."],
+["Span","span{v₁,...,vₖ} consists of all combinations c₁v₁+...+cₖvₖ."],
+["Sum and intersection","W₁+W₂ contains sums w₁+w₂. The intersection W₁∩W₂ is also a subspace."],
+["Direct sum","V=W₁⊕W₂ when every vector in V has a unique representation as w₁+w₂."]
+],
+formula:"span(S)={c₁v₁+...+cₖvₖ : cᵢ∈F}\nW is a subspace if au+bv∈W",
+example:"W={(x,0):x∈R} is a subspace of R². The line y=1 is not a subspace because it does not contain (0,0)."
+},
+{
+title:"14. Linear Independence and Dependence",level:"BS Mathematics",
+intro:"Vectors are linearly independent when only the trivial linear combination gives zero. Otherwise they are linearly dependent.",
+sections:[
+["Definition","The vectors v₁,...,vₖ are independent if c₁v₁+...+cₖvₖ=0 forces every cᵢ=0."],
+["Dependence","A nontrivial solution to that equation means the vectors are dependent."],
+["Testing with a matrix","Place the vectors as columns of A and solve Ac=0. A pivot in every column means the columns are independent."],
+["Useful facts","Any set containing the zero vector is dependent. More than n vectors in an n-dimensional space must be dependent."]
+],
+formula:"c₁v₁+c₂v₂+...+cₖvₖ=0\nOnly c₁=...=cₖ=0  ⇒  independent",
+example:"(1,0) and (0,1) are independent. (1,2) and (2,4) are dependent because the second is twice the first."
+},
+{
+title:"15. Basis, Dimension and Coordinates",level:"BS Mathematics",
+intro:"A basis is a linearly independent spanning set. The dimension is the number of vectors in any basis of a finite-dimensional vector space.",
+sections:[
+["Spanning","A set spans V if every vector in V is a linear combination of its elements."],
+["Basis","A basis is both linearly independent and spanning."],
+["Dimension","Every basis of a finite-dimensional vector space has the same number of elements."],
+["Coordinates","Once a basis is chosen, every vector has a unique coordinate list relative to that basis."],
+["Standard bases","The standard basis of Rⁿ consists of the coordinate unit vectors e₁,...,eₙ."]
+],
+formula:"dim(V)=number of vectors in a basis\nv=c₁v₁+...+cₙvₙ",
+example:"The standard basis of R³ is {(1,0,0),(0,1,0),(0,0,1)}, so dim(R³)=3."
+},
+{
+title:"16. Linear Transformations and Matrix Representations",level:"BS Mathematics",
+intro:"A linear transformation maps one vector space to another while preserving addition and scalar multiplication.",
+sections:[
+["Definition","T:V→W is linear if T(u+v)=T(u)+T(v) and T(cu)=cT(u)."],
+["Zero vector","Every linear transformation satisfies T(0)=0."],
+["Matrix representation","After choosing bases, a linear transformation between finite-dimensional spaces can be represented by a matrix."],
+["Examples","Scaling, reflection through the origin, rotations about the origin and projections through the origin are linear maps."],
+["Composition","The composition of two linear transformations is linear, and its matrix is the product of their matrices in the matching order."]
+],
+formula:"T(u+v)=T(u)+T(v)\nT(cu)=cT(u)\nT(x)=Ax in standard coordinates",
+example:"T(x,y)=(2x,2y) is linear. Its standard matrix is [[2,0],[0,2]]."
+},
+{
+title:"17. Kernel, Image, Injectivity and Surjectivity",level:"BS Mathematics",
+intro:"The kernel and image describe the inputs sent to zero and all possible outputs of a linear transformation.",
+sections:[
+["Kernel","ker(T)={v∈V:T(v)=0}. It is a subspace of the domain."],
+["Image or range","im(T)={T(v):v∈V}. It is a subspace of the codomain."],
+["Injective","A linear map is one-to-one exactly when its kernel contains only the zero vector."],
+["Surjective","A map is onto when its image equals the entire codomain."],
+["Rank-nullity","For finite-dimensional V, dim(V)=dim(ker T)+dim(im T)."]
+],
+formula:"ker(T)={v:T(v)=0}\nrank(T)+nullity(T)=dim(V)",
+example:"T(x,y)=(x,0). Its kernel is {(0,y):y∈R}; its image is {(x,0):x∈R}. Both have dimension 1."
+},
+{
+title:"18. Eigenvalues, Eigenvectors and Characteristic Polynomial",level:"BS Mathematics",
+intro:"An eigenvector is a nonzero vector whose image under a square matrix is a scalar multiple of itself. That scalar is its eigenvalue.",
+sections:[
+["Eigenvalue equation","Av=λv, where v≠0."],
+["Characteristic equation","Eigenvalues solve det(A−λI)=0."],
+["Eigenspace","For an eigenvalue λ, solve (A−λI)v=0. The solution set is its eigenspace."],
+["Algebraic and geometric multiplicity","Algebraic multiplicity is multiplicity as a root of the characteristic polynomial. Geometric multiplicity is the dimension of the eigenspace."],
+["Applications","Eigenvalues appear in differential equations, stability, vibration, quantum mechanics, principal component analysis and many other fields."]
+],
+formula:"Av=λv\n det(A−λI)=0",
+example:"For A=[[2,0],[0,3]], the eigenvalues are 2 and 3. Corresponding eigenvectors include (1,0) and (0,1)."
+},
+{
+title:"19. Diagonalization and Similarity",level:"BS Mathematics",
+intro:"Diagonalization expresses a matrix in a diagonal form after a change of basis. Similar matrices represent the same linear map in different bases.",
+sections:[
+["Diagonalization","A is diagonalizable if A=PDP⁻¹ for an invertible P and diagonal D."],
+["Eigenvector matrix","The columns of P are linearly independent eigenvectors of A; the matching eigenvalues form the diagonal of D."],
+["Condition","An n×n matrix is diagonalizable if it has n linearly independent eigenvectors."],
+["Similarity","A and B are similar if B=P⁻¹AP for some invertible P. Similar matrices have the same characteristic polynomial."],
+["Use","Diagonalization can simplify powers of matrices and the analysis of linear systems."]
+],
+formula:"A=PDP⁻¹\nAⁿ=PDⁿP⁻¹",
+example:"A diagonal matrix is already diagonalized. For A=diag(2,3), choose P=I and D=A."
+},
+{
+title:"20. Inner Product Spaces, Norms and Orthogonality",level:"BS Mathematics",
+intro:"An inner product generalizes the dot product and makes it possible to define lengths, angles and perpendicularity in abstract vector spaces.",
+sections:[
+["Inner product","Over real spaces it is bilinear, symmetric and positive definite. Over complex spaces, conjugate symmetry is used."],
+["Dot product","For real coordinate vectors, ⟨u,v⟩=u₁v₁+...+uₙvₙ."],
+["Norm","The length induced by an inner product is ||v||=√⟨v,v⟩."],
+["Orthogonality","Vectors u and v are orthogonal when ⟨u,v⟩=0."],
+["Cauchy-Schwarz inequality","|⟨u,v⟩|≤||u||||v||, a fundamental inequality in inner product spaces."]
+],
+formula:"⟨u,v⟩=Σuᵢvᵢ (real standard inner product)\n||v||=√⟨v,v⟩\n|⟨u,v⟩|≤||u||||v||",
+example:"For u=(1,2) and v=(3,4), ⟨u,v⟩=1×3+2×4=11."
+},
+{
+title:"21. Orthonormal Bases and Gram-Schmidt Process",level:"BS Mathematics",
+intro:"An orthogonal set contains mutually perpendicular nonzero vectors. An orthonormal set is orthogonal and every vector has length one. Gram-Schmidt constructs such sets.",
+sections:[
+["Orthogonal set","Distinct vectors in the set have inner product zero."],
+["Orthonormal set","Vectors are mutually orthogonal and each has norm 1."],
+["Projection","The projection of v onto nonzero u is (⟨v,u⟩/⟨u,u⟩)u."],
+["Gram-Schmidt steps","Keep the first vector, subtract from each next vector its projections onto earlier orthogonal vectors, and normalize if an orthonormal basis is desired."],
+["Why it matters","Orthonormal bases simplify coordinates, projections, least-squares calculations and numerical algorithms."]
+],
+formula:"projᵤ(v)=(⟨v,u⟩/⟨u,u⟩)u\nw₂=v₂−projᵤ₁(v₂)\ne₂=w₂/||w₂||",
+example:"(1,0) and (0,1) are already orthogonal and have unit length, so they form an orthonormal basis of R²."
+},
+{
+title:"22. Orthogonal Projections and Least-Squares Geometry",level:"BS Mathematics",
+intro:"An orthogonal projection finds the closest vector in a subspace to a given vector. The difference between the original vector and its projection is perpendicular to the subspace.",
+sections:[
+["Projection onto a vector","Project v onto nonzero u using the inner-product formula."],
+["Projection onto a subspace","If q₁,...,qₖ is an orthonormal basis, proj_W(v)=Σ⟨v,qᵢ⟩qᵢ."],
+["Orthogonal decomposition","A vector can be split into a component in W and an error perpendicular to W."],
+["Projection matrix","For a full-column-rank matrix A, the projection onto Col(A) is A(AᵀA)⁻¹Aᵀ."],
+["Applications","Projections are central to approximation, regression, data fitting and numerical analysis."]
+],
+formula:"projᵤ(v)=(⟨v,u⟩/⟨u,u⟩)u\nP=A(AᵀA)⁻¹Aᵀ (when A has full column rank)",
+example:"For v=(3,4) and u=(1,0), the projection of v onto u is (3,0); the error (0,4) is perpendicular to u."
+},
+{
+title:"23. Least-Squares Problems and QR Factorization",level:"BS Mathematics",
+intro:"Least squares finds an approximate solution to an overdetermined or inconsistent system by minimizing the squared residual.",
+sections:[
+["Objective","Choose x to minimize ||Ax−b||²."],
+["Normal equations","A minimizer satisfies AᵀAx=Aᵀb. If A has independent columns, AᵀA is invertible."],
+["QR method","If A=QR with Q having orthonormal columns, solve the smaller triangular system R x=Qᵀb."],
+["Regression","Linear regression fits a model to data by minimizing squared residuals."],
+["Numerical note","QR methods are often preferred to directly forming AᵀA because they can be more numerically stable."]
+],
+formula:"minimize ||Ax−b||²\nAᵀAx=Aᵀb\nA=QR",
+example:"If measured points do not lie exactly on a straight line, least squares finds a line that minimizes the sum of squared vertical errors."
+},
+{
+title:"24. LU Decomposition, Determinants and Numerical Methods",level:"BS Mathematics",
+intro:"LU factorization splits a matrix into triangular factors. It is efficient when solving several systems with the same coefficient matrix.",
+sections:[
+["LU factorization","A=LU, where L is lower triangular and U is upper triangular."],
+["Solving Ax=b","First solve Ly=b by forward substitution, then solve Ux=y by back substitution."],
+["Pivoting","Some matrices require row permutations; a common form is PA=LU."],
+["Computational efficiency","Once a factorization is found, solving for multiple right-hand sides is faster than repeating full elimination."],
+["Numerical considerations","Rounding error, conditioning and pivot choice matter in computer calculations."]
+],
+formula:"A=LU (or PA=LU)\nLy=b, then Ux=y",
+example:"For A=[[2,1],[4,3]], take L=[[1,0],[2,1]] and U=[[2,1],[0,1]]. Their product is A."
+},
+{
+title:"25. Advanced BS Topics: Canonical Forms and Spectral Theory",level:"Advanced BS",
+intro:"Advanced Linear Algebra studies deeper structures of matrices and linear operators. These topics commonly appear in upper-level BS Mathematics courses.",
+sections:[
+["Cayley-Hamilton theorem","Every square matrix satisfies its own characteristic polynomial: if p(λ)=det(λI−A), then p(A)=0."],
+["Minimal polynomial","The monic polynomial of smallest degree satisfying m(A)=0. It provides information about diagonalizability and canonical forms."],
+["Jordan canonical form","Every complex square matrix is similar to a block diagonal matrix of Jordan blocks. This handles matrices that are not diagonalizable."],
+["Spectral theorem","A real symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors; A=QDQᵀ."],
+["Quadratic forms","An expression xᵀAx, usually with A symmetric, is used in geometry, optimization and classification of conic or quadric surfaces."],
+["Bilinear forms","A function of two vector arguments that is linear in each argument separately."],
+["Applications","These ideas support differential equations, optimization, numerical analysis, quantum mechanics, statistics and machine learning."]
+],
+formula:"Cayley-Hamilton: p(A)=0\nReal symmetric A: A=QDQᵀ\nQuadratic form: q(x)=xᵀAx",
+example:"A real symmetric matrix can be diagonalized by an orthogonal matrix. This is the central conclusion of the real spectral theorem."
+}
+];
+
+const quizzes=[
+{q:"What is the order of a matrix with 3 rows and 2 columns?",o:["2 × 3","3 × 2","3 × 3","2 × 2"],a:1,e:"Order is written as rows × columns."},
+{q:"What is det([[2,3],[1,4]])?",o:["5","8","11","2"],a:0,e:"det(A)=2×4−3×1=5."},
+{q:"When is a square matrix invertible?",o:["det(A)=0","det(A)≠0","All entries are zero","It has one row"],a:1,e:"A square matrix is invertible exactly when its determinant is nonzero."},
+{q:"What does rank count in row echelon form?",o:["All entries","Pivots","Only zero rows","Diagonal entries"],a:1,e:"Rank is the number of pivots."},
+{q:"What is the standard basis of R²?",o:["{(1,1)}","{(1,0),(0,1)}","{(0,0)}","{(1,2)}"],a:1,e:"The standard basis vectors are (1,0) and (0,1)."},
+{q:"Which equation defines an eigenvector?",o:["Av=0 only","Av=λv","A+v=λ","A=v"],a:1,e:"An eigenvector v is nonzero and satisfies Av=λv."},
+{q:"What is dim(R³)?",o:["1","2","3","4"],a:2,e:"The standard basis of R³ has three vectors."},
+{q:"The kernel contains vectors mapped to:",o:["One","Zero","Infinity","The determinant"],a:1,e:"The kernel is the set of inputs mapped to the zero vector."},
+{q:"What is the condition for orthogonality?",o:["Inner product is zero","Vectors are equal","Both lengths are zero","Their sum is zero"],a:0,e:"Orthogonal vectors have inner product zero."},
+{q:"Which are the normal equations for least squares?",o:["A²=b","AᵀAx=Aᵀb","AB=BA","det(A)=1"],a:1,e:"The normal equations are AᵀAx=Aᵀb."}
+];
+
+const practiceQuestions=[
+"Explain the difference between a scalar and a vector.",
+"If u=(2,1) and v=(3,4), find u+v.",
+"Find the order of a matrix with 4 rows and 3 columns.",
+"Add A=[[1,2],[3,4]] and B=[[2,1],[1,2]].",
+"Find the transpose of [[1,2],[3,4]].",
+"Find det([[3,2],[1,4]]).",
+"Find the inverse of [[1,0],[0,2]].",
+"Solve x+y=7 and x−y=3.",
+"What is the purpose of Gaussian elimination?",
+"What additional condition defines RREF compared with REF?",
+"Find the rank of [[1,2],[2,4]].",
+"Give one example of a vector space.",
+"Is the line y=0 a subspace of R²?",
+"Are (1,0) and (0,1) linearly independent?",
+"Find dim(R⁴).",
+"State the two properties of a linear transformation.",
+"Define the kernel of a linear transformation.",
+"Find the eigenvalues of [[2,0],[0,5]].",
+"What does diagonalization mean?",
+"Find the dot product of (1,2) and (3,4).",
+"Are (1,0) and (0,1) orthogonal?",
+"Find the projection of (5,2) onto (1,0).",
+"What is the purpose of least squares?",
+"What is LU decomposition?",
+"State the Cayley-Hamilton theorem."
+];
+const practiceAnswers=[
+"A scalar has magnitude only; a vector has magnitude and direction.",
+"(5,5).",
+"4×3.",
+"[[3,3],[4,6]].",
+"[[1,3],[2,4]].",
+"3×4−2×1=10.",
+"[[1,0],[0,1/2]].",
+"x=5, y=2.",
+"To solve systems using elementary row operations.",
+"Every pivot is 1 and is the only nonzero entry in its column.",
+"Rank=1.",
+"R² with standard addition and scalar multiplication.",
+"Yes. It contains zero and is closed under addition and scalar multiplication.",
+"Yes.",
+"4.",
+"T(u+v)=T(u)+T(v) and T(cv)=cT(v).",
+"ker(T)={v:T(v)=0}.",
+"2 and 5.",
+"Writing A=PDP⁻¹ with D diagonal and P invertible.",
+"1×3+2×4=11.",
+"Yes, their dot product is zero.",
+"(5,0).",
+"To find an approximate solution minimizing squared error.",
+"Factoring A as a lower triangular matrix times an upper triangular matrix.",
+"Every square matrix satisfies its own characteristic polynomial."
+];
+
+let current=0;
+let completed=loadCompleted();
+let testMode=false;
+
+function loadCompleted(){
+  try{
+    const value=JSON.parse(localStorage.getItem("la_completed")||"[]");
+    return Array.isArray(value)?value.filter(n=>Number.isInteger(n)&&n>=0&&n<topics.length):[];
+  }catch(error){return [];}
+}
+function saveCompleted(){
+  try{localStorage.setItem("la_completed",JSON.stringify(completed));}
+  catch(error){console.warn("Progress could not be saved in this browser.",error);}
+}
+function renderTopics(filter=""){
+  const list=document.getElementById("topicList");
+  list.innerHTML="";
+  topics.forEach((topic,index)=>{
+    if(!topic.title.toLowerCase().includes(filter.toLowerCase()) &&
+       !topic.level.toLowerCase().includes(filter.toLowerCase())) return;
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="topic-btn"+(index===current&&!testMode?" active":"")+(completed.includes(index)?" done":"");
+    btn.textContent=topic.title;
+    btn.onclick=()=>showTopic(index);
+    list.appendChild(btn);
+  });
+}
+function filterTopics(){
+  renderTopics(document.getElementById("search").value);
+}
+function updateProgress(){
+  const percent=completed.length/topics.length*100;
+  document.getElementById("progress").style.width=percent+"%";
+  document.getElementById("progressText").textContent=completed.length+" of "+topics.length+" topics completed";
+  saveCompleted();
+}
+function startCourse(){
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+  document.getElementById("navButtons").classList.remove("hidden");
+  showTopic(0);
+}
+function showTopic(index){
+  current=Math.max(0,Math.min(index,topics.length-1));
+  testMode=false;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+  document.getElementById("navButtons").classList.remove("hidden");
+  const t=topics[current];
+  let html=`<div class="muted">Topic ${current+1} of ${topics.length} · ${escapeHTML(t.level)}</div>
+    <h2>${escapeHTML(t.title)}</h2><p>${escapeHTML(t.intro)}</p>`;
+  t.sections.forEach(section=>{
+    html+=`<h3>${escapeHTML(section[0])}</h3><p>${escapeHTML(section[1])}</p>`;
+  });
+  html+=`<h3>Important Formula</h3>
+    <div class="formula"><pre>${escapeHTML(t.formula)}</pre></div>
+    <h3>Solved Example</h3><div class="example"><p>${escapeHTML(t.example)}</p></div>
+    <div class="practice"><h3>Practice Question</h3>
+      <p>${escapeHTML(practiceQuestions[current])}</p>
+      <button type="button" onclick="toggleAnswer()">Show Answer</button>
+      <div class="answer" id="practiceAnswer">${escapeHTML(practiceAnswers[current])}</div>
+    </div>
+    <div class="quiz-box"><h3>Quick MCQ</h3>
+      <p>${escapeHTML(getTopicQuestion(current).q)}</p>
+      ${getTopicQuestion(current).o.map((option,i)=>`<label class="option"><input type="radio" name="topicQuiz" value="${i}"> ${escapeHTML(option)}</label>`).join("")}
+      <button type="button" onclick="checkTopicQuiz()">Check Answer</button>
+      <p id="topicResult" aria-live="polite"></p>
+    </div>`;
+  document.getElementById("lesson").innerHTML=html;
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").disabled=current===topics.length-1;
+  document.getElementById("completeBtn").style.display="inline-block";
+  document.getElementById("completeBtn").textContent=completed.includes(current)?"Completed ✓":"Mark as Completed ✓";
+  renderTopics(document.getElementById("search").value);
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function getTopicQuestion(i){
+  const questions=[
+    {q:"Which object has magnitude and direction?",o:["Scalar","Vector","Matrix","Number"],a:1,e:"A vector has magnitude and direction."},
+    {q:"What is 2(2,3)?",o:["(2,6)","(4,6)","(4,3)","(2,3)"],a:1,e:"Multiply both components by 2."},
+    {q:"A square matrix has:",o:["Equal rows and columns","One row","One column","No entries"],a:0,e:"A square matrix has the same number of rows and columns."},
+    {q:"Can AB always equal BA?",o:["Yes","No","Only for zero matrices","Always for square matrices"],a:1,e:"Matrix multiplication is generally not commutative."},
+    {q:"A matrix satisfying Aᵀ=A is:",o:["Skew-symmetric","Symmetric","Singular","Identity"],a:1,e:"That is the definition of a symmetric matrix."},
+    {q:"A determinant is defined for:",o:["Any rectangular matrix","A square matrix","A vector","A scalar only"],a:1,e:"Determinants are defined for square matrices."},
+    {q:"A matrix with determinant zero is:",o:["Invertible","Singular","Identity","Diagonal"],a:1,e:"A singular matrix has no inverse."},
+    {q:"A system with no solution is:",o:["Consistent","Inconsistent","Independent","Square"],a:1,e:"An inconsistent system has no solution."},
+    {q:"Gaussian elimination uses:",o:["Row operations","Differentiation","Integration","Limits"],a:0,e:"It uses elementary row operations."},
+    {q:"RREF pivots must be:",o:["Zero","One","Negative","Equal to 2"],a:1,e:"Every pivot in RREF is 1."},
+    {q:"Rank equals the number of:",o:["Pivots","Columns always","Rows always","Zeros"],a:0,e:"Rank equals the number of pivots."},
+    {q:"A vector space must contain:",o:["Zero vector","Only positive vectors","Only one vector","No scalar"],a:0,e:"Every vector space contains a zero vector."},
+    {q:"A subspace must be closed under:",o:["Addition and scalar multiplication","Division only","Subtraction only","Exponentiation"],a:0,e:"These are the subspace closure conditions."},
+    {q:"Dependent vectors have:",o:["Only trivial combination","A nontrivial zero combination","No zero vector","No scalars"],a:1,e:"Dependence means a nontrivial linear combination equals zero."},
+    {q:"A basis must be:",o:["Dependent","Independent and spanning","Only spanning","Only zero"],a:1,e:"A basis is linearly independent and spans the space."},
+    {q:"A linear transformation preserves:",o:["Addition and scalar multiplication","Only length","Only angles","Only determinants"],a:0,e:"It preserves vector addition and scalar multiplication."},
+    {q:"The kernel contains vectors mapped to:",o:["One","Zero","Infinity","Their own values"],a:1,e:"The kernel is the preimage of the zero vector."},
+    {q:"Eigenvectors must be:",o:["Zero vectors","Nonzero vectors","Matrices","Scalars"],a:1,e:"An eigenvector is required to be nonzero."},
+    {q:"In A=PDP⁻¹, D is:",o:["Diagonal","Zero","Rectangular","Always identity"],a:0,e:"D is a diagonal matrix."},
+    {q:"The norm measures:",o:["Length","Rank","Determinant","Dimension"],a:0,e:"The norm generalizes vector length."},
+    {q:"Orthonormal vectors are:",o:["Orthogonal and unit length","Dependent only","All zero","Equal"],a:0,e:"They are mutually orthogonal and each has norm one."},
+    {q:"Projection onto u lies:",o:["Along u","Perpendicular to u","At zero always","Outside the space"],a:0,e:"The projection is a scalar multiple of u."},
+    {q:"Least squares minimizes:",o:["Squared error","Matrix size","Rank","Number of columns"],a:0,e:"It minimizes ||Ax-b||²."},
+    {q:"In LU, L is:",o:["Lower triangular","Upper triangular","Diagonal only","A vector"],a:0,e:"L is lower triangular."},
+    {q:"Cayley-Hamilton concerns:",o:["Characteristic polynomial","Integration","Limits","Vectors only"],a:0,e:"It states that a matrix satisfies its characteristic polynomial."}
+  ];
+  return questions[i];
+}
+function toggleAnswer(){
+  const el=document.getElementById("practiceAnswer");
+  if(el)el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkTopicQuiz(){
+  const q=getTopicQuestion(current);
+  const selected=document.querySelector('input[name="topicQuiz"]:checked');
+  const result=document.getElementById("topicResult");
+  if(!selected){result.textContent="Please select an answer.";result.className="result-wrong";return;}
+  const correct=Number(selected.value)===q.a;
+  result.textContent=(correct?"Correct! ":"Not quite. ")+q.e;
+  result.className=correct?"result-correct":"result-wrong";
+}
+function markComplete(){
+  if(!completed.includes(current))completed.push(current);
+  updateProgress();
+  renderTopics(document.getElementById("search").value);
+  document.getElementById("completeBtn").textContent="Completed ✓";
+}
+function changeTopic(step){showTopic(current+step);}
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  try{localStorage.setItem("la_dark",document.body.classList.contains("dark"));}
+  catch(error){console.warn("Theme preference could not be saved.",error);}
+}
+function startTest(){
+  testMode=true;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+  document.getElementById("navButtons").classList.remove("hidden");
+  let html=`<div class="muted">Assessment · ${quizzes.length} Questions</div>
+    <h2>Linear Algebra — Full Course Test</h2>
+    <p>Choose one answer for each question. Submit the test to see your score and explanations.</p><form id="testForm">`;
+  quizzes.forEach((q,i)=>{
+    html+=`<div class="quiz-box"><h3>${i+1}. ${escapeHTML(q.q)}</h3>
+      ${q.o.map((option,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${escapeHTML(option)}</label>`).join("")}
+    </div>`;
+  });
+  html+=`</form><button type="button" onclick="submitTest()">Submit Test</button>
+    <div id="testResult" aria-live="polite"></div>
+    <button type="button" class="secondary" onclick="showTopic(0)" style="margin-top:15px">Back to Lessons</button>`;
+  document.getElementById("lesson").innerHTML=html;
+  document.getElementById("prevBtn").disabled=true;
+  document.getElementById("nextBtn").disabled=true;
+  document.getElementById("completeBtn").style.display="none";
+  renderTopics(document.getElementById("search").value);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function submitTest(){
+  let score=0,details="";
+  quizzes.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="q${i}"]:checked`);
+    const correct=selected&&Number(selected.value)===q.a;
+    if(correct)score++;
+    details+=`<p class="${correct?"result-correct":"result-wrong"}">Question ${i+1}: ${correct?"Correct ✓":"Incorrect — "+escapeHTML(q.e)}</p>`;
+  });
+  const percent=Math.round(score/quizzes.length*100);
+  document.getElementById("testResult").innerHTML=`<div class="example">
+    <h2>Your Result: ${score} / ${quizzes.length}</h2><h3>${percent}%</h3>
+    <p>${percent>=80?"Excellent work!":percent>=50?"Good effort. Keep practicing!":"Revise the lessons and try again."}</p>${details}
+  </div>`;
+}
+function resetProgress(){
+  if(!confirm("Are you sure you want to reset all completed-topic progress?"))return;
+  completed=[];
+  updateProgress();
+  renderTopics(document.getElementById("search").value);
+  if(!testMode&&current<topics.length){
+    document.getElementById("completeBtn").textContent="Mark as Completed ✓";
+  }
+}
+try{
+  if(localStorage.getItem("la_dark")==="true")document.body.classList.add("dark");
+}catch(error){/* Continue with the default theme if storage is unavailable. */}
+renderTopics();
+updateProgress();
+</script>
+</body>
+</html>
