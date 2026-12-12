@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +8,8 @@
 <title>Calculus | Mathematics Hub</title>
 
 <style>
+
+/* GENERAL STYLING */
 * {
     margin: 0;
     padding: 0;
@@ -19,6 +21,7 @@ body {
     background: #f4f7fb;
     color: #222;
     line-height: 1.7;
+    transition: 0.3s;
 }
 
 header {
@@ -31,6 +34,10 @@ header {
 header h1 {
     font-size: 36px;
     margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
 }
 
 .container {
@@ -52,12 +59,28 @@ h2 {
     margin-bottom: 12px;
 }
 
+.card p {
+    margin-bottom: 8px;
+}
+
 .example {
     background: #eff6ff;
     padding: 15px;
     border-left: 4px solid #2563eb;
     margin-top: 12px;
     border-radius: 6px;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    transition: 0.3s;
+    margin-top: 12px;
 }
 
 .back {
@@ -74,6 +97,121 @@ h2 {
     background: #1d4ed8;
 }
 
+.theme-btn {
+    background: #facc15;
+    color: #172554;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.secondary-btn {
+    background: #475569;
+    color: white;
+}
+
+/* QUIZ */
+
+.quiz-card {
+    border-top: 5px solid #2563eb;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    transition: 0.3s;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #eff6ff;
+    color: #222;
+    border: 2px solid transparent;
+    margin: 10px 0;
+    padding: 13px;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #2563eb;
+}
+
+.option:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.option.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.option.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.feedback {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+}
+
+.feedback.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.feedback.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.result h2 {
+    color: #172554;
+    font-size: 28px;
+}
+
 footer {
     background: #172554;
     color: white;
@@ -81,20 +219,110 @@ footer {
     padding: 18px;
     margin-top: 30px;
 }
+
+/* DARK MODE */
+
+body.dark {
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.dark .card {
+    background: #1f2937;
+    color: #f9fafb;
+}
+
+body.dark h2 {
+    color: #60a5fa;
+}
+
+body.dark .example,
+body.dark .option {
+    background: #374151;
+    color: white;
+}
+
+body.dark .option.correct {
+    background: #14532d;
+}
+
+body.dark .option.wrong {
+    background: #7f1d1d;
+}
+
+body.dark .result {
+    background: #374151;
+}
+
+body.dark .result h2 {
+    color: #93c5fd;
+}
+
+body.dark .progress-container {
+    background: #475569;
+}
+
+body.dark .feedback.success {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+body.dark .feedback.error {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+body.dark details {
+    color: white;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .quiz-info {
+        font-size: 14px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
     <h1>Calculus</h1>
     <p>Learn Limits, Differentiation and Integration</p>
+
+    <button class="theme-btn" onclick="toggleTheme()">
+        🌙 Toggle Dark Mode
+    </button>
 </header>
+
 
 <div class="container">
 
+    <!-- LIMITS -->
+
     <div class="card">
+
         <h2>1. Limits</h2>
+
         <p>
             A limit describes the value that a function approaches
             as its input approaches a particular number.
@@ -104,10 +332,16 @@ footer {
             <strong>Example:</strong><br>
             lim (x → 2) (x + 3) = 5
         </div>
+
     </div>
 
+
+    <!-- DIFFERENTIATION -->
+
     <div class="card">
+
         <h2>2. Differentiation</h2>
+
         <p>
             Differentiation is used to find the rate of change
             of a function.
@@ -118,10 +352,16 @@ footer {
             If y = x²<br>
             Then dy/dx = 2x
         </div>
+
     </div>
 
+
+    <!-- INTEGRATION -->
+
     <div class="card">
+
         <h2>3. Integration</h2>
+
         <p>
             Integration is used to find antiderivatives
             and areas under curves.
@@ -131,11 +371,18 @@ footer {
             <strong>Example:</strong><br>
             ∫ x² dx = x³/3 + C
         </div>
+
     </div>
 
+
+    <!-- PRACTICE QUESTION -->
+
     <div class="card">
+
         <h2>4. Practice Question</h2>
+
         <p>Find the derivative of:</p>
+
         <div class="example">
             y = 3x² + 4x + 5
         </div>
@@ -144,7 +391,82 @@ footer {
             <summary><strong>Show Answer</strong></summary>
             <p>dy/dx = 6x + 4</p>
         </details>
+
     </div>
+
+
+    <!-- INTERACTIVE QUIZ -->
+
+    <div class="card quiz-card">
+
+        <h2>5. Interactive Calculus Quiz</h2>
+
+        <p>
+            Test your knowledge of Limits, Differentiation
+            and Integration.
+        </p>
+
+        <div class="quiz-info">
+
+            <span id="question-number">
+                Question 1 / 10
+            </span>
+
+            <span id="score">
+                Score: 0
+            </span>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <h3 id="question">
+            Loading Question...
+        </h3>
+
+        <div id="options"></div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <button
+            class="primary-btn"
+            id="check-btn"
+            onclick="checkAnswer()">
+            Check Answer
+        </button>
+
+        <button
+            class="secondary-btn"
+            id="next-btn"
+            onclick="nextQuestion()"
+            style="display:none;">
+            Next Question →
+        </button>
+
+        <div class="result" id="result">
+
+            <h2>Quiz Completed!</h2>
+
+            <h3 id="final-score"></h3>
+
+            <p id="percentage"></p>
+
+            <p id="message"></p>
+
+            <button
+                class="primary-btn"
+                onclick="restartQuiz()">
+                🔄 Restart Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
 
     <a href="learning.html" class="back">
         ← Back to Mathematics Learning
@@ -152,9 +474,459 @@ footer {
 
 </div>
 
+
+<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 Mathematics Hub | Learn, Explore & Discover</p>
+
+    <p>
+        © 2026 Mathematics Hub |
+        Learn, Explore & Discover
+    </p>
+
 </footer>
+
+
+<script>
+
+/* QUIZ QUESTIONS */
+
+const questions = [
+
+    {
+        question: "What is the value of lim (x → 2) (x + 3)?",
+
+        options: ["3", "5", "6", "4"],
+
+        answer: 1,
+
+        explanation: "Substitute x = 2. Therefore, 2 + 3 = 5."
+    },
+
+    {
+        question: "What is the derivative of x²?",
+
+        options: ["x", "2x", "x³", "2"],
+
+        answer: 1,
+
+        explanation: "Using the power rule, d(x²)/dx = 2x."
+    },
+
+    {
+        question: "What is the integral of x²?",
+
+        options: [
+            "2x",
+            "x³ + C",
+            "x³/3 + C",
+            "3x² + C"
+        ],
+
+        answer: 2,
+
+        explanation: "Using the integration power rule, the answer is x³/3 + C."
+    },
+
+    {
+        question: "What is the derivative of 5x?",
+
+        options: ["5", "x", "5x²", "0"],
+
+        answer: 0,
+
+        explanation: "The derivative of ax is a. Therefore, the answer is 5."
+    },
+
+    {
+        question: "What is the derivative of a constant number?",
+
+        options: ["1", "The same number", "0", "x"],
+
+        answer: 2,
+
+        explanation: "The derivative of any constant is zero."
+    },
+
+    {
+        question: "What is the derivative of x³?",
+
+        options: ["x²", "3x²", "3x", "x⁴"],
+
+        answer: 1,
+
+        explanation: "Using the power rule, d(x³)/dx = 3x²."
+    },
+
+    {
+        question: "What is the integral of 2x?",
+
+        options: ["2", "x² + C", "2x² + C", "x + C"],
+
+        answer: 1,
+
+        explanation: "The integral of 2x is x² + C."
+    },
+
+    {
+        question: "What is the value of lim (x → 3) (2x + 1)?",
+
+        options: ["5", "6", "7", "8"],
+
+        answer: 2,
+
+        explanation: "Substitute x = 3. Therefore, 2(3) + 1 = 7."
+    },
+
+    {
+        question: "What is the derivative of 3x² + 4x + 5?",
+
+        options: [
+            "6x + 4",
+            "3x + 4",
+            "6x + 5",
+            "3x² + 4"
+        ],
+
+        answer: 0,
+
+        explanation: "Differentiate each term: 6x + 4 + 0 = 6x + 4."
+    },
+
+    {
+        question: "What is the integral of 1?",
+
+        options: ["0", "x + C", "1 + C", "x² + C"],
+
+        answer: 1,
+
+        explanation: "The integral of 1 with respect to x is x + C."
+    }
+
+];
+
+
+/* QUIZ VARIABLES */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let selectedAnswer = null;
+
+let answered = false;
+
+
+/* LOAD QUESTION */
+
+function loadQuestion() {
+
+    selectedAnswer = null;
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent =
+        q.question;
+
+    document.getElementById("question-number").textContent =
+        "Question " + (currentQuestion + 1) +
+        " / " + questions.length;
+
+    document.getElementById("score").textContent =
+        "Score: " + score;
+
+    document.getElementById("progress").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    document.getElementById("feedback").className =
+        "feedback";
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("check-btn").style.display =
+        "inline-block";
+
+    document.getElementById("next-btn").style.display =
+        "none";
+
+    document.getElementById("options").innerHTML = "";
+
+    q.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.className = "option";
+
+        button.type = "button";
+
+        button.onclick = function() {
+
+            selectAnswer(index, button);
+
+        };
+
+        document.getElementById("options").appendChild(button);
+
+    });
+
+}
+
+
+/* SELECT ANSWER */
+
+function selectAnswer(index, button) {
+
+    if (answered) {
+        return;
+    }
+
+    selectedAnswer = index;
+
+    const buttons =
+        document.querySelectorAll(".option");
+
+    buttons.forEach(function(btn) {
+
+        btn.style.borderColor = "transparent";
+
+    });
+
+    button.style.borderColor = "#2563eb";
+
+}
+
+
+/* CHECK ANSWER */
+
+function checkAnswer() {
+
+    if (selectedAnswer === null) {
+
+        alert("Please select an answer first!");
+
+        return;
+
+    }
+
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".option");
+
+    buttons.forEach(function(button, index) {
+
+        button.disabled = true;
+
+        if (index === q.answer) {
+
+            button.classList.add("correct");
+
+        }
+
+        if (index === selectedAnswer &&
+            selectedAnswer !== q.answer) {
+
+            button.classList.add("wrong");
+
+        }
+
+    });
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if (selectedAnswer === q.answer) {
+
+        score++;
+
+        feedback.className = "feedback success";
+
+        feedback.textContent =
+            "Correct Answer! " + q.explanation;
+
+    } else {
+
+        feedback.className = "feedback error";
+
+        feedback.textContent =
+            "Incorrect Answer. " + q.explanation;
+
+    }
+
+    document.getElementById("score").textContent =
+        "Score: " + score;
+
+    document.getElementById("check-btn").style.display =
+        "none";
+
+    document.getElementById("next-btn").style.display =
+        "inline-block";
+
+    if (currentQuestion === questions.length - 1) {
+
+        document.getElementById("next-btn").textContent =
+            "See Final Result";
+
+    }
+
+}
+
+
+/* NEXT QUESTION */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* FINAL RESULT */
+
+function showResult() {
+
+    document.getElementById("question").style.display =
+        "none";
+
+    document.getElementById("options").style.display =
+        "none";
+
+    document.getElementById("feedback").style.display =
+        "none";
+
+    document.querySelector(".quiz-info").style.display =
+        "none";
+
+    document.querySelector(".progress-container").style.display =
+        "none";
+
+    document.getElementById("check-btn").style.display =
+        "none";
+
+    document.getElementById("next-btn").style.display =
+        "none";
+
+    const percentage =
+        (score / questions.length) * 100;
+
+    document.getElementById("final-score").textContent =
+        "Your Score: " + score + " / " + questions.length;
+
+    document.getElementById("percentage").textContent =
+        "Percentage: " + percentage + "%";
+
+    let message = "";
+
+    if (percentage >= 80) {
+
+        message = "Excellent! You have a strong understanding of Calculus.";
+
+    } else if (percentage >= 50) {
+
+        message = "Good effort! Keep practicing to improve.";
+
+    } else {
+
+        message = "Keep learning! Review the topics and try again.";
+
+    }
+
+    document.getElementById("message").textContent =
+        message;
+
+    document.getElementById("result").style.display =
+        "block";
+
+    document.getElementById("progress").style.width =
+        "100%";
+
+}
+
+
+/* RESTART QUIZ */
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    selectedAnswer = null;
+
+    answered = false;
+
+    document.getElementById("question").style.display =
+        "block";
+
+    document.getElementById("options").style.display =
+        "block";
+
+    document.getElementById("feedback").style.display =
+        "block";
+
+    document.querySelector(".quiz-info").style.display =
+        "flex";
+
+    document.querySelector(".progress-container").style.display =
+        "block";
+
+    document.getElementById("result").style.display =
+        "none";
+
+    loadQuestion();
+
+}
+
+
+/* DARK MODE */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const button =
+        document.querySelector(".theme-btn");
+
+    if (document.body.classList.contains("dark")) {
+
+        button.textContent = "☀️ Light Mode";
+
+    } else {
+
+        button.textContent = "🌙 Toggle Dark Mode";
+
+    }
+
+}
+
+
+/* START QUIZ */
+
+loadQuestion();
+
+</script>
 
 </body>
 </html>
+```
