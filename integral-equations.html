@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integral Equations | Mathematics Hub</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#64748b;--primary:#3157d5;--soft:#eaf0ff;--border:#e2e8f0;--code:#101827;--shadow:0 8px 28px rgba(15,23,42,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+body.dark{--bg:#0d1422;--panel:#151f30;--text:#e8eef8;--muted:#a5b4c8;--primary:#8ba6ff;--soft:#202d4a;--border:#2a3850;--code:#080e18;--shadow:0 8px 28px rgba(0,0,0,.22)}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--border);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:19px;font-weight:800}.brand span{color:var(--primary)}.top-actions{display:flex;gap:9px;align-items:center}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 60px)}
+aside{background:var(--panel);border-right:1px solid var(--border);padding:20px 14px;position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto}
+.aside-title{font-weight:800;margin:4px 8px 12px}.search{width:100%;padding:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;margin-bottom:15px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);font-weight:600;padding:9px 11px;margin:2px 0;border-radius:8px}
+.nav button:hover,.nav button.active{background:var(--soft);color:var(--primary)}
+.progress-wrap{margin:18px 8px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)}
+.progress{height:7px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--primary)}
+main{padding:32px clamp(18px,4vw,58px);max-width:1100px;width:100%;margin:auto}
+.hero{background:linear-gradient(125deg,#172d69,#3157d5);color:white;padding:32px;border-radius:18px;margin-bottom:25px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.hero p{max-width:720px;margin:0;color:#e5ebff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:rgba(255,255,255,.15);padding:5px 10px;border-radius:20px;font-size:12px}
+.lesson{display:none;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);margin-bottom:20px}.lesson.active{display:block}
+.lesson h2{font-size:27px;margin:0 0 8px}.lesson h3{font-size:19px;margin:25px 0 8px}.muted{color:var(--muted)}
+.formula{background:var(--soft);border-left:4px solid var(--primary);padding:14px 16px;margin:14px 0;border-radius:7px;overflow-x:auto;font-family:Georgia,serif;font-size:18px}
+.example{border:1px solid var(--border);border-radius:10px;padding:15px;margin:14px 0}.example strong{color:var(--primary)}
+.note{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:8px;margin:13px 0}
+ul,ol{padding-left:24px}li{margin:5px 0}
+.lesson-footer{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--border)}
+.checkrow{display:flex;align-items:center;gap:9px;margin-top:18px;color:var(--muted);font-size:14px}.checkrow input{width:17px;height:17px}
+.quiz-question{padding:15px;border:1px solid var(--border);border-radius:10px;margin:13px 0}.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.result{font-weight:700;margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+.mobile-menu{display:none}
+@media(max-width:800px){.layout{display:block}aside{position:fixed;z-index:20;left:-310px;top:59px;width:285px;transition:left .25s;box-shadow:var(--shadow)}aside.open{left:0}.mobile-menu{display:inline-block}main{padding:20px 14px}.hero{padding:24px}}
+@media print{header,aside,.lesson-footer,.checkrow,.top-actions{display:none!important}.layout{display:block}main{padding:0}.lesson{display:block;box-shadow:none;break-inside:avoid}.hero{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Mathematics <span>Hub</span></div>
+  <div class="top-actions">
+    <button class="secondary mobile-menu" onclick="toggleMenu()">☰ Lessons</button>
+    <button class="secondary" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Theme</button>
+    <button class="secondary" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+<div class="layout">
+<aside id="sidebar">
+  <div class="aside-title">Integral Equations Course</div>
+  <input class="search" id="search" placeholder="Search lessons..." oninput="filterLessons()">
+  <div class="progress-wrap"><b id="progressText">0 of 20 completed</b><div class="progress"><span id="progressBar"></span></div></div>
+  <nav class="nav" id="nav"></nav>
+</aside>
+<main>
+<section class="hero">
+  <h1>Integral Equations</h1>
+  <p>A step-by-step course from introductory ideas to undergraduate methods. Study definitions, classifications, kernels, analytical techniques, numerical methods, applications and practice.</p>
+  <div class="tags"><span class="tag">Beginner to BS level</span><span class="tag">20 lessons</span><span class="tag">Solved examples</span><span class="tag">Practice quiz</span></div>
+</section>
+<div id="lessons">
+<section class="lesson active" data-title="Introduction to Integral Equations">
+<h2>1. Introduction to Integral Equations</h2>
+<p>An <b>integral equation</b> is an equation in which the unknown function appears inside an integral. The function to be determined is usually written as <i>y(x)</i> or <i>φ(x)</i>.</p>
+<div class="formula">y(x) = f(x) + λ ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
+<p>This is a common form of a linear Fredholm integral equation of the second kind.</p>
+<h3>Meaning of the symbols</h3><ul><li><b>y(x):</b> unknown function to be found.</li><li><b>f(x):</b> known/free term.</li><li><b>λ:</b> parameter, often called the eigenvalue or coupling parameter in particular settings.</li><li><b>K(x,t):</b> known kernel.</li><li><b>a,b:</b> fixed limits of integration.</li></ul>
+<h3>Why study integral equations?</h3><p>They model physical and engineering problems in which a quantity depends on accumulated effects, such as potential theory, heat transfer, population models, and boundary-value problems.</p>
+<div class="note"><b>Key idea:</b> In a differential equation, derivatives of the unknown function appear. In an integral equation, the unknown function appears under an integral sign (or sometimes both inside and outside it).</div>
+</section>
+<section class="lesson" data-title="Basic Concepts and Terminology">
+<h2>2. Basic Concepts and Terminology</h2>
+<h3>Unknown function and free term</h3><p>The solution is the unknown function that satisfies the equation for every x in the specified interval. The free term is the known function independent of the unknown function.</p>
+<h3>Kernel</h3><p>The function K(x,t) is called the <b>kernel</b>. It describes how values of the unknown function at t contribute to the equation at x.</p>
+<h3>Linear integral equation</h3><p>An equation is linear in y if y occurs only to the first power and is not inside nonlinear operations such as sin(y), y² or exp(y).</p>
+<div class="formula">y(x) = f(x) + λ ∫ K(x,t)y(t) dt</div>
+<h3>Nonlinear example</h3><div class="formula">y(x) = f(x) + ∫ K(x,t)[y(t)]² dt</div>
+<p>This is nonlinear because the unknown function is squared.</p>
+<h3>Important vocabulary</h3><ul><li><b>Homogeneous:</b> the free term is zero.</li><li><b>Non-homogeneous:</b> the free term is not identically zero.</li><li><b>Degenerate kernel:</b> a kernel expressible as a finite sum of products of a function of x and a function of t.</li><li><b>Resolvent kernel:</b> a kernel used to represent the solution of certain second-kind equations.</li></ul>
+</section>
+<section class="lesson" data-title="Classification of Integral Equations">
+<h2>3. Classification of Integral Equations</h2>
+<p>Integral equations are classified in several ways.</p>
+<h3>By limits</h3><ul><li><b>Fredholm:</b> both limits are fixed constants.</li><li><b>Volterra:</b> at least one limit depends on the independent variable, commonly a to x.</li></ul>
+<h3>By kind</h3><ul><li><b>First kind:</b> the unknown function occurs only under the integral sign.</li><li><b>Second kind:</b> the unknown function occurs outside and inside the integral.</li><li><b>Third kind:</b> the coefficient of the outside unknown function may vanish at some points.</li></ul>
+<h3>By linearity</h3><ul><li>Linear integral equations.</li><li>Nonlinear integral equations.</li></ul>
+<h3>By free term</h3><ul><li>Homogeneous: f(x)=0.</li><li>Non-homogeneous: f(x) is not identically zero.</li></ul>
+<div class="note">These classifications can overlap. For example, an equation can be linear, Fredholm, of the second kind, and non-homogeneous at the same time.</div>
+</section>
+<section class="lesson" data-title="Fredholm Integral Equations">
+<h2>4. Fredholm Integral Equations</h2>
+<p>A Fredholm equation has fixed integration limits.</p>
+<h3>First kind</h3><div class="formula">f(x) = ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
+<h3>Second kind</h3><div class="formula">y(x) = f(x) + λ ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
+<h3>Example</h3><div class="example"><b>Identify the type:</b><div class="formula">y(x)=1+x+λ∫<sub>0</sub><sup>1</sup>(x+t)y(t)dt</div><p><b>Answer:</b> Fredholm, because the limits 0 and 1 are fixed; second kind, because y(x) occurs outside and under the integral; linear, because y occurs to the first power; non-homogeneous, because f(x)=1+x.</p></div>
+<h3>General notes</h3><p>Fredholm equations often arise from boundary-value problems. Their solvability depends on the kernel and parameter λ. For some values of λ, a homogeneous equation may have non-zero solutions.</p>
+</section>
+<section class="lesson" data-title="Volterra Integral Equations">
+<h2>5. Volterra Integral Equations</h2>
+<p>A Volterra equation has a variable limit of integration, commonly x.</p>
+<h3>Second kind</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>x</sup>K(x,t)y(t)dt</div>
+<h3>First kind</h3><div class="formula">f(x)=∫<sub>a</sub><sup>x</sup>K(x,t)y(t)dt</div>
+<div class="example"><b>Example:</b><div class="formula">y(x)=1+∫<sub>0</sub><sup>x</sup>(x-t)y(t)dt</div><p>This is a linear Volterra integral equation of the second kind. The upper limit is x, so it is Volterra.</p></div>
+<h3>Fredholm vs Volterra</h3><ul><li>Fredholm: fixed limits a and b.</li><li>Volterra: a limit varies with x.</li><li>Both may be first kind or second kind.</li></ul>
+</section>
+<section class="lesson" data-title="First Kind Integral Equations">
+<h2>6. Integral Equations of the First Kind</h2>
+<div class="formula">f(x)=∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
+<p>The unknown function appears only inside the integral. First-kind equations can be difficult because small changes in the data f may cause large changes in the recovered solution. They are often called ill-posed inverse problems.</p>
+<h3>Simple example</h3><div class="example"><div class="formula">x = ∫<sub>0</sub><sup>x</sup> y(t)dt</div><p>Differentiate both sides with respect to x (under suitable smoothness assumptions):</p><div class="formula">1 = y(x)</div><p>Thus y(x)=1.</p></div>
+<div class="note">Differentiating an integral equation is valid only when the required continuity/differentiability assumptions hold. Always check the limits and kernel before applying Leibniz's rule.</div>
+</section>
+<section class="lesson" data-title="Second Kind Integral Equations">
+<h2>7. Integral Equations of the Second Kind</h2>
+<div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
+<p>The unknown function appears both outside and inside the integral. Many standard analytical and numerical techniques are designed for this form.</p>
+<h3>Worked example: constant kernel</h3><div class="example"><b>Problem:</b> Solve y(x)=1+λ∫<sub>0</sub><sup>1</sup>y(t)dt.</div>
+<p>Let C=∫₀¹y(t)dt. Then y(x)=1+λC, which is constant. Integrate over 0 to 1:</p><div class="formula">C = ∫₀¹(1+λC)dt = 1+λC</div><p>Therefore (1−λ)C=1. If λ≠1, C=1/(1−λ), and</p><div class="formula">y(x)=1/(1−λ),  λ ≠ 1.</div>
+<p>If λ=1, the equation requires C=1+C, which is impossible; hence no solution exists for λ=1.</p>
+</section>
+<section class="lesson" data-title="Linear and Nonlinear Integral Equations">
+<h2>8. Linear and Nonlinear Integral Equations</h2>
+<h3>Linear</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
+<p>The unknown function appears linearly. A sum of solutions principle applies to the associated linear homogeneous problem.</p>
+<h3>Nonlinear</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)F(y(t))dt</div>
+<p>Here F may be nonlinear, for example F(y)=y², sin(y), or eʸ.</p>
+<div class="example"><b>Classification practice:</b><ul><li>y(x)=x+∫₀¹(x+t)y(t)dt — linear.</li><li>y(x)=x+∫₀¹y(t)²dt — nonlinear.</li><li>y(x)=x+∫₀¹sin(y(t))dt — nonlinear.</li></ul></div>
+</section>
+<section class="lesson" data-title="Homogeneous and Non-Homogeneous Equations">
+<h2>9. Homogeneous and Non-Homogeneous Equations</h2>
+<h3>Homogeneous second-kind equation</h3><div class="formula">y(x)=λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
+<p>The free term is zero. The zero function is always a solution. Non-zero solutions may exist for special parameter values.</p>
+<h3>Non-homogeneous second-kind equation</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt,  f(x)≠0</div>
+<p>The free term is not identically zero. Depending on the operator and parameter, a solution may be unique, non-unique, or fail to exist.</p>
+<div class="note">Do not confuse “homogeneous” with “first kind.” These are different classification criteria.</div>
+</section>
+<section class="lesson" data-title="Separable and Degenerate Kernels">
+<h2>10. Separable and Degenerate Kernels</h2>
+<p>A separable kernel has the form K(x,t)=g(x)h(t). A degenerate (finite-rank) kernel is a finite sum:</p>
+<div class="formula">K(x,t)=Σ<sub>i=1</sub><sup>n</sup> a<sub>i</sub>(x)b<sub>i</sub>(t)</div>
+<h3>Worked example</h3><div class="example">Solve y(x)=1+λ∫₀¹x t y(t)dt.<p>Let A=∫₀¹t y(t)dt. Then y(x)=1+λxA. Multiply by x and integrate:</p><div class="formula">A=∫₀¹x(1+λxA)dx=1/2+λA/3</div><p>So A(1−λ/3)=1/2. If λ≠3, A=3/[2(3−λ)]. Hence</p><div class="formula">y(x)=1 + 3λx/[2(3−λ)],  λ≠3.</div><p>At λ=3, the equation for A becomes A=1/2+A, which is impossible, so no solution exists.</p></div>
+</section>
+<section class="lesson" data-title="Successive Approximation Method">
+<h2>11. Successive Approximation (Picard) Method</h2>
+<p>For a second-kind equation, define a sequence by repeatedly substituting the previous approximation:</p>
+<div class="formula">y₀(x)=f(x),<br>yₙ₊₁(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)yₙ(t)dt</div>
+<p>Under suitable conditions, such as a contraction condition on the integral operator, the sequence converges to the solution.</p>
+<h3>Procedure</h3><ol><li>Choose an initial approximation y₀(x), often f(x).</li><li>Substitute y₀ into the right-hand side to obtain y₁.</li><li>Substitute y₁ to obtain y₂.</li><li>Continue until successive approximations are sufficiently close.</li></ol>
+<div class="example"><b>Illustrative iteration:</b> y(x)=1+λ∫₀ˣy(t)dt. Start y₀=1. Then y₁=1+λx, y₂=1+λx+λ²x²/2, and y₃=1+λx+λ²x²/2+λ³x³/6.</div>
+</section>
+<section class="lesson" data-title="Neumann Series Method">
+<h2>12. Neumann Series Method</h2>
+<p>Write the equation as y=f+λKy, where K is the integral operator. Formally, when the series converges:</p>
+<div class="formula">y=f+λKf+λ²K²f+λ³K³f+⋯</div>
+<p>This is called the Neumann series. Convergence is guaranteed under suitable assumptions, for example if the operator norm satisfies |λ|‖K‖&lt;1.</p>
+<h3>Connection to iteration</h3><p>Successive substitution generates the partial sums of the Neumann series when the initial approximation is y₀=f.</p>
+<div class="note">The series is not automatically convergent for every kernel and every λ. Check the relevant norm or convergence theorem.</div>
+</section>
+<section class="lesson" data-title="Adomian Decomposition Method">
+<h2>13. Adomian Decomposition Method (ADM)</h2>
+<p>ADM expresses the solution as a series y=Σₙ₌₀∞yₙ and decomposes nonlinear terms using Adomian polynomials.</p>
+<p>For a linear equation y=f+λKy, the components can be generated as:</p>
+<div class="formula">y₀=f,  yₙ₊₁=λK yₙ</div>
+<p>For nonlinear equations, write the nonlinear operator as a series of Adomian polynomials Aₙ. The exact recurrence depends on the equation's operator form.</p>
+<h3>General workflow</h3><ol><li>Rewrite the equation in operator form.</li><li>Assume y=Σyₙ.</li><li>Expand nonlinear terms using Adomian polynomials.</li><li>Obtain recursive equations for yₙ.</li><li>Compute a finite approximation and assess convergence/error.</li></ol>
+</section>
+<section class="lesson" data-title="Direct Computation Method">
+<h2>14. Direct Computation Method</h2>
+<p>In many undergraduate numerical treatments, direct computation means approximating the integral at selected nodes and solving the resulting algebraic system. The precise version depends on the quadrature rule and discretization.</p>
+<p>For a Fredholm equation of the second kind:</p><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
+<p>Choose nodes xᵢ and quadrature nodes tⱼ with weights wⱼ. Approximate:</p><div class="formula">y(xᵢ) ≈ f(xᵢ)+λΣⱼ wⱼK(xᵢ,tⱼ)y(tⱼ)</div>
+<p>At the nodes this becomes a linear system:</p><div class="formula">(I−λA)Y=F,  Aᵢⱼ=wⱼK(xᵢ,tⱼ)</div>
+<h3>Steps</h3><ol><li>Select the interval and grid points.</li><li>Choose a quadrature rule and calculate weights.</li><li>Evaluate f and K at the required nodes.</li><li>Build the matrix I−λA.</li><li>Solve the algebraic system for nodal values.</li><li>Compare with an exact solution, if available, or refine the grid.</li></ol>
+<div class="note">For a project, state clearly which quadrature rule and nodes are used. “Direct computation” can refer to different discretization procedures in different textbooks.</div>
+</section>
+<section class="lesson" data-title="Numerical Methods">
+<h2>15. Numerical Methods for Integral Equations</h2>
+<p>Numerical methods are used when an exact analytical solution is unavailable or difficult to obtain.</p>
+<h3>Common methods</h3><ul><li>Quadrature / Nyström methods.</li><li>Collocation methods.</li><li>Galerkin methods.</li><li>Product integration methods.</li><li>Degenerate-kernel approximation.</li></ul>
+<h3>General discretization</h3><p>Approximate the integral by a weighted sum and solve the resulting system of algebraic equations. Accuracy depends on the quadrature rule, smoothness of the kernel and solution, and grid size.</p>
+</section>
+<section class="lesson" data-title="Trapezoidal Rule">
+<h2>16. Trapezoidal Rule</h2>
+<p>For equally spaced nodes tⱼ=a+jh, where h=(b−a)/n:</p>
+<div class="formula">∫ₐᵇg(t)dt ≈ h/2 [g(t₀)+2g(t₁)+⋯+2g(tₙ₋₁)+g(tₙ)]</div>
+<h3>Use in an integral equation</h3><p>At each xᵢ, set g(t)=K(xᵢ,t)y(t). Then approximate the integral using trapezoidal weights and solve for the unknown nodal values.</p>
+<div class="example"><b>Example:</b> Approximate ∫₀¹t²dt using n=2. Here h=0.5 and values are 0, 0.25, 1.</div>
+<div class="formula">T = 0.5/2 [0 + 2(0.25) + 1] = 0.375</div>
+<p>The exact integral is 1/3 ≈ 0.3333, so the absolute error is approximately 0.0417.</p>
+</section>
+<section class="lesson" data-title="Simpson's Rule">
+<h2>17. Simpson's 1/3 Rule</h2>
+<p>Simpson's 1/3 rule requires an even number n of equal subintervals:</p>
+<div class="formula">∫ₐᵇg(t)dt ≈ h/3 [g₀+4g₁+2g₂+⋯+4gₙ₋₁+gₙ]</div>
+<h3>Example</h3><p>Approximate ∫₀¹t²dt with n=2 and h=0.5:</p><div class="formula">S = 0.5/3 [0 + 4(0.25) + 1] = 1/3</div>
+<p>For this quadratic function, Simpson's rule gives the exact result.</p>
+<div class="note">In integral-equation discretization, apply the rule to the integrand K(xᵢ,t)y(t) for each collocation point xᵢ.</div>
+</section>
+<section class="lesson" data-title="Applications of Integral Equations">
+<h2>18. Applications of Integral Equations</h2>
+<ul><li><b>Mathematical physics:</b> potential theory and boundary-value problems.</li><li><b>Heat transfer:</b> accumulated or distributed effects in thermal models.</li><li><b>Mechanics:</b> elasticity and vibration models.</li><li><b>Electromagnetics:</b> field and scattering formulations.</li><li><b>Population dynamics:</b> models with memory or distributed interactions.</li><li><b>Inverse problems:</b> recovering an unknown source or property from observations.</li></ul>
+<p>Integral equations are useful when the unknown is linked to a cumulative influence over a region or boundary.</p>
+</section>
+<section class="lesson" data-title="Solved Examples">
+<h2>19. Solved Examples</h2>
+<div class="example"><b>Example 1 — Classify:</b><div class="formula">y(x)=x+2∫₀²(x+t)y(t)dt</div><p><b>Solution:</b> Fredholm (fixed limits 0 and 2), second kind (y outside and inside), linear (first power of y), non-homogeneous (f(x)=x).</p></div>
+<div class="example"><b>Example 2 — Identify Volterra:</b><div class="formula">y(x)=eˣ+∫₀ˣK(x,t)y(t)dt</div><p><b>Solution:</b> Volterra equation of the second kind. It is linear if K is known and y appears linearly.</p></div>
+<div class="example"><b>Example 3 — Solve a constant-kernel equation:</b><div class="formula">y(x)=2+λ∫₀¹y(t)dt</div><p>Put C=∫₀¹y(t)dt. Then y=2+λC. Integrating gives C=2+λC, so C=2/(1−λ), provided λ≠1. Thus y(x)=2/(1−λ). For λ=1 there is no solution.</p></div>
+<div class="example"><b>Example 4 — Direct computation setup:</b><p>For y(x)=f(x)+λ∫₀¹K(x,t)y(t)dt, choose nodes xᵢ and quadrature weights wⱼ. Write one equation per xᵢ:</p><div class="formula">yᵢ−λΣⱼwⱼK(xᵢ,tⱼ)yⱼ=f(xᵢ)</div><p>These equations form a matrix system that can be solved using Gaussian elimination or MATLAB.</p></div>
+</section>
+<section class="lesson" data-title="Practice Exercises and MCQs">
+<h2>20. Practice Exercises and MCQs</h2>
+<h3>Short questions</h3><ol><li>Define an integral equation.</li><li>What is a kernel?</li><li>Differentiate between Fredholm and Volterra equations.</li><li>Differentiate between first-kind and second-kind equations.</li><li>What is a degenerate kernel?</li><li>State the successive approximation formula.</li><li>Write the Neumann series.</li><li>Why are numerical methods needed?</li></ol>
+<h3>Practice problems</h3><ol><li>Classify y(x)=1+∫₀¹(x+t)y(t)dt.</li><li>Classify y(x)=x+∫₀ˣ(x−t)y(t)dt.</li><li>Determine whether y(x)=1+∫₀¹[y(t)]²dt is linear or nonlinear.</li><li>Apply the trapezoidal rule with n=2 to ∫₀¹t³dt.</li><li>Apply Simpson's 1/3 rule with n=2 to ∫₀¹t²dt.</li></ol>
+<h3>MCQ quiz</h3>
+<div class="quiz-question" data-answer="b"><b>1. A Fredholm integral equation has:</b><label><input type="radio" name="q1" value="a"> A variable upper limit only</label><label><input type="radio" name="q1" value="b"> Fixed limits of integration</label><label><input type="radio" name="q1" value="c"> No integral sign</label><label><input type="radio" name="q1" value="d"> Only derivatives</label></div>
+<div class="quiz-question" data-answer="c"><b>2. In a second-kind equation, the unknown function appears:</b><label><input type="radio" name="q2" value="a"> Only as a constant</label><label><input type="radio" name="q2" value="b"> Only under the integral</label><label><input type="radio" name="q2" value="c"> Outside and inside the integral</label><label><input type="radio" name="q2" value="d"> Nowhere</label></div>
+<div class="quiz-question" data-answer="a"><b>3. The kernel is usually denoted by:</b><label><input type="radio" name="q3" value="a"> K(x,t)</label><label><input type="radio" name="q3" value="b"> λ only</label><label><input type="radio" name="q3" value="c"> dx</label><label><input type="radio" name="q3" value="d"> a+b</label></div>
+<div class="quiz-question" data-answer="d"><b>4. Simpson's 1/3 rule requires:</b><label><input type="radio" name="q4" value="a"> An odd number of subintervals</label><label><input type="radio" name="q4" value="b"> No equally spaced nodes</label><label><input type="radio" name="q4" value="c"> An infinite interval</label><label><input type="radio" name="q4" value="d"> An even number of equal subintervals</label></div>
+<div class="quiz-question" data-answer="b"><b>5. A Volterra equation commonly has:</b><label><input type="radio" name="q5" value="a"> Both limits fixed</label><label><input type="radio" name="q5" value="b"> An upper limit equal to x</label><label><input type="radio" name="q5" value="c"> No unknown function</label><label><input type="radio" name="q5" value="d"> Only a finite sum</label></div>
+<button onclick="checkQuiz()">Check Answers</button><div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+</div>
+<div class="footer">Mathematics Hub · Learn mathematics step by step</div>
+</main>
+</div>
+<script>
+const lessons=[...document.querySelectorAll('.lesson')];
+const nav=document.getElementById('nav');
+let current=0;
+lessons.forEach((lesson,i)=>{const b=document.createElement('button');b.textContent=lesson.dataset.title;b.onclick=()=>showLesson(i);nav.appendChild(b)});
+function showLesson(i){current=Math.max(0,Math.min(i,lessons.length-1));lessons.forEach((l,j)=>l.classList.toggle('active',j===current));[...nav.children].forEach((b,j)=>b.classList.toggle('active',j===current));document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function filterLessons(){const q=document.getElementById('search').value.toLowerCase();[...nav.children].forEach((b,i)=>b.style.display=lessons[i].dataset.title.toLowerCase().includes(q)?'block':'none')}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('mh-integral-theme',document.body.classList.contains('dark')?'dark':'light')}
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+if(localStorage.getItem('mh-integral-theme')==='dark')document.body.classList.add('dark');
+const done=JSON.parse(localStorage.getItem('mh-integral-done')||'[]');
+lessons.forEach((l,i)=>{const row=document.createElement('label');row.className='checkrow';row.innerHTML='<input type="checkbox"> Mark this lesson as completed';const input=row.querySelector('input');input.checked=done.includes(i);input.onchange=()=>{if(input.checked&&!done.includes(i))done.push(i);if(!input.checked){const k=done.indexOf(i);if(k>-1)done.splice(k,1)}localStorage.setItem('mh-integral-done',JSON.stringify(done));updateProgress()};l.appendChild(row)});
+function updateProgress(){document.getElementById('progressText').textContent=done.length+' of '+lessons.length+' completed';document.getElementById('progressBar').style.width=(done.length/lessons.length*100)+'%'}
+function checkQuiz(){let score=0;document.querySelectorAll('.quiz-question').forEach((q,i)=>{const selected=q.querySelector('input:checked');if(selected&&selected.value===q.dataset.answer)score++});document.getElementById('quizResult').textContent='Your score: '+score+' / 5';}
+showLesson(0);updateProgress();
+</script>
+</body>
+</html>
