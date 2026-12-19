@@ -1,246 +1,1442 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Integral Equations | Mathematics Hub</title>
+
 <style>
-:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#64748b;--primary:#3157d5;--soft:#eaf0ff;--border:#e2e8f0;--code:#101827;--shadow:0 8px 28px rgba(15,23,42,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-body.dark{--bg:#0d1422;--panel:#151f30;--text:#e8eef8;--muted:#a5b4c8;--primary:#8ba6ff;--soft:#202d4a;--border:#2a3850;--code:#080e18;--shadow:0 8px 28px rgba(0,0,0,.22)}
-header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--border);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-size:19px;font-weight:800}.brand span{color:var(--primary)}.top-actions{display:flex;gap:9px;align-items:center}
-button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
-.layout{display:grid;grid-template-columns:285px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 60px)}
-aside{background:var(--panel);border-right:1px solid var(--border);padding:20px 14px;position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto}
-.aside-title{font-weight:800;margin:4px 8px 12px}.search{width:100%;padding:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;margin-bottom:15px}
-.nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);font-weight:600;padding:9px 11px;margin:2px 0;border-radius:8px}
-.nav button:hover,.nav button.active{background:var(--soft);color:var(--primary)}
-.progress-wrap{margin:18px 8px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted)}
-.progress{height:7px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--primary)}
-main{padding:32px clamp(18px,4vw,58px);max-width:1100px;width:100%;margin:auto}
-.hero{background:linear-gradient(125deg,#172d69,#3157d5);color:white;padding:32px;border-radius:18px;margin-bottom:25px;box-shadow:var(--shadow)}
-.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.hero p{max-width:720px;margin:0;color:#e5ebff}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{background:rgba(255,255,255,.15);padding:5px 10px;border-radius:20px;font-size:12px}
-.lesson{display:none;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);margin-bottom:20px}.lesson.active{display:block}
-.lesson h2{font-size:27px;margin:0 0 8px}.lesson h3{font-size:19px;margin:25px 0 8px}.muted{color:var(--muted)}
-.formula{background:var(--soft);border-left:4px solid var(--primary);padding:14px 16px;margin:14px 0;border-radius:7px;overflow-x:auto;font-family:Georgia,serif;font-size:18px}
-.example{border:1px solid var(--border);border-radius:10px;padding:15px;margin:14px 0}.example strong{color:var(--primary)}
-.note{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:8px;margin:13px 0}
-ul,ol{padding-left:24px}li{margin:5px 0}
-.lesson-footer{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--border)}
-.checkrow{display:flex;align-items:center;gap:9px;margin-top:18px;color:var(--muted);font-size:14px}.checkrow input{width:17px;height:17px}
-.quiz-question{padding:15px;border:1px solid var(--border);border-radius:10px;margin:13px 0}.quiz-question label{display:block;margin:8px 0;cursor:pointer}
-.result{font-weight:700;margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
-.mobile-menu{display:none}
-@media(max-width:800px){.layout{display:block}aside{position:fixed;z-index:20;left:-310px;top:59px;width:285px;transition:left .25s;box-shadow:var(--shadow)}aside.open{left:0}.mobile-menu{display:inline-block}main{padding:20px 14px}.hero{padding:24px}}
-@media print{header,aside,.lesson-footer,.checkrow,.top-actions{display:none!important}.layout{display:block}main{padding:0}.lesson{display:block;box-shadow:none;break-inside:avoid}.hero{background:#eee;color:#111}}
+:root {
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --text: #182230;
+    --muted: #637083;
+    --primary: #2563eb;
+    --border: #dce3ed;
+    --soft: #eaf1ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+    line-height: 1.9;
+}
+
+body.dark {
+    --bg: #101827;
+    --panel: #182436;
+    --text: #edf3fb;
+    --muted: #a9b6c8;
+    --border: #304158;
+    --soft: #203653;
+}
+
+header {
+    background: linear-gradient(120deg, #102a56, #2563eb);
+    color: white;
+    padding: 28px 6%;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+button,
+.btn {
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover,
+.btn:hover {
+    opacity: .85;
+}
+
+.secondary {
+    background: var(--soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 22px;
+}
+
+.sidebar,
+.content-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 15px;
+    height: fit-content;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#search {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.lesson-link {
+    display: block;
+    padding: 7px 10px;
+    margin: 4px 0;
+    border-radius: 7px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.lesson-link:hover,
+.lesson-link.active {
+    background: var(--soft);
+    color: var(--primary);
+}
+
+.progress-track {
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: #16a34a;
+}
+
+#progressText {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.content-card {
+    margin-bottom: 20px;
+    padding: 25px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.math {
+    direction: ltr;
+    text-align: center;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    padding: 13px;
+    margin: 13px 0;
+    border-radius: 9px;
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 18px;
+    overflow-x: auto;
+}
+
+.note,
+.example,
+.warning {
+    padding: 13px;
+    border-radius: 9px;
+    margin: 14px 0;
+    background: var(--soft);
+    border-right: 4px solid var(--primary);
+}
+
+.example {
+    border-right-color: #16a34a;
+}
+
+.warning {
+    border-right-color: #d97706;
+}
+
+.lesson {
+    scroll-margin-top: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.check-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: #16a34a;
+}
+
+.lesson-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.quiz-question {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 12px 0;
+}
+
+.quiz-question label {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+@media(max-width: 850px) {
+    .wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        max-height: none;
+    }
+}
+
+@media print {
+    .sidebar,
+    .topbar,
+    .lesson-controls,
+    button {
+        display: none;
+    }
+
+    .wrapper {
+        display: block;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .content-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="brand">Mathematics <span>Hub</span></div>
-  <div class="top-actions">
-    <button class="secondary mobile-menu" onclick="toggleMenu()">☰ Lessons</button>
-    <button class="secondary" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Theme</button>
-    <button class="secondary" onclick="window.print()">Print / PDF</button>
-  </div>
+    <h1>Integral Equations</h1>
+    <p>Mathematics Hub — Basic to BS Mathematics</p>
 </header>
-<div class="layout">
-<aside id="sidebar">
-  <div class="aside-title">Integral Equations Course</div>
-  <input class="search" id="search" placeholder="Search lessons..." oninput="filterLessons()">
-  <div class="progress-wrap"><b id="progressText">0 of 20 completed</b><div class="progress"><span id="progressBar"></span></div></div>
-  <nav class="nav" id="nav"></nav>
+
+<nav class="topbar">
+    <a href="index.html">← Back to Mathematics Hub</a>
+
+    <div>
+        <a class="btn secondary" href="#lesson1">Start Learning</a>
+        <button class="secondary" id="themeBtn">Dark Mode</button>
+        <button class="secondary" onclick="window.print()">Print / PDF</button>
+    </div>
+</nav>
+
+<div class="wrapper">
+
+<aside class="sidebar">
+
+    <h2>Course Lessons</h2>
+
+    <input
+        type="search"
+        id="search"
+        placeholder="سبق تلاش کریں..."
+    >
+
+    <div class="progress-track">
+        <div id="progressBar"></div>
+    </div>
+
+    <p id="progressText">0 / 20 اسباق مکمل</p>
+
+    <nav id="lessonNav">
+        <a class="lesson-link" href="#lesson1">1. Introduction</a>
+        <a class="lesson-link" href="#lesson2">2. Basic Terminology</a>
+        <a class="lesson-link" href="#lesson3">3. Types</a>
+        <a class="lesson-link" href="#lesson4">4. Fredholm Equations</a>
+        <a class="lesson-link" href="#lesson5">5. Volterra Equations</a>
+        <a class="lesson-link" href="#lesson6">6. Kernel</a>
+        <a class="lesson-link" href="#lesson7">7. Linear and Nonlinear</a>
+        <a class="lesson-link" href="#lesson8">8. Homogeneous Equations</a>
+        <a class="lesson-link" href="#lesson9">9. Separable Kernels</a>
+        <a class="lesson-link" href="#lesson10">10. Degenerate Kernels</a>
+        <a class="lesson-link" href="#lesson11">11. Successive Approximation</a>
+        <a class="lesson-link" href="#lesson12">12. Neumann Series</a>
+        <a class="lesson-link" href="#lesson13">13. Resolvent Kernel</a>
+        <a class="lesson-link" href="#lesson14">14. Eigenvalues</a>
+        <a class="lesson-link" href="#lesson15">15. Existence and Uniqueness</a>
+        <a class="lesson-link" href="#lesson16">16. Differential Equations</a>
+        <a class="lesson-link" href="#lesson17">17. Numerical Methods</a>
+        <a class="lesson-link" href="#lesson18">18. Numerical Integration</a>
+        <a class="lesson-link" href="#lesson19">19. MATLAB</a>
+        <a class="lesson-link" href="#lesson20">20. Revision and Quiz</a>
+    </nav>
+
 </aside>
+
 <main>
-<section class="hero">
-  <h1>Integral Equations</h1>
-  <p>A step-by-step course from introductory ideas to undergraduate methods. Study definitions, classifications, kernels, analytical techniques, numerical methods, applications and practice.</p>
-  <div class="tags"><span class="tag">Beginner to BS level</span><span class="tag">20 lessons</span><span class="tag">Solved examples</span><span class="tag">Practice quiz</span></div>
+
+<section class="content-card">
+    <h2>Integral Equations کا تعارف</h2>
+
+    <p>
+        اس کورس میں Integral Equations کو بنیادی سطح سے BS Mathematics
+        تک پڑھایا گیا ہے۔ اس میں definitions، formulas، examples،
+        numerical methods اور practice questions شامل ہیں۔
+    </p>
+
+    <div class="note">
+        ہر سبق پڑھنے کے بعد اس کے نیچے موجود checkbox کو select کریں۔
+        آپ کی progress خودکار طور پر محفوظ ہوگی۔
+    </div>
+
+    <a class="btn" href="#lesson1">Start Learning</a>
 </section>
-<div id="lessons">
-<section class="lesson active" data-title="Introduction to Integral Equations">
-<h2>1. Introduction to Integral Equations</h2>
-<p>An <b>integral equation</b> is an equation in which the unknown function appears inside an integral. The function to be determined is usually written as <i>y(x)</i> or <i>φ(x)</i>.</p>
-<div class="formula">y(x) = f(x) + λ ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
-<p>This is a common form of a linear Fredholm integral equation of the second kind.</p>
-<h3>Meaning of the symbols</h3><ul><li><b>y(x):</b> unknown function to be found.</li><li><b>f(x):</b> known/free term.</li><li><b>λ:</b> parameter, often called the eigenvalue or coupling parameter in particular settings.</li><li><b>K(x,t):</b> known kernel.</li><li><b>a,b:</b> fixed limits of integration.</li></ul>
-<h3>Why study integral equations?</h3><p>They model physical and engineering problems in which a quantity depends on accumulated effects, such as potential theory, heat transfer, population models, and boundary-value problems.</p>
-<div class="note"><b>Key idea:</b> In a differential equation, derivatives of the unknown function appear. In an integral equation, the unknown function appears under an integral sign (or sometimes both inside and outside it).</div>
-</section>
-<section class="lesson" data-title="Basic Concepts and Terminology">
-<h2>2. Basic Concepts and Terminology</h2>
-<h3>Unknown function and free term</h3><p>The solution is the unknown function that satisfies the equation for every x in the specified interval. The free term is the known function independent of the unknown function.</p>
-<h3>Kernel</h3><p>The function K(x,t) is called the <b>kernel</b>. It describes how values of the unknown function at t contribute to the equation at x.</p>
-<h3>Linear integral equation</h3><p>An equation is linear in y if y occurs only to the first power and is not inside nonlinear operations such as sin(y), y² or exp(y).</p>
-<div class="formula">y(x) = f(x) + λ ∫ K(x,t)y(t) dt</div>
-<h3>Nonlinear example</h3><div class="formula">y(x) = f(x) + ∫ K(x,t)[y(t)]² dt</div>
-<p>This is nonlinear because the unknown function is squared.</p>
-<h3>Important vocabulary</h3><ul><li><b>Homogeneous:</b> the free term is zero.</li><li><b>Non-homogeneous:</b> the free term is not identically zero.</li><li><b>Degenerate kernel:</b> a kernel expressible as a finite sum of products of a function of x and a function of t.</li><li><b>Resolvent kernel:</b> a kernel used to represent the solution of certain second-kind equations.</li></ul>
-</section>
-<section class="lesson" data-title="Classification of Integral Equations">
-<h2>3. Classification of Integral Equations</h2>
-<p>Integral equations are classified in several ways.</p>
-<h3>By limits</h3><ul><li><b>Fredholm:</b> both limits are fixed constants.</li><li><b>Volterra:</b> at least one limit depends on the independent variable, commonly a to x.</li></ul>
-<h3>By kind</h3><ul><li><b>First kind:</b> the unknown function occurs only under the integral sign.</li><li><b>Second kind:</b> the unknown function occurs outside and inside the integral.</li><li><b>Third kind:</b> the coefficient of the outside unknown function may vanish at some points.</li></ul>
-<h3>By linearity</h3><ul><li>Linear integral equations.</li><li>Nonlinear integral equations.</li></ul>
-<h3>By free term</h3><ul><li>Homogeneous: f(x)=0.</li><li>Non-homogeneous: f(x) is not identically zero.</li></ul>
-<div class="note">These classifications can overlap. For example, an equation can be linear, Fredholm, of the second kind, and non-homogeneous at the same time.</div>
-</section>
-<section class="lesson" data-title="Fredholm Integral Equations">
-<h2>4. Fredholm Integral Equations</h2>
-<p>A Fredholm equation has fixed integration limits.</p>
-<h3>First kind</h3><div class="formula">f(x) = ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
-<h3>Second kind</h3><div class="formula">y(x) = f(x) + λ ∫<sub>a</sub><sup>b</sup> K(x,t)y(t) dt</div>
-<h3>Example</h3><div class="example"><b>Identify the type:</b><div class="formula">y(x)=1+x+λ∫<sub>0</sub><sup>1</sup>(x+t)y(t)dt</div><p><b>Answer:</b> Fredholm, because the limits 0 and 1 are fixed; second kind, because y(x) occurs outside and under the integral; linear, because y occurs to the first power; non-homogeneous, because f(x)=1+x.</p></div>
-<h3>General notes</h3><p>Fredholm equations often arise from boundary-value problems. Their solvability depends on the kernel and parameter λ. For some values of λ, a homogeneous equation may have non-zero solutions.</p>
-</section>
-<section class="lesson" data-title="Volterra Integral Equations">
-<h2>5. Volterra Integral Equations</h2>
-<p>A Volterra equation has a variable limit of integration, commonly x.</p>
-<h3>Second kind</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>x</sup>K(x,t)y(t)dt</div>
-<h3>First kind</h3><div class="formula">f(x)=∫<sub>a</sub><sup>x</sup>K(x,t)y(t)dt</div>
-<div class="example"><b>Example:</b><div class="formula">y(x)=1+∫<sub>0</sub><sup>x</sup>(x-t)y(t)dt</div><p>This is a linear Volterra integral equation of the second kind. The upper limit is x, so it is Volterra.</p></div>
-<h3>Fredholm vs Volterra</h3><ul><li>Fredholm: fixed limits a and b.</li><li>Volterra: a limit varies with x.</li><li>Both may be first kind or second kind.</li></ul>
-</section>
-<section class="lesson" data-title="First Kind Integral Equations">
-<h2>6. Integral Equations of the First Kind</h2>
-<div class="formula">f(x)=∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
-<p>The unknown function appears only inside the integral. First-kind equations can be difficult because small changes in the data f may cause large changes in the recovered solution. They are often called ill-posed inverse problems.</p>
-<h3>Simple example</h3><div class="example"><div class="formula">x = ∫<sub>0</sub><sup>x</sup> y(t)dt</div><p>Differentiate both sides with respect to x (under suitable smoothness assumptions):</p><div class="formula">1 = y(x)</div><p>Thus y(x)=1.</p></div>
-<div class="note">Differentiating an integral equation is valid only when the required continuity/differentiability assumptions hold. Always check the limits and kernel before applying Leibniz's rule.</div>
-</section>
-<section class="lesson" data-title="Second Kind Integral Equations">
-<h2>7. Integral Equations of the Second Kind</h2>
-<div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
-<p>The unknown function appears both outside and inside the integral. Many standard analytical and numerical techniques are designed for this form.</p>
-<h3>Worked example: constant kernel</h3><div class="example"><b>Problem:</b> Solve y(x)=1+λ∫<sub>0</sub><sup>1</sup>y(t)dt.</div>
-<p>Let C=∫₀¹y(t)dt. Then y(x)=1+λC, which is constant. Integrate over 0 to 1:</p><div class="formula">C = ∫₀¹(1+λC)dt = 1+λC</div><p>Therefore (1−λ)C=1. If λ≠1, C=1/(1−λ), and</p><div class="formula">y(x)=1/(1−λ),  λ ≠ 1.</div>
-<p>If λ=1, the equation requires C=1+C, which is impossible; hence no solution exists for λ=1.</p>
-</section>
-<section class="lesson" data-title="Linear and Nonlinear Integral Equations">
-<h2>8. Linear and Nonlinear Integral Equations</h2>
-<h3>Linear</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
-<p>The unknown function appears linearly. A sum of solutions principle applies to the associated linear homogeneous problem.</p>
-<h3>Nonlinear</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)F(y(t))dt</div>
-<p>Here F may be nonlinear, for example F(y)=y², sin(y), or eʸ.</p>
-<div class="example"><b>Classification practice:</b><ul><li>y(x)=x+∫₀¹(x+t)y(t)dt — linear.</li><li>y(x)=x+∫₀¹y(t)²dt — nonlinear.</li><li>y(x)=x+∫₀¹sin(y(t))dt — nonlinear.</li></ul></div>
-</section>
-<section class="lesson" data-title="Homogeneous and Non-Homogeneous Equations">
-<h2>9. Homogeneous and Non-Homogeneous Equations</h2>
-<h3>Homogeneous second-kind equation</h3><div class="formula">y(x)=λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
-<p>The free term is zero. The zero function is always a solution. Non-zero solutions may exist for special parameter values.</p>
-<h3>Non-homogeneous second-kind equation</h3><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt,  f(x)≠0</div>
-<p>The free term is not identically zero. Depending on the operator and parameter, a solution may be unique, non-unique, or fail to exist.</p>
-<div class="note">Do not confuse “homogeneous” with “first kind.” These are different classification criteria.</div>
-</section>
-<section class="lesson" data-title="Separable and Degenerate Kernels">
-<h2>10. Separable and Degenerate Kernels</h2>
-<p>A separable kernel has the form K(x,t)=g(x)h(t). A degenerate (finite-rank) kernel is a finite sum:</p>
-<div class="formula">K(x,t)=Σ<sub>i=1</sub><sup>n</sup> a<sub>i</sub>(x)b<sub>i</sub>(t)</div>
-<h3>Worked example</h3><div class="example">Solve y(x)=1+λ∫₀¹x t y(t)dt.<p>Let A=∫₀¹t y(t)dt. Then y(x)=1+λxA. Multiply by x and integrate:</p><div class="formula">A=∫₀¹x(1+λxA)dx=1/2+λA/3</div><p>So A(1−λ/3)=1/2. If λ≠3, A=3/[2(3−λ)]. Hence</p><div class="formula">y(x)=1 + 3λx/[2(3−λ)],  λ≠3.</div><p>At λ=3, the equation for A becomes A=1/2+A, which is impossible, so no solution exists.</p></div>
-</section>
-<section class="lesson" data-title="Successive Approximation Method">
-<h2>11. Successive Approximation (Picard) Method</h2>
-<p>For a second-kind equation, define a sequence by repeatedly substituting the previous approximation:</p>
-<div class="formula">y₀(x)=f(x),<br>yₙ₊₁(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)yₙ(t)dt</div>
-<p>Under suitable conditions, such as a contraction condition on the integral operator, the sequence converges to the solution.</p>
-<h3>Procedure</h3><ol><li>Choose an initial approximation y₀(x), often f(x).</li><li>Substitute y₀ into the right-hand side to obtain y₁.</li><li>Substitute y₁ to obtain y₂.</li><li>Continue until successive approximations are sufficiently close.</li></ol>
-<div class="example"><b>Illustrative iteration:</b> y(x)=1+λ∫₀ˣy(t)dt. Start y₀=1. Then y₁=1+λx, y₂=1+λx+λ²x²/2, and y₃=1+λx+λ²x²/2+λ³x³/6.</div>
-</section>
-<section class="lesson" data-title="Neumann Series Method">
-<h2>12. Neumann Series Method</h2>
-<p>Write the equation as y=f+λKy, where K is the integral operator. Formally, when the series converges:</p>
-<div class="formula">y=f+λKf+λ²K²f+λ³K³f+⋯</div>
-<p>This is called the Neumann series. Convergence is guaranteed under suitable assumptions, for example if the operator norm satisfies |λ|‖K‖&lt;1.</p>
-<h3>Connection to iteration</h3><p>Successive substitution generates the partial sums of the Neumann series when the initial approximation is y₀=f.</p>
-<div class="note">The series is not automatically convergent for every kernel and every λ. Check the relevant norm or convergence theorem.</div>
-</section>
-<section class="lesson" data-title="Adomian Decomposition Method">
-<h2>13. Adomian Decomposition Method (ADM)</h2>
-<p>ADM expresses the solution as a series y=Σₙ₌₀∞yₙ and decomposes nonlinear terms using Adomian polynomials.</p>
-<p>For a linear equation y=f+λKy, the components can be generated as:</p>
-<div class="formula">y₀=f,  yₙ₊₁=λK yₙ</div>
-<p>For nonlinear equations, write the nonlinear operator as a series of Adomian polynomials Aₙ. The exact recurrence depends on the equation's operator form.</p>
-<h3>General workflow</h3><ol><li>Rewrite the equation in operator form.</li><li>Assume y=Σyₙ.</li><li>Expand nonlinear terms using Adomian polynomials.</li><li>Obtain recursive equations for yₙ.</li><li>Compute a finite approximation and assess convergence/error.</li></ol>
-</section>
-<section class="lesson" data-title="Direct Computation Method">
-<h2>14. Direct Computation Method</h2>
-<p>In many undergraduate numerical treatments, direct computation means approximating the integral at selected nodes and solving the resulting algebraic system. The precise version depends on the quadrature rule and discretization.</p>
-<p>For a Fredholm equation of the second kind:</p><div class="formula">y(x)=f(x)+λ∫<sub>a</sub><sup>b</sup>K(x,t)y(t)dt</div>
-<p>Choose nodes xᵢ and quadrature nodes tⱼ with weights wⱼ. Approximate:</p><div class="formula">y(xᵢ) ≈ f(xᵢ)+λΣⱼ wⱼK(xᵢ,tⱼ)y(tⱼ)</div>
-<p>At the nodes this becomes a linear system:</p><div class="formula">(I−λA)Y=F,  Aᵢⱼ=wⱼK(xᵢ,tⱼ)</div>
-<h3>Steps</h3><ol><li>Select the interval and grid points.</li><li>Choose a quadrature rule and calculate weights.</li><li>Evaluate f and K at the required nodes.</li><li>Build the matrix I−λA.</li><li>Solve the algebraic system for nodal values.</li><li>Compare with an exact solution, if available, or refine the grid.</li></ol>
-<div class="note">For a project, state clearly which quadrature rule and nodes are used. “Direct computation” can refer to different discretization procedures in different textbooks.</div>
-</section>
-<section class="lesson" data-title="Numerical Methods">
-<h2>15. Numerical Methods for Integral Equations</h2>
-<p>Numerical methods are used when an exact analytical solution is unavailable or difficult to obtain.</p>
-<h3>Common methods</h3><ul><li>Quadrature / Nyström methods.</li><li>Collocation methods.</li><li>Galerkin methods.</li><li>Product integration methods.</li><li>Degenerate-kernel approximation.</li></ul>
-<h3>General discretization</h3><p>Approximate the integral by a weighted sum and solve the resulting system of algebraic equations. Accuracy depends on the quadrature rule, smoothness of the kernel and solution, and grid size.</p>
-</section>
-<section class="lesson" data-title="Trapezoidal Rule">
-<h2>16. Trapezoidal Rule</h2>
-<p>For equally spaced nodes tⱼ=a+jh, where h=(b−a)/n:</p>
-<div class="formula">∫ₐᵇg(t)dt ≈ h/2 [g(t₀)+2g(t₁)+⋯+2g(tₙ₋₁)+g(tₙ)]</div>
-<h3>Use in an integral equation</h3><p>At each xᵢ, set g(t)=K(xᵢ,t)y(t). Then approximate the integral using trapezoidal weights and solve for the unknown nodal values.</p>
-<div class="example"><b>Example:</b> Approximate ∫₀¹t²dt using n=2. Here h=0.5 and values are 0, 0.25, 1.</div>
-<div class="formula">T = 0.5/2 [0 + 2(0.25) + 1] = 0.375</div>
-<p>The exact integral is 1/3 ≈ 0.3333, so the absolute error is approximately 0.0417.</p>
-</section>
-<section class="lesson" data-title="Simpson's Rule">
-<h2>17. Simpson's 1/3 Rule</h2>
-<p>Simpson's 1/3 rule requires an even number n of equal subintervals:</p>
-<div class="formula">∫ₐᵇg(t)dt ≈ h/3 [g₀+4g₁+2g₂+⋯+4gₙ₋₁+gₙ]</div>
-<h3>Example</h3><p>Approximate ∫₀¹t²dt with n=2 and h=0.5:</p><div class="formula">S = 0.5/3 [0 + 4(0.25) + 1] = 1/3</div>
-<p>For this quadratic function, Simpson's rule gives the exact result.</p>
-<div class="note">In integral-equation discretization, apply the rule to the integrand K(xᵢ,t)y(t) for each collocation point xᵢ.</div>
-</section>
-<section class="lesson" data-title="Applications of Integral Equations">
-<h2>18. Applications of Integral Equations</h2>
-<ul><li><b>Mathematical physics:</b> potential theory and boundary-value problems.</li><li><b>Heat transfer:</b> accumulated or distributed effects in thermal models.</li><li><b>Mechanics:</b> elasticity and vibration models.</li><li><b>Electromagnetics:</b> field and scattering formulations.</li><li><b>Population dynamics:</b> models with memory or distributed interactions.</li><li><b>Inverse problems:</b> recovering an unknown source or property from observations.</li></ul>
-<p>Integral equations are useful when the unknown is linked to a cumulative influence over a region or boundary.</p>
-</section>
-<section class="lesson" data-title="Solved Examples">
-<h2>19. Solved Examples</h2>
-<div class="example"><b>Example 1 — Classify:</b><div class="formula">y(x)=x+2∫₀²(x+t)y(t)dt</div><p><b>Solution:</b> Fredholm (fixed limits 0 and 2), second kind (y outside and inside), linear (first power of y), non-homogeneous (f(x)=x).</p></div>
-<div class="example"><b>Example 2 — Identify Volterra:</b><div class="formula">y(x)=eˣ+∫₀ˣK(x,t)y(t)dt</div><p><b>Solution:</b> Volterra equation of the second kind. It is linear if K is known and y appears linearly.</p></div>
-<div class="example"><b>Example 3 — Solve a constant-kernel equation:</b><div class="formula">y(x)=2+λ∫₀¹y(t)dt</div><p>Put C=∫₀¹y(t)dt. Then y=2+λC. Integrating gives C=2+λC, so C=2/(1−λ), provided λ≠1. Thus y(x)=2/(1−λ). For λ=1 there is no solution.</p></div>
-<div class="example"><b>Example 4 — Direct computation setup:</b><p>For y(x)=f(x)+λ∫₀¹K(x,t)y(t)dt, choose nodes xᵢ and quadrature weights wⱼ. Write one equation per xᵢ:</p><div class="formula">yᵢ−λΣⱼwⱼK(xᵢ,tⱼ)yⱼ=f(xᵢ)</div><p>These equations form a matrix system that can be solved using Gaussian elimination or MATLAB.</p></div>
-</section>
-<section class="lesson" data-title="Practice Exercises and MCQs">
-<h2>20. Practice Exercises and MCQs</h2>
-<h3>Short questions</h3><ol><li>Define an integral equation.</li><li>What is a kernel?</li><li>Differentiate between Fredholm and Volterra equations.</li><li>Differentiate between first-kind and second-kind equations.</li><li>What is a degenerate kernel?</li><li>State the successive approximation formula.</li><li>Write the Neumann series.</li><li>Why are numerical methods needed?</li></ol>
-<h3>Practice problems</h3><ol><li>Classify y(x)=1+∫₀¹(x+t)y(t)dt.</li><li>Classify y(x)=x+∫₀ˣ(x−t)y(t)dt.</li><li>Determine whether y(x)=1+∫₀¹[y(t)]²dt is linear or nonlinear.</li><li>Apply the trapezoidal rule with n=2 to ∫₀¹t³dt.</li><li>Apply Simpson's 1/3 rule with n=2 to ∫₀¹t²dt.</li></ol>
-<h3>MCQ quiz</h3>
-<div class="quiz-question" data-answer="b"><b>1. A Fredholm integral equation has:</b><label><input type="radio" name="q1" value="a"> A variable upper limit only</label><label><input type="radio" name="q1" value="b"> Fixed limits of integration</label><label><input type="radio" name="q1" value="c"> No integral sign</label><label><input type="radio" name="q1" value="d"> Only derivatives</label></div>
-<div class="quiz-question" data-answer="c"><b>2. In a second-kind equation, the unknown function appears:</b><label><input type="radio" name="q2" value="a"> Only as a constant</label><label><input type="radio" name="q2" value="b"> Only under the integral</label><label><input type="radio" name="q2" value="c"> Outside and inside the integral</label><label><input type="radio" name="q2" value="d"> Nowhere</label></div>
-<div class="quiz-question" data-answer="a"><b>3. The kernel is usually denoted by:</b><label><input type="radio" name="q3" value="a"> K(x,t)</label><label><input type="radio" name="q3" value="b"> λ only</label><label><input type="radio" name="q3" value="c"> dx</label><label><input type="radio" name="q3" value="d"> a+b</label></div>
-<div class="quiz-question" data-answer="d"><b>4. Simpson's 1/3 rule requires:</b><label><input type="radio" name="q4" value="a"> An odd number of subintervals</label><label><input type="radio" name="q4" value="b"> No equally spaced nodes</label><label><input type="radio" name="q4" value="c"> An infinite interval</label><label><input type="radio" name="q4" value="d"> An even number of equal subintervals</label></div>
-<div class="quiz-question" data-answer="b"><b>5. A Volterra equation commonly has:</b><label><input type="radio" name="q5" value="a"> Both limits fixed</label><label><input type="radio" name="q5" value="b"> An upper limit equal to x</label><label><input type="radio" name="q5" value="c"> No unknown function</label><label><input type="radio" name="q5" value="d"> Only a finite sum</label></div>
-<button onclick="checkQuiz()">Check Answers</button><div id="quizResult" class="result" aria-live="polite"></div>
-</section>
+
+<section class="content-card lesson" id="lesson1">
+
+<h2>Lesson 1: Introduction to Integral Equations</h2>
+
+<p>
+Integral Equation ایسی مساوات ہوتی ہے جس میں unknown function
+integral کے اندر یا باہر موجود ہوتا ہے۔
+</p>
+
+<div class="math">
+y(x) = f(x) + λ ∫ₐᵇ K(x,t)y(t) dt
 </div>
-<div class="footer">Mathematics Hub · Learn mathematics step by step</div>
+
+<p>اس equation میں:</p>
+
+<ul>
+<li>y(x): Unknown function</li>
+<li>f(x): Known function</li>
+<li>K(x,t): Kernel</li>
+<li>λ: Parameter</li>
+<li>a,b: Integration limits</li>
+</ul>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Physics</li>
+<li>Engineering</li>
+<li>Heat transfer</li>
+<li>Wave propagation</li>
+<li>Applied Mathematics</li>
+</ul>
+
+<div class="example">
+<b>Example:</b>
+
+<div class="math">
+y(x) = 1 + λ ∫₀¹ xt y(t) dt
+</div>
+
+یہاں f(x)=1 اور K(x,t)=xt ہے۔
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="1">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn" href="#lesson2">Next Lesson →</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson2">
+
+<h2>Lesson 2: Basic Terminology</h2>
+
+<h3>Unknown Function</h3>
+<p>وہ function جسے تلاش کرنا ہو، مثلاً y(x)۔</p>
+
+<h3>Known Function</h3>
+<p>معلوم function کو f(x) کہتے ہیں۔</p>
+
+<h3>Kernel</h3>
+<p>دو variables پر مشتمل function K(x,t) کو kernel کہتے ہیں۔</p>
+
+<h3>Parameter</h3>
+<p>λ ایک constant یا parameter ہوتا ہے۔</p>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<div class="example">
+Example:
+
+y(x)=cos x + 2∫₀¹(x+t)y(t)dt
+
+f(x)=cos x، λ=2 اور K(x,t)=x+t۔
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="2">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson1">Previous</a>
+<a class="btn" href="#lesson3">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson3">
+
+<h2>Lesson 3: Types of Integral Equations</h2>
+
+<p>Integral Equations کی اہم اقسام درج ذیل ہیں:</p>
+
+<ol>
+<li>Fredholm Integral Equations</li>
+<li>Volterra Integral Equations</li>
+<li>Linear Integral Equations</li>
+<li>Nonlinear Integral Equations</li>
+<li>Homogeneous Integral Equations</li>
+<li>Nonhomogeneous Integral Equations</li>
+</ol>
+
+<h3>Linear Equation</h3>
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<h3>Nonlinear Equation</h3>
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y²(t)dt
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="3">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson2">Previous</a>
+<a class="btn" href="#lesson4">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson4">
+
+<h2>Lesson 4: Fredholm Integral Equations</h2>
+
+<p>
+Fredholm Integral Equation میں integration limits مستقل ہوتی ہیں۔
+</p>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<h3>Fredholm First Kind</h3>
+
+<div class="math">
+f(x)=∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<h3>Fredholm Second Kind</h3>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<div class="example">
+Example:
+
+<div class="math">
+y(x)=1+λ∫₀¹(x+t)y(t)dt
+</div>
+
+یہ Fredholm equation of second kind ہے کیونکہ
+integration limits مستقل ہیں۔
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="4">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson3">Previous</a>
+<a class="btn" href="#lesson5">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson5">
+
+<h2>Lesson 5: Volterra Integral Equations</h2>
+
+<p>
+Volterra Integral Equation میں ایک integration limit variable x ہوتی ہے۔
+</p>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐˣK(x,t)y(t)dt
+</div>
+
+<h3>Volterra First Kind</h3>
+
+<div class="math">
+f(x)=∫ₐˣK(x,t)y(t)dt
+</div>
+
+<h3>Volterra Second Kind</h3>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐˣK(x,t)y(t)dt
+</div>
+
+<div class="example">
+Example:
+
+<div class="math">
+y(x)=1+∫₀ˣ(x-t)y(t)dt
+</div>
+</div>
+
+<h3>Difference between Fredholm and Volterra</h3>
+
+<ul>
+<li>Fredholm میں limits مستقل ہوتی ہیں۔</li>
+<li>Volterra میں ایک limit variable ہوتی ہے۔</li>
+</ul>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="5">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson4">Previous</a>
+<a class="btn" href="#lesson6">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson6">
+
+<h2>Lesson 6: Kernel and Its Types</h2>
+
+<p>
+Kernel K(x,t) integral equation کا ایک اہم حصہ ہے۔
+</p>
+
+<h3>Continuous Kernel</h3>
+<p>جو مقررہ region میں continuous ہو۔</p>
+
+<h3>Symmetric Kernel</h3>
+
+<div class="math">
+K(x,t)=K(t,x)
+</div>
+
+<h3>Separable Kernel</h3>
+
+<div class="math">
+K(x,t)=g₁(x)h₁(t)+g₂(x)h₂(t)
+</div>
+
+<h3>Example</h3>
+
+<div class="math">
+K(x,t)=x+2t
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="6">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson5">Previous</a>
+<a class="btn" href="#lesson7">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson7">
+
+<h2>Lesson 7: Linear and Nonlinear Integral Equations</h2>
+
+<h3>Linear Equation</h3>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<p>
+اگر unknown function پہلی power میں موجود ہو تو equation
+linear ہوسکتی ہے۔
+</p>
+
+<h3>Nonlinear Equation</h3>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y²(t)dt
+</div>
+
+<p>
+y²، sin(y) یا eʸ جیسے terms nonlinearity پیدا کرسکتے ہیں۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="7">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson6">Previous</a>
+<a class="btn" href="#lesson8">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson8">
+
+<h2>Lesson 8: Homogeneous and Nonhomogeneous Equations</h2>
+
+<h3>Homogeneous Equation</h3>
+
+<div class="math">
+y(x)=λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<h3>Nonhomogeneous Equation</h3>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<p>
+Homogeneous equation میں f(x)=0 ہوتا ہے، جبکہ
+Nonhomogeneous equation میں f(x) عام طور پر non-zero ہوتا ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="8">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson7">Previous</a>
+<a class="btn" href="#lesson9">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson9">
+
+<h2>Lesson 9: Separable Kernels</h2>
+
+<p>
+Separable kernel وہ kernel ہے جسے x اور t کے الگ الگ
+functions کے مجموعے کی صورت میں لکھا جاسکے۔
+</p>
+
+<div class="math">
+K(x,t)=Σ aᵢ(x)bᵢ(t)
+</div>
+
+<h3>Example</h3>
+
+<div class="math">
+K(x,t)=x+xt²
+</div>
+
+<div class="math">
+K(x,t)=x(1)+x(t²)
+</div>
+
+<p>
+Separable kernels کی مدد سے بعض integral equations کو
+algebraic equations میں تبدیل کیا جاسکتا ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="9">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson8">Previous</a>
+<a class="btn" href="#lesson10">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson10">
+
+<h2>Lesson 10: Degenerate Kernels</h2>
+
+<p>
+Degenerate kernel کو finite number of separable terms کے
+مجموعے کی صورت میں لکھا جاسکتا ہے۔
+</p>
+
+<div class="math">
+K(x,t)=Σᵢ₌₁ⁿ aᵢ(x)bᵢ(t)
+</div>
+
+<h3>Example</h3>
+
+<div class="math">
+K(x,t)=1+xt+2x²t²
+</div>
+
+<p>
+یہ تین separable terms کا مجموعہ ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="10">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson9">Previous</a>
+<a class="btn" href="#lesson11">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson11">
+
+<h2>Lesson 11: Successive Approximation Method</h2>
+
+<p>
+اس method میں solution کو بار بار بہتر approximations
+کے ذریعے حاصل کیا جاتا ہے۔
+</p>
+
+<h3>Initial Approximation</h3>
+
+<div class="math">
+y₀(x)=f(x)
+</div>
+
+<h3>Iteration Formula</h3>
+
+<div class="math">
+yₙ₊₁(x)=f(x)+λ∫ₐᵇK(x,t)yₙ(t)dt
+</div>
+
+<h3>Steps</h3>
+
+<ol>
+<li>ابتدائی approximation منتخب کریں۔</li>
+<li>اسے integral میں substitute کریں۔</li>
+<li>اگلی approximation حاصل کریں۔</li>
+<li>یہ عمل جاری رکھیں۔</li>
+<li>Convergence کو چیک کریں۔</li>
+</ol>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="11">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson10">Previous</a>
+<a class="btn" href="#lesson12">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson12">
+
+<h2>Lesson 12: Neumann Series</h2>
+
+<p>
+Neumann Series integral equation کا ایک اہم series solution ہے۔
+</p>
+
+<div class="math">
+y=f+λKf+λ²K²f+λ³K³f+...
+</div>
+
+<p>
+اسے operator notation میں یوں لکھتے ہیں:
+</p>
+
+<div class="math">
+y=Σₙ₌₀∞ λⁿKⁿf
+</div>
+
+<p>
+مناسب convergence conditions کے تحت یہ series solution
+فراہم کرتی ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="12">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson11">Previous</a>
+<a class="btn" href="#lesson13">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson13">
+
+<h2>Lesson 13: Resolvent Kernel</h2>
+
+<p>
+Resolvent kernel repeated kernels کو ایک series کی صورت میں
+منظم کرتا ہے۔
+</p>
+
+<div class="math">
+R(x,t;λ)=K(x,t)+λK₂(x,t)+λ²K₃(x,t)+...
+</div>
+
+<p>Second iterated kernel:</p>
+
+<div class="math">
+K₂(x,t)=∫ₐᵇK(x,s)K(s,t)ds
+</div>
+
+<p>Solution کی ایک representation:</p>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇR(x,t;λ)f(t)dt
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="13">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson12">Previous</a>
+<a class="btn" href="#lesson14">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson14">
+
+<h2>Lesson 14: Eigenvalues and Eigenfunctions</h2>
+
+<p>
+Homogeneous Fredholm equations میں non-zero solution
+مخصوص parameter values پر حاصل ہوسکتا ہے۔
+</p>
+
+<div class="math">
+φ(x)=λ∫ₐᵇK(x,t)φ(t)dt
+</div>
+
+<p>
+Eigenfunction ایک non-zero function ہے اور eigenvalue
+اس سے متعلق scalar value ہے۔
+</p>
+
+<h3>Important Points</h3>
+
+<ul>
+<li>Eigenfunction صفر function نہیں ہوتا۔</li>
+<li>Eigenvalue ایک scalar quantity ہے۔</li>
+<li>Symmetric kernels میں eigenvalue theory اہم ہے۔</li>
+</ul>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="14">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson13">Previous</a>
+<a class="btn" href="#lesson15">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson15">
+
+<h2>Lesson 15: Existence and Uniqueness</h2>
+
+<p>
+Existence کا مطلب ہے solution موجود ہو، جبکہ Uniqueness
+کا مطلب ہے solution صرف ایک ہو۔
+</p>
+
+<div class="math">
+y=f+λTy
+</div>
+
+<p>Operator form میں:</p>
+
+<div class="math">
+y=(I−λT)⁻¹f
+</div>
+
+<p>
+اگر I−λT کا bounded inverse موجود ہو تو اس framework
+میں unique solution حاصل کیا جاسکتا ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="15">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson14">Previous</a>
+<a class="btn" href="#lesson16">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson16">
+
+<h2>Lesson 16: Relation with Differential Equations</h2>
+
+<p>
+بعض differential equations کو Green's function کی مدد سے
+integral equation میں تبدیل کیا جاسکتا ہے۔
+</p>
+
+<div class="math">
+L[y](x)=g(x)
+</div>
+
+<p>Green's function کی مدد سے:</p>
+
+<div class="math">
+y(x)=∫ₐᵇG(x,t)g(t)dt
+</div>
+
+<p>
+یہ طریقہ boundary-value problems میں استعمال ہوتا ہے۔
+</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="16">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson15">Previous</a>
+<a class="btn" href="#lesson17">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson17">
+
+<h2>Lesson 17: Numerical Methods</h2>
+
+<p>
+جب exact analytical solution حاصل کرنا مشکل ہو تو
+numerical methods استعمال کیے جاتے ہیں۔
+</p>
+
+<div class="math">
+y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<p>
+Quadrature formula کے ذریعے integral کو approximate کیا جاسکتا ہے:
+</p>
+
+<div class="math">
+y(xᵢ)≈f(xᵢ)+λΣⱼwⱼK(xᵢ,tⱼ)y(tⱼ)
+</div>
+
+<p>اس سے linear algebraic system حاصل ہوتا ہے۔</p>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="17">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson16">Previous</a>
+<a class="btn" href="#lesson18">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson18">
+
+<h2>Lesson 18: Trapezoidal and Simpson Rules</h2>
+
+<h3>Trapezoidal Rule</h3>
+
+<div class="math">
+∫ₐᵇg(t)dt ≈ h[½g(t₀)+g(t₁)+...+½g(tₙ)]
+</div>
+
+<p>جہاں:</p>
+
+<div class="math">
+h=(b−a)/n
+</div>
+
+<h3>Simpson's 1/3 Rule</h3>
+
+<div class="math">
+∫ₐᵇg(t)dt ≈ (h/3)[g₀+4g₁+2g₂+...+gₙ]
+</div>
+
+<p>
+Simpson's 1/3 rule میں subintervals کی تعداد even ہونی چاہیے۔
+</p>
+
+<div class="example">
+Integral equation میں g(t)=K(x,t)y(t) رکھ کر
+numerical integration استعمال کریں۔
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="18">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson17">Previous</a>
+<a class="btn" href="#lesson19">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson19">
+
+<h2>Lesson 19: MATLAB Implementation</h2>
+
+<p>
+MATLAB میں Fredholm integral equation کو trapezoidal
+quadrature کے ذریعے approximate کیا جاسکتا ہے۔
+</p>
+
+<pre dir="ltr" style="direction:ltr;text-align:left;white-space:pre-wrap;overflow:auto;background:#101827;color:#e5efff;padding:16px;border-radius:10px"><code>
+clc;
+clear;
+
+a = 0;
+b = 1;
+lambda = 0.5;
+n = 40;
+
+h = (b-a)/n;
+t = linspace(a,b,n+1);
+
+f = @(x) 1+x;
+K = @(x,t) x.*t;
+
+w = h*ones(n+1,1);
+w(1) = h/2;
+w(end) = h/2;
+
+A = eye(n+1);
+rhs = zeros(n+1,1);
+
+for i = 1:n+1
+
+    rhs(i) = f(t(i));
+
+    for j = 1:n+1
+
+        A(i,j) = A(i,j) ...
+        - lambda*w(j)*K(t(i),t(j));
+
+    end
+
+end
+
+y = A\rhs;
+
+plot(t,y,'LineWidth',1.8);
+
+xlabel('x');
+ylabel('y(x)');
+
+title('Fredholm Integral Equation');
+
+grid on;
+</code></pre>
+
+<div class="warning">
+یہ general MATLAB template ہے۔ اپنے مسئلے کے مطابق
+f(x)، K(x,t)، λ اور integration limits تبدیل کریں۔
+</div>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="19">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson18">Previous</a>
+<a class="btn" href="#lesson20">Next Lesson</a>
+</div>
+
+</section>
+
+<section class="content-card lesson" id="lesson20">
+
+<h2>Lesson 20: Revision and MCQs</h2>
+
+<h3>Important Formulas</h3>
+
+<div class="math">
+Fredholm: y(x)=f(x)+λ∫ₐᵇK(x,t)y(t)dt
+</div>
+
+<div class="math">
+Volterra: y(x)=f(x)+λ∫ₐˣK(x,t)y(t)dt
+</div>
+
+<div class="math">
+yₙ₊₁=f+λKyₙ
+</div>
+
+<div class="math">
+y=f+λKf+λ²K²f+...
+</div>
+
+<h3>MCQ Test</h3>
+
+<form id="quiz">
+
+<div class="quiz-question">
+<b>1. Fredholm equation میں limits کیسی ہوتی ہیں؟</b>
+
+<label><input type="radio" name="q1" value="a"> Variable</label>
+<label><input type="radio" name="q1" value="b"> Constant</label>
+<label><input type="radio" name="q1" value="c"> None</label>
+</div>
+
+<div class="quiz-question">
+<b>2. Volterra equation کی upper limit کیا ہوتی ہے؟</b>
+
+<label><input type="radio" name="q2" value="a"> x</label>
+<label><input type="radio" name="q2" value="b"> Infinity</label>
+<label><input type="radio" name="q2" value="c"> Constant b</label>
+</div>
+
+<div class="quiz-question">
+<b>3. Kernel کو کس notation سے ظاہر کرتے ہیں؟</b>
+
+<label><input type="radio" name="q3" value="a"> f(x)</label>
+<label><input type="radio" name="q3" value="b"> K(x,t)</label>
+<label><input type="radio" name="q3" value="c"> λ</label>
+</div>
+
+<div class="quiz-question">
+<b>4. Successive approximation میں پہلی approximation کیا ہوسکتی ہے؟</b>
+
+<label><input type="radio" name="q4" value="a"> y₀=f</label>
+<label><input type="radio" name="q4" value="b"> y₀=λ</label>
+<label><input type="radio" name="q4" value="c"> y₀=K</label>
+</div>
+
+<div class="quiz-question">
+<b>5. Simpson's 1/3 rule میں n کیسا ہونا چاہیے؟</b>
+
+<label><input type="radio" name="q5" value="a"> Odd</label>
+<label><input type="radio" name="q5" value="b"> Even</label>
+<label><input type="radio" name="q5" value="c"> کوئی شرط نہیں</label>
+</div>
+
+<button type="submit">Check Result</button>
+<button type="button" class="secondary" id="resetQuiz">Reset</button>
+
+<div id="quizResult"></div>
+
+</form>
+
+<h3>Practice Questions</h3>
+
+<ol>
+<li>Fredholm اور Volterra equations میں فرق بیان کریں۔</li>
+<li>Fredholm equation of second kind کی definition لکھیں۔</li>
+<li>Separable kernel کی مثال دیں۔</li>
+<li>Successive approximation method کے steps لکھیں۔</li>
+<li>Trapezoidal rule کی مدد سے integral equation حل کرنے کا طریقہ بیان کریں۔</li>
+</ol>
+
+<label class="check-label">
+<input class="done" type="checkbox" data-id="20">
+یہ سبق مکمل ہوگیا
+</label>
+
+<div class="lesson-controls">
+<a class="btn secondary" href="#lesson19">Previous</a>
+<a class="btn" href="#course">Back to Top ↑</a>
+</div>
+
+</section>
+
+<section class="content-card">
+<h2>Course Completed!</h2>
+
+<p>
+آپ نے Integral Equations کا بنیادی سے BS سطح تک کورس مکمل کرلیا۔
+مزید practice اور research کے لیے اپنے course textbooks اور
+supervisor کی ہدایات کے مطابق مطالعہ جاری رکھیں۔
+</p>
+
+<a class="btn" href="index.html">Back to Mathematics Hub</a>
+</section>
+
 </main>
 </div>
+
+<footer>
+© Mathematics Hub | Integral Equations
+</footer>
+
 <script>
-const lessons=[...document.querySelectorAll('.lesson')];
-const nav=document.getElementById('nav');
-let current=0;
-lessons.forEach((lesson,i)=>{const b=document.createElement('button');b.textContent=lesson.dataset.title;b.onclick=()=>showLesson(i);nav.appendChild(b)});
-function showLesson(i){current=Math.max(0,Math.min(i,lessons.length-1));lessons.forEach((l,j)=>l.classList.toggle('active',j===current));[...nav.children].forEach((b,j)=>b.classList.toggle('active',j===current));document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
-function filterLessons(){const q=document.getElementById('search').value.toLowerCase();[...nav.children].forEach((b,i)=>b.style.display=lessons[i].dataset.title.toLowerCase().includes(q)?'block':'none')}
-function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('mh-integral-theme',document.body.classList.contains('dark')?'dark':'light')}
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-if(localStorage.getItem('mh-integral-theme')==='dark')document.body.classList.add('dark');
-const done=JSON.parse(localStorage.getItem('mh-integral-done')||'[]');
-lessons.forEach((l,i)=>{const row=document.createElement('label');row.className='checkrow';row.innerHTML='<input type="checkbox"> Mark this lesson as completed';const input=row.querySelector('input');input.checked=done.includes(i);input.onchange=()=>{if(input.checked&&!done.includes(i))done.push(i);if(!input.checked){const k=done.indexOf(i);if(k>-1)done.splice(k,1)}localStorage.setItem('mh-integral-done',JSON.stringify(done));updateProgress()};l.appendChild(row)});
-function updateProgress(){document.getElementById('progressText').textContent=done.length+' of '+lessons.length+' completed';document.getElementById('progressBar').style.width=(done.length/lessons.length*100)+'%'}
-function checkQuiz(){let score=0;document.querySelectorAll('.quiz-question').forEach((q,i)=>{const selected=q.querySelector('input:checked');if(selected&&selected.value===q.dataset.answer)score++});document.getElementById('quizResult').textContent='Your score: '+score+' / 5';}
-showLesson(0);updateProgress();
+
+// Progress Tracking
+
+const checks = document.querySelectorAll(".done");
+
+function updateProgress() {
+
+    let completed = 0;
+
+    checks.forEach(check => {
+
+        if(check.checked) completed++;
+
+        localStorage.setItem(
+            "integralLesson" + check.dataset.id,
+            check.checked ? "1" : "0"
+        );
+
+    });
+
+    const percent = completed / checks.length * 100;
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        completed + " / " + checks.length + " اسباق مکمل";
+
+}
+
+checks.forEach(check => {
+
+    check.checked =
+        localStorage.getItem("integralLesson" + check.dataset.id) === "1";
+
+    check.addEventListener("change", updateProgress);
+
+});
+
+updateProgress();
+
+
+// Dark Mode
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    themeBtn.textContent = dark ? "Light Mode" : "Dark Mode";
+
+    localStorage.setItem(
+        "integralTheme",
+        dark ? "dark" : "light"
+    );
+
+});
+
+if(localStorage.getItem("integralTheme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    themeBtn.textContent = "Light Mode";
+
+}
+
+
+// Search Lessons
+
+document.getElementById("search").addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+
+    document.querySelectorAll(".lesson-link").forEach(link => {
+
+        link.style.display =
+            link.textContent.toLowerCase().includes(query)
+            ? "block"
+            : "none";
+
+    });
+
+});
+
+
+// Active Lesson Navigation
+
+const navLinks = document.querySelectorAll(".lesson-link");
+
+const sections = document.querySelectorAll(".lesson");
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            navLinks.forEach(link => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+
+            });
+
+        }
+
+    });
+
+}, {rootMargin:"-15% 0px -70% 0px"});
+
+sections.forEach(section => observer.observe(section));
+
+
+// Quiz
+
+document.getElementById("quiz").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "b"
+    };
+
+    let score = 0;
+
+    for(const q in answers) {
+
+        const selected = this.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if(selected && selected.value === answers[q]) {
+            score++;
+        }
+
+    }
+
+    document.getElementById("quizResult").textContent =
+        "آپ کا اسکور: " + score + " / 5";
+
+});
+
+
+// Reset Quiz
+
+document.getElementById("resetQuiz").addEventListener("click", () => {
+
+    document.getElementById("quiz").reset();
+
+    document.getElementById("quizResult").textContent = "";
+
+});
+
 </script>
+
 </body>
 </html>
